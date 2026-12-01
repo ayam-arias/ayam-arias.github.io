@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GeoIAN Terreno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lúdico pero técnico, como una práctica de terreno con libreta real.
+   IDEA: diorama de bloques de Chile donde cada zona es una faena de geomensura.
+   PICTURE: el propio mundo 3D a pantalla completa; HUD como instrumental.
+   COLOUR and TYPE: cian y naranja GeoIAN sobre paneles oscuros; Pixelify Sans + Inter.
+   LAYOUT: marca y modos arriba a la izquierda, lectura del instrumento a la derecha, acciones abajo. */
+:root{--cy:#19c3e6;--or:#ff7a1a;--pn:rgba(12,18,26,.84);--ink:#eef6fa;--mut:#9fb3c1;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1a24;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.px{font-family:"Pixelify Sans",ui-monospace,monospace;letter-spacing:.01em}
+.pn{background:var(--pn);border:2px solid #000;box-shadow:inset 0 0 0 2px rgba(255,255,255,.07);border-radius:6px;padding:10px 12px}
+small{color:var(--mut);font-size:12.5px}
+button,select{font:600 14px Inter,sans-serif;color:var(--ink);background:#26323d;border:2px solid #000;border-bottom-width:4px;border-radius:5px;min-height:42px;padding:6px 11px;cursor:pointer}
+select{width:100%;margin-top:4px}
+button:hover{background:#33424f}button.on{background:var(--cy);color:#04212a}button.ac{background:var(--or);color:#2a1200}
+button:active{border-bottom-width:2px;transform:translateY(2px)}
+button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#top{position:fixed;left:10px;top:10px;display:flex;flex-direction:column;gap:8px;width:min(300px,calc(100vw - 240px))}
+#brand{display:flex;align-items:center;gap:10px;padding:8px 10px}
+#brand b{font-size:22px;line-height:1}
+#modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#hud{position:fixed;right:10px;top:10px;width:220px}
+#hud h4{margin:0 0 4px;font:700 13px Inter;color:var(--cy)}
+#hud table{border-collapse:collapse;width:100%}#hud td{padding:1px 0}#hud td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hud .warn{color:#ff9d6b}#hud .ok{color:#7ff0a0}
+#mis{position:fixed;right:10px;top:238px;width:min(310px,calc(100vw - 20px));max-height:calc(100vh - 320px);overflow:auto}
+#mis h3{margin:0 0 6px;font-size:19px}
+#mis p{margin:0 0 8px;color:#cfdde6}
+#mis ul{list-style:none;padding:0;margin:0 0 8px}
+#mis li{display:flex;gap:8px;padding:4px 0;align-items:flex-start}
+#mis li i{flex:none;width:16px;height:16px;margin-top:2px;border:2px solid #ff4d3a;border-radius:3px;background:rgba(255,77,58,.18)}
+#mis li:not(.d) span{color:#ffc9bf}
+#mis li.d i{background:#7ff0a0;border-color:#7ff0a0;box-shadow:inset 0 0 0 3px #10301c}
+#mis li.d span{color:#a9e8bd}
+#mis table{width:100%;border-collapse:collapse;font-size:13px}#mis td,#mis th{padding:3px 4px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}#mis th{color:var(--mut);font-weight:600}
+#mis td:first-child,#mis th:first-child{text-align:left}
+#mis tr.sel td{background:rgba(25,195,230,.18)}#mis tr.dn td{color:#7ff0a0}
+#mis .pb{min-height:32px;padding:2px 8px;font-size:12px}
+#prof{width:100%;height:110px;display:block;background:#0a1118;border:1px solid #000;border-radius:4px}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:min(640px,calc(100vw - 20px))}
+.joy{position:fixed;bottom:18px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.35);display:none;touch-action:none}
+.joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none}
+.joy span{position:absolute;bottom:-20px;width:100%;text-align:center;font-size:11px;color:#dfe9ef;letter-spacing:.06em}
+#joyL{left:16px}#joyR{right:16px}
+#ud{position:fixed;right:150px;bottom:30px;display:flex;flex-direction:column;gap:8px}
+#ud button{width:52px;min-height:48px;font-size:18px}
+@media (pointer:coarse){.joy{display:block}#bar{bottom:162px}}
+#lib{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100vw - 20px));max-height:calc(100vh - 40px);display:flex;flex-direction:column;gap:8px;z-index:5}
+#lib .tw{overflow:auto;max-height:60vh;background:#0a1118;border-radius:4px}
+#lib table{border-collapse:collapse;width:100%;font-size:13px}#lib th,#lib td{padding:4px 8px;border-bottom:1px solid #1d2a35;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}#lib th{position:sticky;top:0;background:#16212b;color:var(--mut)}
+#lib td:nth-child(2),#lib td:nth-child(3),#lib td:last-child,#lib th:nth-child(2),#lib th:nth-child(3),#lib th:last-child{text-align:left}
+#lib .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#csv{width:100%;height:70px;background:#0a1118;color:#cfe;border:1px solid #000;font:12px ui-monospace,monospace}
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-120%);transition:transform .25s;background:#0b141c;border:2px solid var(--cy);padding:10px 16px;border-radius:6px;font-weight:600;z-index:6;max-width:calc(100vw - 40px);text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#start{position:fixed;inset:0;z-index:10;overflow:auto;background:linear-gradient(#7fc8ee 0%,#b9e3f5 52%,#e2c38c 52%,#d3ab6d 70%,#b98451 100%);display:grid;place-items:center;padding:20px}
+#start .card{width:min(940px,100%);background:rgba(10,16,24,.9);border:3px solid #000;border-radius:8px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 0 rgba(0,0,0,.35)}
+#start h1{margin:6px 0 4px;font-size:clamp(32px,6vw,52px);line-height:1.05}
+#start h1 em{font-style:normal;color:var(--or)}
+#start .lead{margin:0 0 18px;color:#cfdde6;font-size:16px;max-width:62ch}
+#zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#zones button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:12px;min-height:118px;background:#18232d}
+#zones button b{font-size:18px}#zones button span{font-weight:400;color:#c4d3dd;font-size:13.5px}
+.sw{display:flex;gap:3px}.sw i{width:18px;height:18px;border:2px solid #000}
+.ctr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin-top:16px;color:#c4d3dd;font-size:13.5px}
+kbd{font:600 12px ui-monospace,monospace;background:#26323d;border:1px solid #000;border-bottom-width:3px;border-radius:4px;padding:1px 5px;color:#fff}
+#err{color:#ff9d6b;font-weight:600}
+@media (max-width:720px){#top{width:calc(100vw - 196px)}#hud{width:176px;font-size:12.5px;padding:8px}#zones{grid-template-columns:1fr}#zones button{min-height:0}.ctr{grid-template-columns:1fr}#brand svg{width:34px;height:34px}#brand b{font-size:18px}#mis{top:auto;bottom:220px;max-height:45vh}}
+.modal{position:fixed;inset:0;z-index:8;background:rgba(5,10,16,.74);display:grid;place-items:center;padding:14px;overflow:auto}
+.modal>.pn{width:min(940px,100%);max-height:calc(100vh - 28px);overflow:auto;padding:16px 18px}
+.prep{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) minmax(0,1fr);gap:16px}
+#pv{width:100%;height:320px;display:block;background:linear-gradient(#8ccff0,#d8c08a);border:2px solid #000;border-radius:6px}
+.opt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.opt button{min-height:36px;padding:4px 10px;font-size:13px}
+.opt .sw2{width:38px;padding:0}.opt .sw2.on{outline:3px solid #fff;outline-offset:2px}
+.fld label{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+input[type=text]{font:16px Inter,sans-serif;width:100%;min-height:42px;padding:6px 10px;background:#0a1118;color:#fff;border:2px solid #000;border-radius:5px}
+.epp label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #1d2a35;cursor:pointer}
+.epp input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#19c3e6}
+.epp em{font-style:normal;font-size:12px;color:#ff9d6b;display:block}.epp .ok em{color:#7ff0a0}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);gap:14px;align-items:start;margin-top:8px}
+#tel{width:100%;aspect-ratio:1;display:block;max-width:460px;margin:auto}
+.msg{padding:8px 10px;border-radius:5px;background:#16212b;margin:8px 0}.msg.bad{background:#3a1a14;color:#ffb39b}.msg.ok{background:#12301f;color:#9ff0bb}
+details.ins{margin-top:10px;background:#0f1922;border:1px solid #000;border-radius:5px;padding:6px 10px}
+details.ins summary{cursor:pointer;font-weight:700;color:var(--cy);min-height:32px;display:flex;align-items:center}
+details.ins dt{color:var(--or);font-weight:700;margin-top:6px;font-size:12.5px}details.ins dd{margin:0;font-size:13px;color:#d6e3eb}
+details.ins ol{margin:4px 0 4px;padding-left:18px;font-size:13px;color:#d6e3eb}
+.prog{height:8px;background:#0a1118;border:1px solid #000;border-radius:4px;overflow:hidden;margin-top:4px}.prog i{display:block;height:100%;background:var(--cy)}
+@media (max-width:820px){.prep{grid-template-columns:1fr}#pv{height:220px}.sc{grid-template-columns:1fr}}
+#guide{position:fixed;left:50%;top:66px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(10,16,24,.92);border:2px solid #000;border-left:10px solid var(--gc,#ff4d3a);border-radius:6px;padding:8px 14px;width:max-content;max-width:min(560px,calc(100vw - 20px));font-weight:600;z-index:3;pointer-events:none}
+#gArr{width:26px;height:26px;flex:none;color:var(--gc,#ff4d3a)}#gVal{color:var(--gc,#ff4d3a);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:16px}
+#edge{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px 36px var(--ec,#2ecc71);opacity:0;transition:opacity .45s;z-index:4}
+.bfl{padding-left:22px;margin:6px 0 10px}.bfl li{margin:7px 0;color:#dce8ef}.bfl b{color:var(--cy)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0}.leg span{display:flex;gap:6px;align-items:center;font-size:13px}.leg i{width:16px;height:16px;border:2px solid #000;border-radius:3px;flex:none}
+@media (max-width:720px){#guide{top:auto;bottom:118px}}
+@media (pointer:coarse){#guide{top:auto;bottom:262px}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Mundo 3D del simulador"></canvas>
+
+<div id="top">
+  <div class="pn" id="brand">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38C12 27 6 21 6 14a14 14 0 0 1 28 0c0 7-6 13-14 24z" fill="#19c3e6" stroke="#000" stroke-width="2"/><g fill="none" stroke="#04313c" stroke-width="1.6"><ellipse cx="20" cy="14" rx="9" ry="6"/><ellipse cx="20" cy="14" rx="5.5" ry="3.6"/><ellipse cx="20" cy="14" rx="2" ry="1.3"/></g></svg>
+    <div><b class="px">GEO<span style="color:var(--or)">IA</span>N</b><br><small>Simulador de terreno · Chile</small></div>
+  </div>
+  <div class="pn">
+    <label for="zsel"><small>Zona de trabajo</small></label>
+    <select id="zsel"><option value="anto">Antofagasta · La Portada</option><option value="mina">Mina · Tranque de relaves</option><option value="obra">Santiago · Obra y Costanera</option><option value="sur">Sur de Chile · Parcelación</option></select>
+    <div id="modes"></div>
+  </div>
+</div>
+
+<div id="hud" class="pn" aria-live="polite"></div>
+<aside id="mis" class="pn"></aside>
+
+<div id="bar">
+  <button id="a1" class="ac"></button><button id="a2"></button>
+  <button id="fine" aria-pressed="false">Paso fino</button>
+  <button id="bmis" aria-pressed="true">Misión</button>
+  <button id="blib">Libreta (0)</button><button id="bper">Personaje y EPP</button><button id="bbf">Briefing</button><button id="bmus" aria-pressed="true">Música: sí</button>
+</div>
+<div id="ud" hidden><button id="up" aria-label="Subir dron">▲</button><button id="dn" aria-label="Bajar dron">▼</button></div>
+<div id="joyL" class="joy"><i></i><span>MOVER</span></div>
+<div id="joyR" class="joy"><i></i><span>MIRAR</span></div>
+
+<div id="lib" class="pn" hidden role="dialog" aria-label="Libreta de campo">
+  <div class="row"><b class="px" style="font-size:20px;flex:1">Libreta de campo</b><button id="cpy">Copiar CSV</button><button id="dwn">Descargar CSV</button><button id="clr">Vaciar</button><button id="cls" class="ac">Cerrar</button></div>
+  <div class="tw"><table><thead><tr><th>N°</th><th>Zona</th><th>Tipo</th><th>Este (m)</th><th>Norte (m)</th><th>Cota (m)</th><th>Observación</th><th>Operador</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <textarea id="csv" readonly aria-label="CSV de la libreta" hidden></textarea>
+  <small>Coordenadas UTM huso 19 Sur, referidas a SIRGAS-Chile, ficticias con fines didácticos. Escala del mundo: 1 bloque = 1 m.</small>
+</div>
+<div id="prep" class="modal" hidden><div class="pn" role="dialog" aria-label="Preparación de terreno">
+  <b class="px" style="font-size:24px">Antes de salir a terreno</b><p id="prepZ" style="margin:2px 0 12px;color:#cfdde6"></p>
+  <div class="prep">
+    <div><canvas id="pv" aria-label="Vista previa del personaje"></canvas></div>
+    <div class="fld"><b>Tu personaje</b>
+      <label for="nm">Nombre</label><input type="text" id="nm" maxlength="24" autocomplete="off">
+      <label>Género</label><div class="opt" data-k="gen"></div>
+      <label>Rol en la cuadrilla</label><div class="opt" data-k="rol"></div>
+      <label>Tono de piel</label><div class="opt" data-k="piel"></div>
+      <label>Color de casco</label><div class="opt" data-k="casco"></div>
+      <label>Chaleco</label><div class="opt" data-k="chaleco"></div>
+      <label>Pantalón</label><div class="opt" data-k="pant"></div>
+    </div>
+    <div class="epp"><b>Lista de chequeo de EPP</b><small style="display:block;margin-bottom:4px">Marca lo que llevas. Sin el EPP obligatorio no se sale a terreno.</small><div id="eppL"></div></div>
+  </div>
+  <div id="prepMsg" class="msg bad" hidden></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="goT" class="ac">Salir a terreno</button></div>
+</div></div>
+<div id="scope" class="modal" hidden><div class="pn" role="dialog" aria-label="Anteojo del nivel">
+  <div style="display:flex;align-items:center;gap:8px"><b class="px" style="font-size:22px;flex:1" id="scT">Anteojo del nivel</b><button id="scX">Cerrar</button></div>
+  <div class="sc"><canvas id="tel" aria-label="Vista por el anteojo del nivel"></canvas>
+    <div><p id="scInfo" style="margin:0 0 8px;color:#cfdde6"></p>
+      <label for="scIn" style="color:var(--mut);font-size:12.5px">Lectura del hilo medio (m)</label><input type="text" id="scIn" inputmode="decimal" placeholder="1.310" autocomplete="off">
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button id="scOk" class="ac">Registrar lectura</button><button id="scH" aria-pressed="false">Ayuda de lectura</button></div>
+      <div id="scMsg" class="msg" hidden></div>
+      <small>Se lee de mayor a menor: metros y decímetros con el número de dos cifras, centímetros contando bloques (la "E" cubre 5 cm) y milímetros a ojo. Mira patrón E del módulo "Nivel y mira" de MensuraLab.</small>
+    </div></div>
+</div></div>
+<div id="brief" class="modal" hidden><div class="pn" role="dialog" aria-label="Briefing de la misión" style="width:min(740px,100%)">
+  <b class="px" style="font-size:24px" id="bfT"></b><p id="bfP" style="color:#cfdde6;margin:4px 0 10px"></p>
+  <b>Tu misión, paso a paso</b><ol id="bfL" class="bfl"></ol>
+  <b>Cómo saber si vas bien</b>
+  <div class="leg"><span><i style="background:#ff4d3a"></i>Lejos del objetivo o fuera de tolerancia</span><span><i style="background:#f2b200"></i>Te estás acercando</span><span><i style="background:#2ecc71"></i>Dentro de tolerancia: ¡mide!</span></div>
+  <small>Sigue la flecha del indicador superior y el faro de luz en el terreno. En el panel de misión, los objetivos pendientes están en rojo y se vuelven verdes al cumplirse.</small>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button id="bfGo" class="ac">¡Entendido, a trabajar!</button></div>
+</div></div>
+<div id="win" class="modal" hidden><div class="pn" role="dialog" aria-label="Misión cumplida" style="width:min(520px,100%);text-align:center;border-color:#2ecc71">
+  <b class="px" style="font-size:36px;color:#2ecc71">¡Misión cumplida!</b><p id="winP" style="color:#cfdde6"></p>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="winL">Ver libreta</button><button id="winZ" class="ac">Otra zona</button><button id="winX">Seguir explorando</button></div>
+</div></div>
+<div id="guide" hidden><svg id="gArr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 18-8-4-8 4z" fill="currentColor"/></svg><span id="gTx"></span><b id="gVal"></b></div>
+<div id="edge"></div>
+<div id="toast" role="status"></div>
+<div id="flash"></div>
+
+<div id="start">
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px">
+      <svg width="54" height="54" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38C12 27 6 21 6 14a14 14 0 0 1 28 0c0 7-6 13-14 24z" fill="#19c3e6" stroke="#000" stroke-width="2"/><g fill="none" stroke="#04313c" stroke-width="1.6"><ellipse cx="20" cy="14" rx="9" ry="6"/><ellipse cx="20" cy="14" rx="5.5" ry="3.6"/><ellipse cx="20" cy="14" rx="2" ry="1.3"/></g></svg>
+      <b class="px" style="font-size:26px">GEO<span style="color:var(--or)">IA</span>N</b>
+    </div>
+    <h1 class="px">Terreno: geomensura <em>por bloques</em></h1>
+    <p class="lead">Recorre Chile de norte a sur en bloques y trabaja como geomensor: batimetría en Antofagasta, dron sobre un tranque de relaves, replanteo en Santiago y parcelación en el sur. Todo queda en tu libreta de campo.</p>
+    <div id="zones">
+      <button data-z="anto"><div class="sw"><i style="background:#1e6fa8"></i><i style="background:#b8743f"></i><i style="background:#f1ede2"></i></div><b class="px">Antofagasta · La Portada</b><span>Lancha con ecosonda: sondajes junto al arco de La Portada.</span></button>
+      <button data-z="mina"><div class="sw"><i style="background:#a98468"></i><i style="background:#dcd6c8"></i><i style="background:#4fd1c5"></i></div><b class="px">Mina a rajo abierto</b><span>Dron RPAS sobre el tranque de relaves con puntos de control.</span></button>
+      <button data-z="obra"><div class="sw"><i style="background:#6aa83c"></i><i style="background:#b9bcbf"></i><i style="background:#f2c230"></i></div><b class="px">Obra en Santiago</b><span>Estación total: replantea un edificio a la sombra de la Costanera Center.</span></button>
+      <button data-z="sur"><div class="sw"><i style="background:#4f8f34"></i><i style="background:#f4f7fa"></i><i style="background:#b3362c"></i></div><b class="px">Sur de Chile · Parcelación</b><span>Volcán, lago y bosque: mensura de un lote con GNSS y dron.</span></button>
+    </div>
+    <div class="ctr">
+      <div><b>Computador:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> mover · arrastra el mouse para mirar · rueda para acercar</div>
+      <div><kbd>F</kbd> acción principal · <kbd>G</kbd> acción 2 · <kbd>Shift</kbd> paso fino · <kbd>L</kbd> libreta</div>
+      <div><b>Dron:</b> <kbd>Espacio</kbd> subir · <kbd>C</kbd> bajar</div>
+      <div><b>Celular y tablet:</b> joystick MOVER y MIRAR, más los botones en pantalla</div>
+    </div>
+    <p id="err" hidden></p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+if(typeof THREE==='undefined'){const e=$('#err');e.hidden=false;e.textContent='No se pudo cargar el motor 3D (three.js). Revisa tu conexión a internet y recarga la página.';}
+else{
+const T3=THREE;
+/* ---------- utilidades ---------- */
+const hash=(x,z,s)=>{let n=Math.imul(x|0,374761393)+Math.imul(z|0,668265263)+Math.imul(s|0,982451653);n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296};
+const noise=s=>(x,z)=>{const xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi,u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);const a=hash(xi,zi,s),b=hash(xi+1,zi,s),c=hash(xi,zi+1,s),d=hash(xi+1,zi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+const fbm=(n,x,z,sc)=>n(x/sc,z/sc)*.6+n(x/sc*2+17,z/sc*2+9)*.28+n(x/sc*4+31,z/sc*4+5)*.12;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=v=>v.toFixed(2),f3=v=>v.toFixed(3);
+const fmt=v=>v.toLocaleString('es-CL',{minimumFractionDigits:3,maximumFractionDigits:3});
+const dms=a=>{a=(a%360+360)%360;const d=Math.floor(a),m=Math.floor((a-d)*60),s=((a-d)*60-m)*60;return `${d}°${String(m).padStart(2,'0')}'${s.toFixed(0).padStart(2,'0')}"`};
+
+/* ---------- motor ---------- */
+const renderer=new T3.WebGLRenderer({canvas:$('#c'),antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new T3.Scene();
+const cam=new T3.PerspectiveCamera(60,1,0.1,700);
+scene.add(new T3.HemisphereLight(0xffffff,0x8a6a4a,0.72));
+const sun=new T3.DirectionalLight(0xfff4e0,0.85);sun.position.set(70,140,40);scene.add(sun);
+function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);
+
+const tc=document.createElement('canvas');tc.width=tc.height=16;{const g=tc.getContext('2d');for(let i=0;i<16;i++)for(let j=0;j<16;j++){const v=205+Math.floor(hash(i,j,5)*50);g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(i,j,1,1)}g.fillStyle='rgba(0,0,0,.16)';g.fillRect(0,15,16,1);g.fillRect(15,0,1,16)}
+const tex=new T3.CanvasTexture(tc);tex.magFilter=T3.NearestFilter;
+const blockMat=new T3.MeshLambertMaterial({map:tex});
+const boxG=new T3.BoxGeometry(1,1,1);
+const ML=c=>new T3.MeshLambertMaterial({color:c});
+const box=(g,w,h,d,c,x,y,z)=>{const m=new T3.Mesh(new T3.BoxGeometry(w,h,d),ML(c));m.position.set(x,y,z);g.add(m);return m};
+function label(text,col='#19c3e6'){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='rgba(10,16,24,.88)';g.fillRect(0,0,256,64);g.strokeStyle=col;g.lineWidth=6;g.strokeRect(3,3,250,58);g.fillStyle='#fff';g.font='bold 34px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,34);const t=new T3.CanvasTexture(c);const s=new T3.Sprite(new T3.SpriteMaterial({map:t}));s.scale.set(2.6,.65,1);return s}
+
+/* ---------- zonas ---------- */
+const ZONES={
+anto:{name:'Antofagasta · La Portada',N:112,E0:352800,N0:7395400,S:6.6,zoff:-6.6,sky:0x8ccff0,fog:0xa8d8ee,wcol:0x1e6fa8,modes:['pie','sonda'],
+ intro:'En la costa de Antofagasta, geomensores e hidrógrafos levantan el fondo marino para puertos, emisarios y plantas desaladoras. Sube a la lancha con ecosonda y registra sondajes junto al Monumento Natural La Portada.',
+ init(){const n=noise(11),S=this.S;const coast=z=>58+(n(3.3,z/14)-.5)*14;this.coast=coast;
+  this.T=(x,z)=>{const d=x-coast(z);
+   if(d<0)return clamp(S-0.7+d*0.22+(fbm(n,x,z,9)-.5)*2.4,-11,S-0.5);
+   if(z>80&&d<7)return S+0.4+d*0.12;
+   const hill=Math.max(0,d-24)*0.34*(0.55+fbm(n,x+50,z,16)*0.9);
+   return 9.2+Math.min(d,4)*0.35+d*0.05+hill+(fbm(n,x,z,7)-.5)*1.6};
+  this.color=(x,y,z,h,t)=>{if(t<S)return y==h?(t<S-6?0xb89a68:0xd6c08a):0xb08f60;if(t<S+1.4)return 0xe6d19a;if(y==h)return t>20?0x9a6540:0xc98d55;return y>h-2?0xb07444:0x8c5a38};
+  this.wet=()=>true;
+  this.extras=add=>{
+   const az=56,ax=Math.round(coast(56))-13;this.arch={ax,az};
+   for(let dx=-2;dx<=2;dx++)for(let dz=-6;dz<=6;dz++){const x=ax+dx,z=az+dz,adz=Math.abs(dz);for(let y=Math.round(this.T(x,z));y<=19;y++){
+    if(adz<=2&&y<13-dz*dz*.6)continue;if(adz==6&&y>15)continue;if(adz==5&&y>17)continue;if(Math.abs(dx)==2&&y>17&&adz>3)continue;
+    add(x,y,z,y>=18?0xf1ede2:(y%3==0?0x9c5f33:0xb8743f))}}
+   [[ax-7,az+13,10],[ax+4,az-15,8],[ax-10,az-9,6]].forEach(([cx,cz,H])=>{for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){if(Math.abs(dx)+Math.abs(dz)>1&&H<8)continue;const x=cx+dx,z=cz+dz;for(let y=Math.round(this.T(x,z));y<H;y++)add(x,y,z,y>=H-1?0xeeeadf:0xa8683a)}});
+   const pz=90,pc=Math.round(coast(pz));this.pier={x:pc-11.5,z:pz+1,root:pc+3};
+   for(let x=pc-12;x<=pc+1;x++)for(let dz=0;dz<2;dz++)add(x,6,pz+dz,0x8b5a2b);
+   for(let i=0;i<7;i++){const hx=84+(i%3)*8,hz=12+Math.floor(i/3)*30+(i%2)*6,g=Math.round(this.T(hx+2,hz+2)),col=[0xf2efe6,0xf6d8a8,0xb9e0e8,0xf3c4b8][i%4];
+    for(let dx=0;dx<4;dx++)for(let dz=0;dz<4;dz++){for(let y=Math.round(this.T(hx+dx,hz+dz));y<g+3;y++)add(hx+dx,y,hz+dz,y==g+1&&(dx==1||dx==2)&&dz==3?0x3a5a78:col);add(hx+dx,g+3,hz+dz,0xb5533c)}}};
+  this.bm=[Math.round(coast(40))+6,40];this.spawn=[this.bm[0]+3,this.bm[1]+3];
+  this.objs=G=>{G.add(bmMesh(this.bm[0],this.bm[1],'BM-1'))};
+  this.fresh=()=>({gnss:false,n:0,deep:false,arch:false,maxd:0,prof:[],auto:true,acc:0});
+  this.goals=st=>[['Verifica el BM-1 con GNSS RTK (a menos de 1,5 m)',st.gnss],[`Registra 40 sondajes (${Math.min(st.n,40)}/40)`,st.n>=40],['Sondea profundidades mayores a 8 m',st.deep],['Navega bajo el arco de La Portada',st.arch]];
+  this.extra=st=>`<canvas id="prof" width="560" height="200" aria-label="Perfil de sondajes"></canvas><small>Perfil de los últimos 80 sondajes · prof. máx. ${f2(st.maxd)} m</small>`;
+ }},
+mina:{name:'Mina a rajo abierto · Tranque de relaves',N:128,E0:497200,N0:7426800,S:14.9,zoff:2689,sky:0xc4dcee,fog:0xe6d6bd,wcol:0x4fd1c5,modes:['pie','dron'],
+ intro:'En la gran minería del norte, los geomensores controlan rajos, botaderos y tranques de relaves. Vuela el dron sobre el tranque con traslape suficiente y amarra el modelo con puntos de control (GCP).',
+ init(){const n=noise(23),pc=[42,62],R=34,D={x0:82,x1:118,z0:40,z1:92};this.dam=D;
+  const inD=(x,z)=>x>=D.x0&&x<=D.x1&&z>=D.z0&&z<=D.z1,dIn=(x,z)=>Math.min(x-D.x0,D.x1-x,z-D.z0,D.z1-z),dOut=(x,z)=>Math.max(D.x0-x,x-D.x1,D.z0-z,z-D.z1);
+  this.T=(x,z)=>{let t=11+(fbm(n,x,z,20)-.5)*4;const r=Math.hypot(x-pc[0],z-pc[1]);
+   if(r<R){const st=Math.floor((R-r)/3.2);t=Math.min(t,11-st*2)}
+   if(inD(x,z)){if(dIn(x,z)<3)return 17;return 14.3+(x-D.x0)/(D.x1-D.x0)*2+(n(x/6,z/6)-.5)*.3}
+   if(dOut(x,z)<=5)return Math.max(t,17-dOut(x,z)*1.4);
+   const bd=Math.hypot(x-62,z-112);if(bd<15)t=Math.max(t,11+Math.min(7,(15-bd)*1.1));return t};
+  this.color=(x,y,z,h,t)=>{if(inD(x,z)){if(dIn(x,z)<3)return y==h?0xcdbb98:0xb9a681;return t<this.S?0x8fa19c:0xdcd6c8}
+   if(dOut(x,z)<=5&&t>12.5)return 0xc4b08c;const r=Math.hypot(x-pc[0],z-pc[1]);
+   if(r<R-1){if(n(x/5+40,y/3+z/5)>.74)return 0x5f8f74;return(y&1)?0x94735c:0xa98468}
+   if(Math.hypot(x-62,z-112)<15&&t>11.6)return 0x9b5d3c;
+   if(Math.abs(z-62)<2&&x>R+pc[0]-3&&x<D.x0-5)return 0x6f655c;return y==h?0xd2a878:0xb8895c};
+  this.wet=(x,z)=>inD(x,z);this.water=[D.x0+3,D.z0+3,D.x1-2,D.z1-2];
+  this.extras=add=>{const truck=(x,z,c)=>{const g=Math.round(this.T(x+1,z+1));for(let dx=0;dx<4;dx++)for(let dz=0;dz<3;dz++){if(dz==1||(dx>0&&dx<3))add(x+dx,g,z+dz,0x1f1f1f);add(x+dx,g+1,z+dz,c);if(dx>0)add(x+dx,g+2,z+dz,0x9a8a74)}add(x,g+2,z,0x2b4f66)};
+   truck(68,58,0xf2c230);truck(56,90,0xf2c230);
+   for(let dx=0;dx<6;dx++)for(let dz=0;dz<3;dz++)for(let y=0;y<3;y++){const g=Math.round(this.T(74,96));add(74+dx,g+y,96+dz,y==1&&dz==0&&dx%2?0x0d2b45:0x2f6fae)}};
+  this.gcps=[[84,41],[116,41],[100,41],[84,91],[116,91],[100,91]];this.spawn=[72,64];
+  this.objs=G=>{this.gcps.forEach((p,i)=>G.add(gcpMesh(p[0],p[1],'GCP-'+(i+1))))};
+  const cells=[];for(let x=D.x0;x<=D.x1;x++)for(let z=D.z0;z<=D.z1;z++)cells.push([x,z]);this.cells=cells;
+  this.fresh=()=>({gnss:false,photos:[],ov:0,cov:new Uint8Array(cells.length),covN:0,seen:[0,0,0,0,0,0]});
+  this.goals=st=>{const p=Math.round(st.covN/cells.length*100),s=st.seen.reduce((a,b)=>a+b,0);return[['Mide un GCP con GNSS RTK',st.gnss],[`Toma 12 fotos (${Math.min(st.photos.length,12)}/12)`,st.photos.length>=12],[`Traslape ≥ 60 % en 10 fotos (${Math.min(st.ov,10)}/10)`,st.ov>=10],[`Cubre el tranque ≥ 80 % (${p} %)`,p>=80],[`Captura los 6 GCP en las fotos (${s}/6)`,s>=6]]};
+  this.extra=()=>`<small>Cámara: sensor 13,2 × 8,8 mm, focal 8,8 mm, 5472 px. GSD (cm/px) = sensor × altura × 100 / (focal × píxeles). Vuela entre 20 y 30 m sobre el terreno para un GSD cercano a 0,6–0,8 cm/px.</small>`;
+ }},
+sur:{name:'Sur de Chile · Parcelación',N:128,E0:671200,N0:5428600,S:8.5,zoff:52,huso:'18S',sky:0x9fc7e0,fog:0xbcd3df,wcol:0x2d6f9e,modes:['pie','dron'],
+ intro:'En el sur, la subdivisión de predios rústicos exige mensurar cada lote, que no puede ser menor a 0,5 ha (DL 3.516). Mide con GNSS los 4 mojones del predio junto al lago y vuela el dron para el plano.',
+ init(){const n=noise(53),V=[14,14],D={x0:46,x1:118,z0:30,z1:108};this.dam=D;
+  this.T=(x,z)=>{let t=11+(fbm(n,x,z,22)-.5)*7;const lake=x<38&&z>32?(38-x)*.35+(z-32)*.05:0;if(lake>0)t=Math.min(t,this.S-.3-lake*.9-(fbm(n,x,z,8)-.5)*1.5);
+   const r=Math.hypot(x-V[0],z-V[1]);t=Math.max(t,78-r*2.7);return Math.max(t,-6)};
+  this.color=(x,y,z,h,t)=>{const r=Math.hypot(x-V[0],z-V[1]);if(t<this.S)return 0x7d6b52;if(r<26&&t>18){if(t>50&&y>=h-1)return 0xf4f7fa;return(y&1)?0x4b4a4f:0x5a585c}
+   if(t<this.S+1.2)return 0x9a8a6a;return y==h?(n(x/4,z/4)>.62?0x5b9a3a:0x4f8f34):0x6a4a2c};
+  this.wet=()=>true;
+  this.extras=add=>{const tree=(x,z,k)=>{const g=Math.round(this.T(x,z));if(g<this.S+1)return;const H=4+k%3;for(let y=g;y<g+H;y++)add(x,y,z,0x5a3d22);
+    for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(let y=g+H-1;y<g+H+2;y++)if(!(Math.abs(dx)+Math.abs(dz)==2&&y==g+H+1))add(x+dx,y,z+dz,k%2?0x2f5f2a:0x386b30);add(x,g+H+2,z,0x2f5f2a)};
+   for(let i=0;i<70;i++){const x=Math.floor(hash(i,1,9)*124)+2,z=Math.floor(hash(i,2,9)*124)+2;if(x>=D.x0-2&&x<=D.x1+2&&z>=D.z0-2&&z<=D.z1+2)continue;if(Math.hypot(x-V[0],z-V[1])<24)continue;tree(x,z,i)}
+   const fence=(a,b)=>{const L=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));for(let i=0;i<=L;i+=3){const x=Math.round(a[0]+(b[0]-a[0])*i/L),z=Math.round(a[1]+(b[1]-a[1])*i/L),g=Math.round(this.T(x,z));add(x,g,z,0x7a5230)}};
+   const M=this.gcps;M.forEach((m,i)=>fence(m,M[(i+1)%4]));
+   const hx=70,hz=60,g=Math.round(this.T(hx+3,hz+3));for(let dx=0;dx<7;dx++)for(let dz=0;dz<5;dz++){for(let y=Math.round(this.T(hx+dx,hz+dz));y<g+3;y++)add(hx+dx,y,hz+dz,y==g+1&&(dx==2||dx==4)&&dz==0?0x3a5a78:(y==g&&dx==3&&dz==0?0x5a3d22:0xe9dcc0))}
+   for(let k=0;k<3;k++)for(let dx=-1+k;dx<=7-k;dx++)for(let dz=0;dz<5;dz++)add(hx+dx,g+3+k,hz+dz,0xb3362c);
+   const bx=92,bz=78,b=Math.round(this.T(bx+3,bz+3));for(let dx=0;dx<8;dx++)for(let dz=0;dz<6;dz++)for(let y=Math.round(this.T(bx+dx,bz+dz));y<b+4;y++)if(dx==0||dx==7||dz==0||dz==5||y==b+3)add(bx+dx,y,bz+dz,y==b+3?0x8d9196:0x9b3b2e)};
+  this.gcps=[[46,30],[118,34],[114,108],[50,104]];this.spawn=[60,40];
+  this.objs=G=>{this.gcps.forEach((p,i)=>G.add(bmMesh(p[0],p[1],'M-'+(i+1))))};
+  const cells=[];for(let x=D.x0;x<=D.x1;x++)for(let z=D.z0;z<=D.z1;z++)cells.push([x,z]);this.cells=cells;
+  this.onGnss=(s,x,z)=>{this.gcps.forEach((g,i)=>{if(Math.hypot(x-g[0]-.5,z-g[1]-.5)<1)s.mj[i]=[Z.E0+x,Z.N0-z]})};
+  this.area=s=>{if(s.mj.some(v=>!v))return 0;let a=0;for(let i=0;i<4;i++){const p=s.mj[i],q=s.mj[(i+1)%4];a+=p[0]*q[1]-q[0]*p[1]}return Math.abs(a)/2};
+  this.fresh=()=>({gnss:false,mj:[null,null,null,null],photos:[],ov:0,cov:new Uint8Array(cells.length),covN:0,seen:[0,0,0,0]});
+  this.goals=st=>{const k=st.mj.filter(Boolean).length,A=this.area(st),p=Math.round(st.covN/cells.length*100);return[[`Mide con GNSS los 4 mojones (${k}/4)`,k==4],[A?`Superficie del lote: ${fmt(A)} m² (${(A/10000).toFixed(2).replace('.',',')} ha) ≥ 0,5 ha`:'Calcula la superficie del lote (≥ 0,5 ha)',A>=5000],[`Toma 8 fotos del predio (${Math.min(st.photos.length,8)}/8)`,st.photos.length>=8],[`Cubre el predio ≥ 70 % (${p} %)`,p>=70]]};
+  this.extra=st=>`<table><thead><tr><th>Mojón</th><th>Este</th><th>Norte</th></tr></thead><tbody>${st.mj.map((v,i)=>`<tr class="${v?'dn':''}"><td>M-${i+1}</td><td>${v?fmt(v[0]):'—'}</td><td>${v?fmt(v[1]):'—'}</td></tr>`).join('')}</tbody></table><small>Para medir un mojón, párate a menos de 1 m y usa Medir GNSS. La superficie se calcula con la fórmula del área de Gauss.</small>`;
+ }},
+obra:{name:'Santiago · Obra y Costanera',N:112,E0:346400,N0:6299600,S:-99,zoff:562,sky:0xa9cde6,fog:0xc9d7df,modes:['pie','et','nivel'],
+ intro:'En una obra de Santiago, con la Costanera Center y la cordillera de fondo, el replanteo traslada al terreno las coordenadas del proyecto. Instala la estación total en el BM-1, oriéntala a la REF-1 y estaca los vértices del futuro edificio.',
+ init(){const n=noise(37),ex=(x,z)=>x>=44&&x<=76&&z>=20&&z<=48;
+  this.T=(x,z)=>{let t=8+(n(x/18,z/18)-.5)*.8;if(x>86)t+=Math.pow(x-86,1.35)*.85*(.65+.7*fbm(n,x,z,12));if(ex(x,z))t=7.2;return t};
+  this.color=(x,y,z,h,t)=>{if(t>34&&y>=h-1)return 0xf4f7fa;if(x>88&&t>11)return y==h?(t>24?0x8b8079:0x5f8a46):0x7b6f68;if(ex(x,z))return 0xa07a52;
+   if(z>=60&&z<=64)return y==h?((z==62&&x%4<2)?0xf2f2f2:0x3c4045):0x5a5550;return y==h?0x6aa83c:0x7a5434};
+  this.wet=()=>false;
+  this.extras=add=>{
+   for(let x=12;x<=28;x++)for(let z=12;z<=26;z++){const col=(x-12)%4==0&&(z-12)%4==0;
+    for(let y=8;y<=23;y++){if(col&&y<23)add(x,y,z,0xb9bcbf);else if((y==12||y==16)||(y==20&&z<20))add(x,y,z,0xa5a8ab)}}
+   for(let z=11;z<=27;z++)for(let y=8;y<=21;y++)if(z%3==0||y%4==0)add(11,y,z,0xf08a24);
+   for(let y=8;y<=38;y++)for(let dx=0;dx<2;dx++)for(let dz=0;dz<2;dz++)if((y+dx+dz)%2==0||y==38)add(32+dx,y,30+dz,0xf2c230);
+   for(let x=20;x<=56;x++)if(x<32||x>33)add(x,38,30,x%2?0xf2c230:0xe0a81f);
+   for(let x=20;x<=23;x++)add(x,37,30,0x8d9196);add(31,37,31,0x2b4f66);
+   for(let y=8;y<=78;y++){const r=y<60?4:y<70?3:2;for(let dx=-r;dx<=r;dx++)for(let dz=-r;dz<=r;dz++)if(Math.abs(dx)==r||Math.abs(dz)==r)add(70+dx,y,92+dz,y%4==0?0x9fb4c4:((dx+dz)&1?0x5f8fb5:0x6c9cc2))}
+   for(let y=8;y<=24;y++)for(let dx=-6;dx<=6;dx++)if(Math.abs(dx)==6||y==24)for(let dz=84;dz<=100;dz+=16)add(70+dx,y,dz,0x8fa6b6);
+   [[50,96,30],[58,104,22],[86,100,26]].forEach(([cx,cz,H])=>{for(let y=8;y<=H;y++)for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)if(Math.abs(dx)==2||Math.abs(dz)==2)add(cx+dx,y,cz+dz,y%3==0?0xc7ccd1:0x7f98ad)});
+   [[6,40],[10,70],[22,88],[50,80],[36,96],[80,76],[6,96],[84,14],[96,40]].forEach(([x,z],i)=>{const g=Math.round(this.T(x,z));const H=3+i%2;for(let y=g;y<g+H;y++)add(x,y,z,0x6b4a2b);
+    for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(let y=g+H;y<g+H+2;y++)add(x+dx,y,z+dz,i%3?0x3f7d3a:0x4e8f3e);add(x,g+H+2,z,0x3f7d3a)})};
+  this.bm=[40,54];this.ref=[80,54];this.spawn=[42,57];this.pr2=[60,40];
+  this.nivTab=st=>{const nv=st.nv,cb=W.tf[54*this.N+40]+this.zoff;return `<b style="display:block;margin-top:10px">Nivelación BM-1 → PR-2</b><table><tbody><tr><td>Cota BM-1 (dato)</td><td>${fmt(cb)} m</td></tr><tr><td>Lectura atrás</td><td>${nv.LA!=null?f3(nv.LA):'—'}</td></tr><tr><td>Lectura adelante</td><td>${nv.LB!=null?f3(nv.LB):'—'}</td></tr></tbody></table>${nv.LA!=null&&nv.LB!=null&&!nv.cota?`<label for="cbIn" style="font-size:12.5px;color:#9fb3c1">Cota PR-2 calculada (m)</label><div style="display:flex;gap:6px"><input type="text" id="cbIn" inputmode="decimal" autocomplete="off"><button id="cbOk" class="pb">Comprobar</button></div>`:''}${nv.cota?`<small>Cota PR-2 = ${fmt(cb+nv.LA-nv.LB)} m ✓</small>`:''}`};
+  this.pts=[[50.35,26.40],[68.35,26.40],[68.35,42.40],[50.35,42.40],[59.35,34.40]];
+  this.objs=G=>{G.add(bmMesh(40,54,'BM-1'));const cl=label('Costanera Center','#ff7a1a');cl.scale.set(8,2,1);cl.position.set(70.5,82,92.5);G.add(cl);G.add(refMesh(80,54));G.add(bmMesh(60,40,'PR-2'));const h=new T3.Mesh(new T3.CylinderGeometry(.04,.04,8,6),ML(0x222222));h.position.set(50.5,34,30.5);G.add(h);box(G,.6,.4,.6,0xf2c230,50.5,29.8,30.5)};
+  this.fresh=()=>({gnss:false,inst:false,ori:false,sel:0,done:[0,0,0,0,0],det:0,stakes:[],nv:{inst:false,ix:0,iz:0,hi:0,LA:null,LB:null,cota:false}});
+  this.goals=st=>[['Instala la estación total en el BM-1',st.inst],['Orienta la estación a la REF-1',st.ori],[`Replantea los 5 puntos (${st.done.reduce((a,b)=>a+b,0)}/5)`,st.done.every(Boolean)],[`Mide 3 puntos de detalle (${Math.min(st.det,3)}/3)`,st.det>=3],['Nivela del BM-1 al PR-2 y calcula su cota',st.nv.cota]];
+  this.extra=st=>`<table><thead><tr><th>Punto</th><th>Este</th><th>Norte</th><th></th></tr></thead><tbody>${this.pts.map((p,i)=>`<tr class="${i==st.sel?'sel':''} ${st.done[i]?'dn':''}"><td>P${i+1}${st.done[i]?' ✓':''}</td><td>${fmt(this.E0+p[0])}</td><td>${fmt(this.N0-p[1])}</td><td><button class="pb" data-p="${i}" aria-pressed="${i==st.sel}">Elegir</button></td></tr>`).join('')}</tbody></table><small>Tolerancia de replanteo: ± 0,10 m. Usa paso fino para acercarte.</small>${this.nivTab(st)}`;
+ }}};
+
+/* ---------- objetos ---------- */
+function bmMesh(x,z,name){const G=new T3.Group(),g=topAt(x+.5,z+.5);box(G,.9,.5,.9,0xbfc3c6,0,.25,0);const c=new T3.Mesh(new T3.CylinderGeometry(.18,.18,.06,16),ML(0xd4a63a));c.position.y=.53;G.add(c);const l=label(name,'#ff7a1a');l.position.y=1.6;G.add(l);G.position.set(x+.5,g,z+.5);return G}
+function refMesh(x,z){const G=new T3.Group(),g=topAt(x+.5,z+.5);for(let i=0;i<5;i++)box(G,.08,.5,.08,i%2?0xffffff:0xd62828,0,.25+i*.5,0);const t=new T3.Mesh(new T3.CylinderGeometry(.3,.3,.05,20),ML(0xd62828));t.rotation.x=Math.PI/2;t.position.y=2.6;G.add(t);const l=label('REF-1','#ff7a1a');l.position.y=3.3;G.add(l);G.position.set(x+.5,g,z+.5);return G}
+const ckc=document.createElement('canvas');ckc.width=ckc.height=2;{const g=ckc.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,2,2);g.fillStyle='#111';g.fillRect(0,0,1,1);g.fillRect(1,1,1,1)}
+const ckt=new T3.CanvasTexture(ckc);ckt.magFilter=T3.NearestFilter;
+function gcpMesh(x,z,name){const G=new T3.Group(),g=topAt(x+.5,z+.5);const p=new T3.Mesh(new T3.PlaneGeometry(1.6,1.6),new T3.MeshLambertMaterial({map:ckt}));p.rotation.x=-Math.PI/2;p.position.y=.04;G.add(p);const l=label(name,'#19c3e6');l.position.y=1.4;G.add(l);G.position.set(x+.5,g,z+.5);return G}
+const LOOK={gen:'f',rol:'topo',piel:1,casco:0,chaleco:0,pant:0,nm:'Geomensora'};
+try{Object.assign(LOOK,JSON.parse(localStorage.getItem('geoian.look')||'{}'))}catch(e){}
+const EPP={};try{Object.assign(EPP,JSON.parse(localStorage.getItem('geoian.epp')||'{}'))}catch(e){}
+const OPT={gen:[['f','Femenino'],['m','Masculino']],rol:[['topo','Topógrafo/a'],['alarife','Alarife / ayudante'],['piloto','Piloto RPAS'],['hidro','Hidrógrafo/a']],piel:[0xf1c9a5,0xd9a477,0xb07a4f,0x7a4e2f],casco:[0xf4f4f4,0xf2c230,0x19c3e6,0xff7a1a,0x2f6fae],chaleco:[0xff7a1a,0xd9ff3a,0x2f6fae],pant:[0x2e4a7a,0xb8a27a,0x2a2a2a,0x5b6b3a]};
+const ROL={topo:'Topógrafo/a',alarife:'Alarife',piloto:'Piloto RPAS',hidro:'Hidrógrafo/a'};
+const EPPI=[['casco','Casco de seguridad con barbiquejo',['mina','obra']],['chaleco','Chaleco o ropa reflectante',['anto','mina','obra','sur']],['zapatos','Calzado de seguridad',['anto','mina','obra','sur']],['lentes','Lentes de seguridad con filtro UV',['anto','mina']],['bloq','Bloqueador solar y legionario',['anto','mina']],['audit','Protector auditivo',['mina']],['radio','Radio portátil en el canal de la faena',['mina']],['salva','Chaleco salvavidas para la lancha',['anto']],['guantes','Guantes de trabajo',['obra','sur']],['agua','Ropa de agua y botas',['sur']],['prev','Lista de prevuelo RPAS: baterías, hélices y zona autorizada',['mina','sur']]];
+function person(c,e){const g=new T3.Group(),pick=(a,i,d)=>a[i]!=null?a[i]:d,skin=pick(OPT.piel,c.piel,0xd9a477),vest=pick(OPT.chaleco,c.chaleco,0xff7a1a),pant=pick(OPT.pant,c.pant,0x2e4a7a),hel=pick(OPT.casco,c.casco,0xf4f4f4),shirt=0x3b4a5a,hc=0x2b1d14,tw=c.gen==='f'?.56:.64;
+ const mk=(w,h,d,col)=>new T3.Mesh(new T3.BoxGeometry(w,h,d),ML(col));
+ const lim=(w,h,d,col,x,y)=>{const m=box(g,w,h,d,col,x,y,0);m.geometry.translate(0,-h/2,0);return m};
+ const lL=lim(.26,.8,.3,pant,-.15,.8),lR=lim(.26,.8,.3,pant,.15,.8);[lL,lR].forEach(l=>{const b=mk(.3,.14,.38,0x3a2a1c);b.position.set(0,-.74,.04);l.add(b)});
+ box(g,tw,.75,.34,shirt,0,1.18,0);
+ const vst=new T3.Group();g.add(vst);box(vst,tw+.04,.6,.38,vest,0,1.2,0);box(vst,tw+.06,.06,.4,0xe8eef2,0,1.08,0);box(vst,tw+.06,.06,.4,0xe8eef2,0,1.3,0);vst.visible=!!e.chaleco;
+ const jk=box(g,tw+.14,.52,.48,0xff4d1a,0,1.22,0);jk.visible=false;
+ const aL=lim(.2,.62,.24,shirt,-(tw/2+.11),1.52),aR=lim(.2,.62,.24,shirt,tw/2+.11,1.52);[aL,aR].forEach(a=>{const h=mk(.2,.14,.22,skin);h.position.y=-.66;a.add(h)});
+ box(g,.46,.46,.46,skin,0,1.8,0);box(g,.07,.07,.02,0x1a1a1a,-.1,1.84,.235);box(g,.07,.07,.02,0x1a1a1a,.1,1.84,.235);
+ const gl=box(g,.42,.09,.03,0x15202a,0,1.85,.245);gl.visible=!!e.lentes;
+ box(g,.5,.14,.5,hc,0,2.06,0);box(g,.5,.3,.1,hc,0,1.92,-.22);if(c.gen==='f'){box(g,.5,.52,.1,hc,0,1.76,-.24);box(g,.18,.42,.14,hc,0,1.6,-.33)}
+ const helm=new T3.Group();g.add(helm);box(helm,.54,.22,.54,hel,0,2.12,0);box(helm,.58,.05,.66,hel,0,2.02,.05);helm.visible=!!e.casco;
+ if(c.rol==='topo'){const t=mk(.14,.22,.06,0x222222);t.position.set(0,-.7,.12);aL.add(t)}
+ if(c.rol==='alarife'){const m=box(g,.08,1.6,.04,0xf5f0d8,.1,1.3,-.26);m.rotation.z=.35}
+ if(c.rol==='piloto'){const t=mk(.32,.14,.12,0x30353b);t.position.set(.2,-.66,.12);aL.add(t)}
+ if(c.rol==='hidro')box(g,.3,.4,.2,0x1e6fa8,0,1.25,-.28);
+ const pole=new T3.Group();for(let i=0;i<4;i++)box(pole,.05,.5,.05,i%2?0xffffff:0xd62828,0,.25+i*.5,0);
+ const pr=new T3.Mesh(new T3.CylinderGeometry(.12,.12,.12,12),ML(0xff7a1a));pr.rotation.x=Math.PI/2;pr.position.y=2.05;pole.add(pr);
+ const ant=new T3.Group();box(ant,.36,.12,.36,0xf2f2f2,0,2.08,0);box(ant,.16,.06,.16,0x30353b,0,2.17,0);pole.add(ant);
+ pole.position.set(tw/2+.16,0,.2);pole.visible=false;g.add(pole);
+ return{g,lL,lR,aL,aR,pole,pr,ant,jk}}
+let PL=person(LOOK,EPP);scene.add(PL.g);
+function applyLook(){scene.remove(PL.g);PL=person(LOOK,EPP);scene.add(PL.g);try{localStorage.setItem('geoian.look',JSON.stringify(LOOK));localStorage.setItem('geoian.epp',JSON.stringify(EPP))}catch(e){}}
+const rodC=document.createElement('canvas');rodC.width=32;rodC.height=512;
+const NPC=person({gen:'m',rol:'x',piel:2,casco:1,chaleco:1,pant:1},{casco:1,chaleco:1,lentes:1});
+const ROD=new T3.Mesh(new T3.BoxGeometry(.1,4,.06),new T3.MeshLambertMaterial({map:new T3.CanvasTexture(rodC)}));ROD.position.set(0,2,.35);NPC.g.add(ROD);NPC.g.visible=false;scene.add(NPC.g);
+const LVL=new T3.Group();for(let i=0;i<3;i++){const a=i*Math.PI*2/3;const l=box(LVL,.06,1.5,.06,0xe0a81f,Math.sin(a)*.3,.72,Math.cos(a)*.3);l.rotation.set(Math.cos(a)*.2,0,-Math.sin(a)*.2)}box(LVL,.36,.06,.36,0x333333,0,1.46,0);box(LVL,.5,.18,.22,0xe8e2c8,0,1.6,0);box(LVL,.1,.1,.1,0x222222,-.28,1.6,0);LVL.visible=false;scene.add(LVL);
+const BOAT=new T3.Group();box(BOAT,1.5,.5,3.2,0xf2f2f2,0,.15,0);box(BOAT,1.56,.12,3.26,0xff7a1a,0,.36,0);box(BOAT,1.1,.8,.9,0x19c3e6,0,.8,-.9);box(BOAT,.3,.6,.3,0x222222,0,.3,-1.7);box(BOAT,.06,1.2,.06,0x555555,.8,0,.4);BOAT.visible=false;scene.add(BOAT);
+const RING=new T3.Mesh(new T3.RingGeometry(.6,.8,24),new T3.MeshBasicMaterial({color:0x7ff0ff,transparent:true,opacity:0,side:T3.DoubleSide,depthWrite:false}));RING.rotation.x=-Math.PI/2;scene.add(RING);
+const DRONE=new T3.Group();box(DRONE,.6,.2,.6,0x30353b,0,0,0);const rotors=[];[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>{box(DRONE,.08,.06,.6,0x30353b,a*.32,0,b*.32).rotation.y=Math.PI/4*a*b;const r=new T3.Mesh(new T3.BoxGeometry(.6,.02,.06),ML(0xdddddd));r.position.set(a*.5,.12,b*.5);DRONE.add(r);rotors.push(r)});box(DRONE,.16,.16,.16,0x111111,0,-.18,.15);box(DRONE,.12,.04,.12,0xff7a1a,0,.12,0);DRONE.visible=false;scene.add(DRONE);
+const FP=new T3.LineLoop(new T3.BufferGeometry().setAttribute('position',new T3.BufferAttribute(new Float32Array(12),3)),new T3.LineBasicMaterial({color:0x19c3e6}));FP.visible=false;FP.frustumCulled=false;scene.add(FP);
+const STN=new T3.Group();for(let i=0;i<3;i++){const a=i*Math.PI*2/3;const l=box(STN,.06,1.6,.06,0xe0a81f,Math.sin(a)*.32,.75,Math.cos(a)*.32);l.rotation.set(Math.cos(a)*.2,0,-Math.sin(a)*.2)}box(STN,.4,.08,.4,0x333333,0,1.5,0);box(STN,.32,.42,.28,0xd8dcd8,0,1.78,0);const lens=new T3.Mesh(new T3.CylinderGeometry(.08,.08,.3,12),ML(0x222222));lens.rotation.x=Math.PI/2;lens.position.y=1.82;STN.add(lens);STN.visible=false;scene.add(STN);
+const LOS=new T3.Line(new T3.BufferGeometry().setAttribute('position',new T3.BufferAttribute(new Float32Array(6),3)),new T3.LineBasicMaterial({color:0x7ff0a0}));LOS.visible=false;LOS.frustumCulled=false;scene.add(LOS);
+const SND=new T3.InstancedMesh(new T3.BoxGeometry(.35,.12,.35),new T3.MeshBasicMaterial(),600);SND.count=0;scene.add(SND);
+
+/* ---------- mundo ---------- */
+let Z=null,mode='pie',fine=false;const W={};const st=()=>Z.st;
+const inside=(x,z)=>x>=0&&z>=0&&x<Z.N&&z<Z.N;
+const occ=(x,y,z)=>W.occ.has(x+'|'+y+'|'+z);
+function topAt(x,z){x=Math.floor(x);z=Math.floor(z);return inside(x,z)?W.top[z*Z.N+x]:-14}
+function colMax(x,z){x=Math.floor(x);z=Math.floor(z);return inside(x,z)?W.cmax[z*Z.N+x]:-14}
+function buildZone(key){
+ if(W.group){scene.remove(W.group);W.group.traverse(o=>{if(o.geometry&&o.geometry!==boxG)o.geometry.dispose()})}
+ Z=ZONES[key];if(!Z.ready){Z.init();Z.ready=true}
+ const N=Z.N;W.top=new Int16Array(N*N);W.tf=new Float32Array(N*N);W.occ=new Set();W.cmax=new Int16Array(N*N);
+ for(let z=0;z<N;z++)for(let x=0;x<N;x++){const t=Z.T(x,z);W.tf[z*N+x]=t;W.top[z*N+x]=Math.round(t)}
+ W.cmax.set(W.top);
+ const P=[],C=[];
+ for(let z=0;z<N;z++)for(let x=0;x<N;x++){const i=z*N+x,h=W.top[i]-1;let lo=999;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{lo=Math.min(lo,inside(x+a,z+b)?W.top[(z+b)*N+x+a]:-14)});for(let y=Math.min(lo,h);y<=h;y++){P.push(x,y,z);C.push(Z.color(x,y,z,h,W.tf[i]))}}
+ Z.extras((x,y,z,c)=>{const k=x+'|'+y+'|'+z;if(W.occ.has(k))return;W.occ.add(k);P.push(x,y,z);C.push(c);if(inside(x,z)){const i=z*N+x;W.cmax[i]=Math.max(W.cmax[i],y+1)}});
+ const m=new T3.InstancedMesh(boxG,blockMat,C.length),mt=new T3.Matrix4(),col=new T3.Color();
+ for(let i=0;i<C.length;i++){mt.makeTranslation(P[3*i]+.5,P[3*i+1]+.5,P[3*i+2]+.5);m.setMatrixAt(i,mt);col.setHex(C[i]).multiplyScalar(.9+hash(P[3*i],P[3*i+1]*7,P[3*i+2])*.16);m.setColorAt(i,col)}
+ m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;
+ W.group=new T3.Group();W.group.add(m);
+ if(Z.S>-50){const wm=new T3.MeshLambertMaterial({color:Z.wcol,transparent:true,opacity:.7,depthWrite:false});let w;
+  if(Z.water){const[x0,z0,x1,z1]=Z.water;w=new T3.Mesh(new T3.PlaneGeometry(x1-x0,z1-z0),wm);w.rotation.x=-Math.PI/2;w.position.set((x0+x1)/2,Z.S,(z0+z1)/2)}
+  else{w=new T3.Mesh(new T3.BoxGeometry(N,Z.S+14,N),wm);w.position.set(N/2,(Z.S-14)/2,N/2)}
+  w.renderOrder=2;W.group.add(w)}
+ Z.objs(W.group);scene.add(W.group);
+ scene.background=new T3.Color(Z.sky);scene.fog=new T3.Fog(Z.fog,80,260);
+ Z.st=Z.fresh();SND.count=0;SND.instanceMatrix.needsUpdate=true;STN.visible=false;LOS.visible=false;W.photos=[];W.done=false;W.epp=false;W.nd=null;MU.step=0;OCC=null;SC=null;
+ P0.x=Z.spawn[0]+.5;P0.z=Z.spawn[1]+.5;P0.y=topAt(P0.x,P0.z);P0.yaw=.9;P0.pitch=.42;
+ $('#zsel').value=key;setMode('pie');renderMission();
+}
+/* ---------- estado jugador ---------- */
+const P0={x:0,y:0,z:0,yaw:.9,pitch:.42,dist:9,face:0,walk:0};
+const B={x:0,z:0,face:0,acc:0},D={x:0,y:0,z:0,face:0};
+const MODES={pie:'A pie · GNSS',sonda:'Lancha · Ecosonda',dron:'Dron RPAS',et:'Estación total',nivel:'Nivel y mira'};
+let OCC=null,SC=null;
+function setMode(m){
+ if(mode==='sonda'&&m!=='sonda'&&Z.pier){P0.x=Z.pier.root+.5;P0.z=Z.pier.z;P0.y=topAt(P0.x,P0.z)}
+ mode=m;
+ if(m==='sonda'){B.x=Z.pier.x;B.z=Z.pier.z;B.face=-Math.PI/2;P0.dist=12;toast('A bordo. La ecosonda registra un sondaje cada 2 m.')}
+ if(m==='dron'){D.x=P0.x+1.5;D.z=P0.z;D.y=P0.y+2;P0.dist=14;toast('Dron en el aire: Espacio/▲ sube, C/▼ baja, F toma foto.')}
+ if(m==='pie'||m==='et'||m==='nivel')P0.dist=9;
+ BOAT.visible=m==='sonda';DRONE.visible=m==='dron';FP.visible=m==='dron';NPC.g.visible=m==='nivel';LVL.visible=m==='nivel'&&!!(Z.st.nv&&Z.st.nv.inst);$('#ud').hidden=m!=='dron';OCC=null;
+ $('#modes').innerHTML=Z.modes.map(k=>`<button data-m="${k}" class="${k===m?'on':''}" aria-pressed="${k===m}">${MODES[k]}</button>`).join('');
+ refreshActions();renderMission();
+}
+function refreshActions(){let a='',b='';const s=Z.st;
+ if(mode==='pie')a='Medir GNSS (F)';
+ if(mode==='sonda'){a='Sondaje manual (F)';b='Auto: '+(s.auto?'sí':'no')+' (G)'}
+ if(mode==='dron')a='Tomar foto (F)';
+ if(mode==='et'){a=!s.inst?'Instalar en BM-1 (F)':!s.ori?'Orientar a REF-1 (F)':'Medir (F)';if(s.ori)b=`Estacar P${s.sel+1} (G)`}
+ if(mode==='nivel'){a=!s.nv.inst?'Instalar nivel aquí (F)':'Mirar por el anteojo (F)';if(s.nv.inst)b='Reinstalar nivel (G)'}
+ $('#a1').textContent=a;$('#a2').textContent=b;$('#a2').hidden=!b;
+ $('#fine').hidden=mode==='sonda';
+}
+/* ---------- registros ---------- */
+const REC=[];
+function rec(tipo,x,z,cota,obs){REC.push({n:REC.length+1,zona:Z.name.split(' · ')[0],tipo,E:Z.E0+x,N:Z.N0-z,Z:cota,obs,op:`${LOOK.nm} (${ROL[LOOK.rol]})`});$('#blib').textContent=`Libreta (${REC.length})`;if(!$('#lib').hidden)renderLib()}
+function renderLib(){$('#tb').innerHTML=REC.slice().reverse().map(r=>`<tr><td>${r.n}</td><td>${esc(r.zona)}</td><td>${esc(r.tipo)}</td><td>${fmt(r.E)}</td><td>${fmt(r.N)}</td><td>${fmt(r.Z)}</td><td>${esc(r.obs)}</td><td>${esc(r.op)}</td></tr>`).join('')||'<tr><td colspan="8" style="text-align:left;color:#9fb3c1">Aún no hay registros. Usa la acción principal (F) para medir.</td></tr>'}
+const csv=()=>'n;zona;tipo;este;norte;cota;obs;operador\n'+REC.map(r=>[r.n,r.zona,r.tipo,f3(r.E),f3(r.N),f3(r.Z),r.obs,r.op].join(';')).join('\n');
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function renderMission(){const s=Z.st,g=[['Charla de seguridad y EPP verificado',!!W.epp],...Z.goals(s)];const nd=g.filter(x=>x[1]).length;if(W.nd!=null&&nd>W.nd)fb('ok');W.nd=nd;
+ $('#mis').innerHTML=`<h3 class="px">${esc(Z.name)}</h3><p>${esc(Z.intro)}</p><ul>${g.map(([t,d])=>`<li class="${d?'d':''}"><i></i><span>${esc(t)}</span></li>`).join('')}</ul>${Z.extra(s)}${infoCard()}`;
+ if(Z.key==='anto'||Z===ZONES.anto)drawProf();
+ if(!W.done&&g.every(x=>x[1])){W.done=true;setTimeout(winShow,700)}}
+function drawProf(){const c=$('#prof');if(!c)return;const g=c.getContext('2d'),w=c.width,h=c.height,p=st().prof.slice(-80);g.fillStyle='#0a1118';g.fillRect(0,0,w,h);
+ g.strokeStyle='#1d2a35';g.fillStyle='#9fb3c1';g.font='20px Inter';for(let d=0;d<=15;d+=5){const y=10+d/15*(h-20);g.beginPath();g.moveTo(40,y);g.lineTo(w,y);g.stroke();g.fillText(d+'',6,y+7)}
+ if(p.length<2)return;g.beginPath();p.forEach((d,i)=>{const x=40+i/(p.length-1)*(w-44),y=10+Math.min(d,15)/15*(h-20);i?g.lineTo(x,y):g.moveTo(x,y)});g.strokeStyle='#19c3e6';g.lineWidth=3;g.stroke();g.lineWidth=1}
+/* ---------- acciones ---------- */
+const near=(x,z,px,pz,r)=>Math.hypot(x-px,z-pz)<r;
+function act1(){if(!Z||paused())return;const s=st();if(mode==='nivel'){nivAct();return}
+ if(mode==='pie'&&!OCC){OCC={t:0,t0:performance.now(),x:P0.x,z:P0.z};toast('Ocupando el punto: mantén el bastón quieto 3 s.');return}
+ if(mode==='pie'&&OCC==='save'){const n=()=>(hash(REC.length,7,3)-.5)*.02;const cota=P0.y+Z.zoff+n();rec('GNSS RTK',P0.x+n(),P0.z+n(),cota,'FIX · PDOP 1,4 · σH 0,012 m');
+  if(Z.bm&&near(P0.x,P0.z,Z.bm[0]+.5,Z.bm[1]+.5,1.5))s.gnss=true;if(Z.gcps&&Z.gcps.some(g=>near(P0.x,P0.z,g[0]+.5,g[1]+.5,1.3)))s.gnss=true;if(Z===ZONES.obra)s.gnss=true;if(Z.onGnss)Z.onGnss(s,P0.x,P0.z);
+  toast('Punto GNSS registrado: cota '+f3(cota)+' m');sfx('near');renderMission()}
+ if(mode==='sonda')sound(true);
+ if(mode==='dron')photo();
+ if(mode==='et'){if(!s.inst){if(near(P0.x,P0.z,Z.bm[0]+.5,Z.bm[1]+.5,2.5)){s.inst=true;STN.position.set(Z.bm[0]+.5,topAt(Z.bm[0]+.5,Z.bm[1]+.5),Z.bm[1]+.5);STN.visible=true;P0.x+=1.6;toast('Estación nivelada sobre el BM-1. Altura instrumental 1,550 m.')}else toast('Acércate al BM-1 (a menos de 2,5 m) para instalar.')}
+  else if(!s.ori){const sx=Z.bm[0]+.5,sz=Z.bm[1]+.5,sy=topAt(sx,sz)+1.55;if(los(sx,sy,sz,Z.ref[0]+.5,topAt(Z.ref[0]+.5,Z.ref[1]+.5)+2.6,Z.ref[1]+.5)){s.ori=true;toast('Orientada a REF-1: acimut 90°00\'00". Toma el prisma y replantea.')}else toast('No hay visual a REF-1.')}
+  else{const m=etRead();if(!m.los){toast('Sin visual al prisma: muévete a un lugar despejado.');fb('bad');return}s.det++;rec('Punto ET',m.E-Z.E0,Z.N0-m.N,m.Z,`Hz ${dms(m.az)} · V ${dms(m.v)} · DI ${f3(m.di)} m · DH ${f3(m.dh)} m`);toast('Punto medido: DH '+f3(m.dh)+' m')}
+  refreshActions();renderMission()}}
+function act2(){if(!Z||paused())return;const s=st();if(mode==='nivel'&&s.nv.inst){s.nv.inst=false;s.nv.LA=s.nv.LB=null;LVL.visible=false;toast('Nivel desinstalado: las lecturas se reinician.');refreshActions();renderMission();return}
+ if(mode==='sonda'){s.auto=!s.auto;refreshActions()}
+ if(mode==='et'&&s.ori){const m=etRead(),p=Z.pts[s.sel];if(!m.los){toast('Sin visual al prisma.');return}const d=Math.hypot(P0.x-p[0],P0.z-p[1]);
+  if(d<=.10){s.done[s.sel]=1;stake(P0.x,P0.z);rec('Replanteo P'+(s.sel+1),P0.x,P0.z,P0.y+Z.zoff,'Error '+f3(d)+' m');toast(`P${s.sel+1} estacado con error de ${f3(d)} m`);fb('ok');const nx=s.done.findIndex(v=>!v);if(nx>=0)s.sel=nx;refreshActions();renderMission()}
+  else{toast(`Fuera de tolerancia: te faltan ${f2(d)} m (máx. 0,10 m).`);fb('bad')}}}
+function stake(x,z){const G=new T3.Group();box(G,.08,.7,.08,0x8b5a2b,0,.35,0);box(G,.3,.18,.02,0xff3d9a,.15,.62,0);G.position.set(x,topAt(x,z),z);W.group.add(G)}
+function los(ax,ay,az,bx,by,bz){const d=Math.hypot(bx-ax,bz-az),n=Math.ceil(d/.4);for(let i=1;i<n;i++){const t=i/n,x=ax+(bx-ax)*t,y=ay+(by-ay)*t,z=az+(bz-az)*t,gx=Math.floor(x),gz=Math.floor(z);if(!inside(gx,gz))continue;if(W.top[gz*Z.N+gx]>y)return false;if(occ(gx,Math.floor(y),gz))return false}return true}
+function etRead(){const sx=Z.bm[0]+.5,sz=Z.bm[1]+.5,sy=topAt(sx,sz)+1.55,px=P0.x,pz=P0.z,py=P0.y+2.05;const dE=px-sx,dN=-(pz-sz),dh=Math.hypot(dE,dN),az=Math.atan2(dE,dN)*180/Math.PI;
+ return{az,dh,dv:py-sy,di:Math.hypot(dh,py-sy),v:90-Math.atan2(py-sy,dh)*180/Math.PI,E:Z.E0+px,N:Z.N0-pz,Z:P0.y+Z.zoff,los:los(sx,sy,sz,px,py,pz),sx,sy,sz,px,py,pz}}
+function sound(manual){const s=st(),gx=Math.floor(B.x),gz=Math.floor(B.z);if(!inside(gx,gz))return;const d=Math.max(0,Z.S-W.tf[gz*Z.N+gx]+(hash(s.n,gx,gz)-.5)*.06);
+ s.n++;s.prof.push(d);s.maxd=Math.max(s.maxd,d);if(d>8)s.deep=true;rec('Sondaje'+(manual?' manual':''),B.x,B.z,-d,'Prof. '+f2(d)+' m · eco '+f2(2*d/1.5)+' ms · 200 kHz');
+ if(SND.count<600){const m=new T3.Matrix4().makeTranslation(B.x,Z.S+.06,B.z);SND.setMatrixAt(SND.count,m);SND.setColorAt(SND.count,new T3.Color().setHSL(.5+Math.min(d,15)/15*.22,.85,.6));SND.count++;SND.instanceMatrix.needsUpdate=true;SND.instanceColor.needsUpdate=true}
+ sfx('ping');RING.position.set(B.x,Z.S+.05,B.z);RING.scale.setScalar(1);RING.material.opacity=.9;renderMission()}
+function photo(){const s=st(),H=D.y-topAt(D.x,D.z);if(H<5){toast('Sube a más de 5 m sobre el terreno para fotografiar.');return}
+ const w=1.5*H,h=H,r={x0:D.x-w/2,x1:D.x+w/2,z0:D.z-h/2,z1:D.z+h/2},L=s.photos[s.photos.length-1];let ov=0;
+ if(L){const ix=Math.max(0,Math.min(r.x1,L.x1)-Math.max(r.x0,L.x0)),iz=Math.max(0,Math.min(r.z1,L.z1)-Math.max(r.z0,L.z0));ov=ix*iz/(w*h)}
+ s.photos.push(r);if(ov>=.6)s.ov++;
+ Z.cells.forEach(([x,z],i)=>{if(!s.cov[i]&&x+.5>=r.x0&&x+.5<=r.x1&&z+.5>=r.z0&&z+.5<=r.z1){s.cov[i]=1;s.covN++}});
+ Z.gcps.forEach((g,i)=>{if(g[0]+.5>=r.x0&&g[0]+.5<=r.x1&&g[1]+.5>=r.z0&&g[1]+.5<=r.z1)s.seen[i]=1});
+ const pl=new T3.Mesh(new T3.PlaneGeometry(w,h),new T3.MeshBasicMaterial({color:0x19c3e6,transparent:true,opacity:.13,depthWrite:false,side:T3.DoubleSide}));pl.rotation.x=-Math.PI/2;pl.position.set(D.x,colMax(D.x,D.z)+.15,D.z);pl.renderOrder=3;W.group.add(pl);
+ const gsd=H*13.2*100/(8.8*5472);rec('Foto dron',D.x,D.z,D.y+Z.zoff,`AGL ${f2(H)} m · GSD ${f2(gsd)} cm/px · traslape ${Math.round(ov*100)} %`);
+ sfx('shot');if(ov>=.6)fb('ok');const fl=$('#flash');fl.style.opacity=.6;setTimeout(()=>fl.style.opacity=0,90);renderMission()}
+/* ---------- movimiento ---------- */
+function standTop(x,z,cy){const gx=Math.floor(x),gz=Math.floor(z);if(!inside(gx,gz)||gx<1||gz<1||gx>Z.N-2||gz>Z.N-2)return null;let best=-1e9;const g=W.top[gz*Z.N+gx];
+ if(g<=cy+1.05&&!occ(gx,g,gz)&&!occ(gx,g+1,gz))best=g;
+ for(let y=Math.floor(cy)-4;y<=Math.floor(cy)+1;y++){if(y+1>cy+1.05)break;if(occ(gx,y,gz)&&!occ(gx,y+1,gz)&&!occ(gx,y+2,gz))best=Math.max(best,y+1)}
+ if(best<-1e8)return null;if(Z.S>-50&&best<Z.S-.3&&Z.wet(gx,gz))return null;return best}
+function boatOk(x,z){const gx=Math.floor(x),gz=Math.floor(z);if(!inside(gx,gz)||gx<1||gz<1||gx>Z.N-2||gz>Z.N-2)return false;if(W.top[gz*Z.N+gx]>Z.S-.5)return false;const ys=Math.floor(Z.S);return!occ(gx,ys,gz)&&!occ(gx,ys+1,gz)&&!occ(gx,ys-1,gz)}
+const keys={};let UD=0;
+function update(dt){
+ let fx=0,fz=0;if(keys.KeyW||keys.ArrowUp)fz+=1;if(keys.KeyS||keys.ArrowDown)fz-=1;if(keys.KeyA||keys.ArrowLeft)fx-=1;if(keys.KeyD||keys.ArrowRight)fx+=1;
+ fx+=JL.x;fz-=JL.y;const L=Math.hypot(fx,fz);if(L>1){fx/=L;fz/=L}
+ P0.yaw-=JR.x*dt*2.4;P0.pitch=clamp(P0.pitch+JR.y*dt*1.6,.05,1.35);
+ const sy=Math.sin(P0.yaw),cy=Math.cos(P0.yaw),dx=-sy*fz+cy*fx,dz=-cy*fz-sy*fx,mv=Math.hypot(dx,dz)>.05;
+ const slow=fine||keys.ShiftLeft||keys.ShiftRight;
+ if(mode==='pie'||mode==='et'||mode==='nivel'){const sp=slow?.6:5;if(mv){const nx=P0.x+dx*sp*dt,nz=P0.z+dz*sp*dt;
+   if(standTop(nx,nz,P0.y)!==null){P0.x=nx;P0.z=nz}else if(standTop(nx,P0.z,P0.y)!==null)P0.x=nx;else if(standTop(P0.x,nz,P0.y)!==null)P0.z=nz;
+   P0.face=Math.atan2(dx,dz);P0.walk+=dt*(slow?3:10)}
+  const t=standTop(P0.x,P0.z,P0.y);if(t!==null)P0.y+=(t-P0.y)*Math.min(1,dt*14)}
+ if(mode==='sonda'){const s=st(),sp=slow?1.5:6;if(mv){const nx=B.x+dx*sp*dt,nz=B.z+dz*sp*dt;if(boatOk(nx,nz)){s.acc+=Math.hypot(nx-B.x,nz-B.z);B.x=nx;B.z=nz;B.face=Math.atan2(dx,dz)}}
+  if(s.auto&&s.acc>=2){s.acc=0;sound(false)}
+  const A=Z.arch;if(!s.arch&&Math.abs(B.x-(A.ax+.5))<=2.6&&Math.abs(B.z-(A.az+.5))<=2.4){s.arch=true;toast('¡Pasaste bajo La Portada!');renderMission()}}
+ if(mode==='dron'){const sp=slow?2:9;D.x=clamp(D.x+dx*sp*dt,1,Z.N-1);D.z=clamp(D.z+dz*sp*dt,1,Z.N-1);const vy=(keys.Space?1:0)-(keys.KeyC?1:0)+UD;D.y+=vy*(slow?1.5:5)*dt;
+  const fl=colMax(D.x,D.z)+.6,g=topAt(D.x,D.z);if(D.y<fl)D.y=fl;if(D.y>g+120)D.y=g+120;if(mv)D.face=Math.atan2(dx,dz)}
+ if(OCC&&OCC.t!=null){if(mode!=='pie'||Math.hypot(P0.x-OCC.x,P0.z-OCC.z)>.05){OCC=null;toast('Te moviste: ocupación cancelada.')}else if((OCC.t=(performance.now()-OCC.t0)/1000)>=3){OCC='save';act1();OCC=null}}
+}
+/* ---------- HUD ---------- */
+let hudT=0;
+function hud(){const r=(a,b,c='')=>`<tr><td>${a}</td><td class="${c}">${b}</td></tr>`;let h='';
+ if(mode==='pie'){h=`<h4>GNSS RTK · FIX</h4><table>${r('Este',fmt(Z.E0+P0.x))}${r('Norte',fmt(Z.N0-P0.z))}${r('Cota',fmt(P0.y+Z.zoff)+' m')}${r('σ H / V','0,012 / 0,020')}${r('Satélites',14+Math.floor(hash(Math.floor(P0.x/9),Math.floor(P0.z/9),3)*8))}${r('PDOP','1,4')}</table>${OCC&&OCC.t!=null?`<small>Ocupando ${OCC.t.toFixed(1).replace('.',',')} / 3,0 s · ${Math.floor(OCC.t*5)} épocas</small><div class="prog"><i style="width:${Math.min(100,OCC.t/3*100)}%"></i></div>`:''}<small>UTM ${Z.huso||'19S'} · SIRGAS-Chile</small>`}
+ if(mode==='sonda'){const gx=Math.floor(B.x),gz=Math.floor(B.z),d=inside(gx,gz)?Z.S-W.tf[gz*Z.N+gx]:0;h=`<h4>Ecosonda monohaz</h4><table>${r('Este',fmt(Z.E0+B.x))}${r('Norte',fmt(Z.N0-B.z))}${r('Profundidad',f2(d)+' m','ok')}${r('Eco ida y vuelta',f2(2*d/1.5)+' ms')}${r('Sondajes',st().n)}</table><small>Nivel de reducción: 0,00 m (NRS)</small>`}
+ if(mode==='dron'){const H=D.y-topAt(D.x,D.z),gsd=H*13.2*100/(8.8*5472);h=`<h4>Dron RPAS</h4><table>${r('Este',fmt(Z.E0+D.x))}${r('Norte',fmt(Z.N0-D.z))}${r('Altura AGL',f2(H)+' m',H>120?'warn':'')}${r('GSD',f2(gsd)+' cm/px')}${r('Huella',f2(1.5*H)+' × '+f2(H)+' m')}${r('Fotos',st().photos.length)}</table>`}
+ if(mode==='et'){const s=st();if(!s.inst)h=`<h4>Estación total</h4><small>Camina hasta el BM-1 e instala el equipo (F).</small>`;else if(!s.ori)h=`<h4>Estación total</h4><small>Instalada en BM-1. Orienta a la REF-1 (F).</small>`;
+  else{const m=etRead(),p=Z.pts[s.sel],dN=-(p[1]-P0.z),dE=p[0]-P0.x;h=`<h4>Estación total · P${s.sel+1}</h4><table>${r('Hz',m.los?dms(m.az):'—')}${r('V',m.los?dms(m.v):'—')}${r('DI',m.los?f3(m.di)+' m':'—')}${r('DH',m.los?f3(m.dh)+' m':'—')}${r('DV',m.los?f3(m.dv)+' m':'—')}${r('Visual',m.los?'OK':'BLOQUEADA',m.los?'ok':'warn')}${r(dN>=0?'Avanza Norte':'Avanza Sur',f3(Math.abs(dN))+' m')}${r(dE>=0?'Avanza Este':'Avanza Oeste',f3(Math.abs(dE))+' m')}</table>`}}
+ if(mode==='nivel'){const nv=st().nv;if(!nv.inst)h=`<h4>Nivel automático</h4><small>Camina a un punto con visual al BM-1 y al PR-2, idealmente a media distancia, e instala el nivel (F).</small>`;
+  else{const t=nv.LA==null?Z.bm:Z.pr2,D=Math.hypot(t[0]+.5-nv.ix,t[1]+.5-nv.iz),dA=Math.hypot(Z.bm[0]+.5-nv.ix,Z.bm[1]+.5-nv.iz),dB=Math.hypot(Z.pr2[0]+.5-nv.ix,Z.pr2[1]+.5-nv.iz);
+   h=`<h4>Nivel automático</h4><table>${r('Mira en',nv.LA==null?'BM-1 (atrás)':'PR-2 (adelante)')}${r('Distancia',f2(D)+' m')}${r('L atrás',nv.LA!=null?f3(nv.LA):'—')}${r('L adelante',nv.LB!=null?f3(nv.LB):'—')}${r('Δ visuales',f2(Math.abs(dA-dB))+' m',Math.abs(dA-dB)>5?'warn':'ok')}</table><small>Iguala las visuales atrás y adelante para anular curvatura y error de colimación.</small>`}}
+ $('#hud').innerHTML=h}
+/* ---------- cámara y render ---------- */
+const v3=new T3.Vector3();let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(Z&&!paused())update(dt);
+ if(Z){let tx,ty,tz;
+  if(mode==='sonda'){tx=B.x;ty=Z.S+1;tz=B.z;BOAT.position.set(B.x,Z.S-.1,B.z);BOAT.rotation.y=B.face;PL.g.position.set(B.x,Z.S+.1,B.z+.4*Math.cos(B.face));PL.g.rotation.y=B.face}
+  else{PL.g.position.set(P0.x,P0.y,P0.z);PL.g.rotation.y=P0.face;if(mode==='dron'){tx=D.x;ty=D.y;tz=D.z}else{tx=P0.x;ty=P0.y+1.4;tz=P0.z}}
+  const sw=Math.sin(P0.walk)*.6;PL.lL.rotation.x=sw;PL.lR.rotation.x=-sw;PL.aL.rotation.x=-sw*.8;const hp=mode==='et'||mode==='pie';PL.aR.rotation.x=hp?-.3:sw*.8;PL.pole.visible=hp;PL.pr.visible=mode==='et';PL.ant.visible=mode==='pie';PL.jk.visible=mode==='sonda'&&!!EPP.salva;
+  if(mode==='nivel'){const nv=st().nv,t=nv.LA==null?Z.bm:Z.pr2,x=t[0]+.5,z=t[1]+.5,ry=nv.inst?Math.atan2(nv.ix-x,nv.iz-z):0;NPC.g.rotation.y=ry;NPC.g.position.set(x-Math.sin(ry)*.35,topAt(x,z),z-Math.cos(ry)*.35)}
+  if(mode==='dron'){DRONE.position.set(D.x,D.y,D.z);DRONE.rotation.y=D.face;rotors.forEach((r,i)=>r.rotation.y+=dt*(30+i));const H=D.y-topAt(D.x,D.z),w=.75*H,h=.5*H,y=colMax(D.x,D.z)+.2,a=FP.geometry.attributes.position;
+   a.array.set([D.x-w,y,D.z-h,D.x+w,y,D.z-h,D.x+w,y,D.z+h,D.x-w,y,D.z+h]);a.needsUpdate=true}
+  if(mode==='et'&&st().inst){const m=etRead();const a=LOS.geometry.attributes.position;a.array.set([m.sx,m.sy+.27,m.sz,m.px+.45*Math.cos(P0.face),m.py,m.pz-.45*Math.sin(P0.face)]);a.needsUpdate=true;LOS.material.color.setHex(m.los?0x7ff0a0:0xff5a3c);LOS.visible=true}else LOS.visible=false;
+  if(RING.material.opacity>0){RING.scale.multiplyScalar(1+dt*3);RING.material.opacity=Math.max(0,RING.material.opacity-dt*1.4)}
+  const cp=Math.cos(P0.pitch),d=P0.dist;let cx=tx+Math.sin(P0.yaw)*cp*d,cy=ty+Math.sin(P0.pitch)*d,cz=tz+Math.cos(P0.yaw)*cp*d;const fl=(inside(Math.floor(cx),Math.floor(cz))?colMax(cx,cz):-14)+.6;if(cy<fl)cy=fl;
+  cam.position.lerp(v3.set(cx,cy,cz),Math.min(1,dt*8));cam.lookAt(tx,ty,tz);
+  if((hudT+=dt)>.1){hudT=0;hud();guideUI()}}
+ if(pvR&&!$('#prep').hidden&&pvP){pvA+=dt*.8;pvP.g.rotation.y=pvA;pvR.render(pvS,pvC)}
+ renderer.render(scene,cam);requestAnimationFrame(frame)}
+/* ---------- controles ---------- */
+function joy(el){const o={x:0,y:0,id:null},k=el.querySelector('i');
+ const mv=e=>{if(e.pointerId!==o.id)return;const r=el.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const L=Math.hypot(dx,dy),M=r.width/2-18;if(L>M){dx*=M/L;dy*=M/L}o.x=dx/M;o.y=dy/M;k.style.transform=`translate(${dx}px,${dy}px)`};
+ const up=e=>{if(e.pointerId!==o.id)return;o.id=null;o.x=o.y=0;k.style.transform=''};
+ el.addEventListener('pointerdown',e=>{o.id=e.pointerId;el.setPointerCapture(e.pointerId);mv(e)});el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);return o}
+const JL=joy($('#joyL')),JR=joy($('#joyR'));
+const cv=$('#c');let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId);cv.focus()});
+cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;P0.yaw-=(e.clientX-drag.x)*.006;P0.pitch=clamp(P0.pitch+(e.clientY-drag.y)*.004,.05,1.35);drag.x=e.clientX;drag.y=e.clientY});
+const endDrag=()=>drag=null;cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+cv.addEventListener('wheel',e=>{P0.dist=clamp(P0.dist*(e.deltaY>0?1.1:.9),3,mode==='dron'?60:30)},{passive:true});
+addEventListener('keydown',e=>{if(/SELECT|TEXTAREA|INPUT/.test(e.target.tagName))return;if(paused())return;keys[e.code]=true;if(e.repeat)return;
+ if(['KeyF','KeyG','KeyL'].includes(e.code))e.preventDefault();if(e.code==='KeyF')act1();if(e.code==='KeyG')act2();if(e.code==='KeyL')toggleLib();if(e.code==='Escape')$('#lib').hidden=true;if(e.code==='Space')e.preventDefault()});
+addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+[['#up',1],['#dn',-1]].forEach(([s,v])=>{const b=$(s);b.addEventListener('pointerdown',e=>{UD=v;b.setPointerCapture(e.pointerId)});const u=()=>UD=0;b.addEventListener('pointerup',u);b.addEventListener('pointercancel',u)});
+$('#a1').onclick=act1;$('#a2').onclick=act2;
+$('#fine').onclick=()=>{fine=!fine;$('#fine').classList.toggle('on',fine);$('#fine').setAttribute('aria-pressed',fine)};
+$('#bmis').onclick=()=>{const m=$('#mis');m.hidden=!m.hidden;$('#bmis').setAttribute('aria-pressed',!m.hidden);$('#bmis').classList.toggle('on',!m.hidden)};
+function toggleLib(){const l=$('#lib');l.hidden=!l.hidden;if(!l.hidden)renderLib()}
+$('#blib').onclick=toggleLib;$('#cls').onclick=()=>$('#lib').hidden=true;
+$('#clr').onclick=()=>{REC.length=0;$('#blib').textContent='Libreta (0)';renderLib()};
+$('#cpy').onclick=()=>{const t=csv();const ta=$('#csv');ta.value=t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('CSV copiado al portapapeles.')).catch(()=>{ta.hidden=false;ta.select();toast('Selecciona y copia el CSV del recuadro.')})};
+$('#dwn').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv()],{type:'text/csv'}));a.download='libreta_geoian.csv';document.body.appendChild(a);a.click();a.remove();toast('Descarga iniciada (si no aparece, usa Copiar CSV).')}catch(e){toast('Usa Copiar CSV.')}};
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){setMode(b.dataset.m);cv.focus()}});
+$('#mis').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b){st().sel=+b.dataset.p;refreshActions();renderMission()}});
+$('#zsel').addEventListener('change',e=>{buildZone(e.target.value);prepOpen()});
+document.querySelectorAll('#zones button').forEach(b=>b.addEventListener('click',()=>{audio();musicStart();$('#start').hidden=true;buildZone(b.dataset.z);resize();prepOpen()}));
+$('#mis').hidden=innerWidth<=720;$('#bmis').classList.toggle('on',!$('#mis').hidden);
+for(const k in ZONES)ZONES[k].key=k;
+/* ---------- pausa, sonido y música ---------- */
+function paused(){return !$('#start').hidden||!$('#prep').hidden||!$('#scope').hidden||!$('#brief').hidden||!$('#win').hidden}
+let AC=null;const MU={on:true,timer:null,step:0,next:0,master:null,mg:null,sg:null};
+try{MU.on=localStorage.getItem('geoian.music')!=='0'}catch(e){}
+function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MU.master=AC.createGain();MU.master.gain.value=.9;MU.master.connect(AC.destination);MU.mg=AC.createGain();MU.mg.gain.value=.3;MU.mg.connect(MU.master);MU.sg=AC.createGain();MU.sg.gain.value=.55;MU.sg.connect(MU.master)}catch(e){AC=null}}
+ if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,t,d,type,g,dest){const o=AC.createOscillator(),a=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.012);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(dest);o.start(t);o.stop(t+d+.05)}
+let NB=null;function noiseHit(t,d,g,dest,hp){if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);const c=NB.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+ const src=AC.createBufferSource();src.buffer=NB;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp||7000;const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(f);f.connect(a);a.connect(dest);src.start(t);src.stop(t+d+.02)}
+const SONG={anto:{root:62,bpm:100,seed:3,prog:[[0,'M'],[7,'M'],[9,'m'],[5,'M']]},mina:{root:57,bpm:92,seed:5,minor:1,prog:[[0,'m'],[8,'M'],[3,'M'],[10,'M']]},obra:{root:60,bpm:112,seed:7,prog:[[0,'M'],[9,'m'],[5,'M'],[7,'M']]},sur:{root:55,bpm:84,seed:11,prog:[[5,'M'],[0,'M'],[7,'M'],[9,'m']]}};
+function sched(){if(!AC||!MU.on||!Z)return;const S=SONG[Z.key],sd=60/S.bpm/2,PS=S.minor?[0,3,5,7,10]:[0,2,4,7,9];if(MU.next<AC.currentTime)MU.next=AC.currentTime+.05;
+ while(MU.next<AC.currentTime+.3){const st=MU.step,bar=Math.floor(st/8)%4,b8=st%8,cr=S.prog[bar][0],tri=S.prog[bar][1]==='m'?[0,3,7]:[0,4,7],root=S.root+cr,t=MU.next;
+  if(b8%4===0)tone(mtof(root-24),t,sd*1.9,'triangle',.55,MU.mg);
+  if(b8%4===2)tone(mtof(root-17),t,sd*.9,'triangle',.4,MU.mg);
+  tone(mtof(root+tri[b8%3]),t,sd*.9,'sine',.16,MU.mg);
+  if(b8%2===1)noiseHit(t,.05,.12,MU.mg);
+  const ph=st%32,var2=Math.floor(st/64)%2,h=hash(ph,var2,S.seed);
+  if(h<.5){const dg=Math.floor(hash(ph,7+var2,S.seed)*5),oc=hash(ph,9,S.seed)<.3?24:12;tone(mtof(S.root+PS[dg]+oc),t,sd*(h<.18?1.9:.9),'square',.06,MU.mg)}
+  MU.step++;MU.next+=sd}}
+function musicStart(){if(!MU.on||!audio())return;if(!MU.timer){MU.next=AC.currentTime+.1;MU.timer=setInterval(sched,60)}}
+function musicStop(){clearInterval(MU.timer);MU.timer=null}
+function musicLbl(){$('#bmus').textContent='Música: '+(MU.on?'sí':'no');$('#bmus').setAttribute('aria-pressed',MU.on);$('#bmus').classList.toggle('on',MU.on)}
+$('#bmus').onclick=()=>{MU.on=!MU.on;try{localStorage.setItem('geoian.music',MU.on?'1':'0')}catch(e){}musicLbl();MU.on?musicStart():musicStop()};musicLbl();
+function sfx(k){if(!audio())return;const t=AC.currentTime,d=MU.sg;
+ if(k==='ok'){tone(784,t,.16,'square',.22,d);tone(1175,t+.1,.3,'square',.22,d)}
+ if(k==='bad'){tone(170,t,.28,'sawtooth',.22,d);tone(120,t+.13,.32,'sawtooth',.22,d)}
+ if(k==='near')tone(1320,t,.14,'sine',.3,d);
+ if(k==='ping')tone(2400,t,.07,'sine',.12,d);
+ if(k==='shot')noiseHit(t,.12,.5,d,3000);
+ if(k==='win')[523,659,784,1047,1319].forEach((f,i)=>tone(f,t+i*.12,.4,'square',.2,d))}
+let edT;function fb(k){const e=$('#edge');e.style.setProperty('--ec',k==='ok'?'#2ecc71':'#ff4d3a');e.style.opacity=.9;clearTimeout(edT);edT=setTimeout(()=>e.style.opacity=0,380);sfx(k)}
+cv.addEventListener('pointerdown',()=>{if(MU.on&&AC&&AC.state==='suspended')AC.resume().catch(()=>{})});
+/* ---------- briefing y cierre ---------- */
+const BRIEF={
+anto:{p:'Un puerto necesita el plano del fondo marino frente a La Portada. Primero compruebas tu GNSS en un punto conocido y luego levantas el fondo con la ecosonda.',s:['<b>A pie · GNSS:</b> camina hasta el <b>BM-1</b> (el faro te guía) y pulsa <b>Medir GNSS (F)</b>. Quédate quieto 3 s: así compruebas que el equipo entrega la cota correcta antes de sondear.','Ve al <b>muelle</b> y cambia a <b>Lancha · Ecosonda</b>.','Navega en <b>líneas paralelas</b>: la ecosonda registra un sondaje cada 2 m. Observa el perfil del fondo en el panel.','Sal mar adentro hasta superar <b>8 m de profundidad</b>.','Pasa con la lancha <b>bajo el arco de La Portada</b>.','Completa <b>40 sondajes</b> y revisa tu libreta de campo.']},
+mina:{p:'La faena necesita un modelo 3D actualizado del tranque de relaves. Los GCP (tableros de ajedrez) amarran las fotos del dron a coordenadas reales.',s:['<b>A pie · GNSS:</b> camina a un <b>GCP</b> y mídelo (F), quieto 3 s.','Cambia a <b>Dron RPAS</b> y sube a <b>20–30 m sobre el terreno</b> (Espacio o ▲). El indicador se pone verde a la altura correcta.','Vuela sobre el tranque y toma una foto (<b>F</b>) cuando el traslape con la anterior esté en <b>verde (60–85 %)</b>.','Haz que los <b>6 GCP</b> aparezcan en alguna foto y cubre el <b>80 % del tranque</b>.']},
+obra:{p:'Comienza la construcción de un edificio. Debes llevar al terreno las coordenadas del proyecto y dar cota a un nuevo punto de referencia.',s:['Cambia a <b>Estación total</b>, camina al <b>BM-1</b> e instala (F). Luego <b>orienta a la REF-1</b> (F).','Elige un punto <b>P</b> en el panel. Camina con el prisma: el indicador pasa de rojo a amarillo y a verde cuando estás a <b>0,10 m o menos</b>. Usa <b>Paso fino</b> y estaca con <b>G</b>.','Mide <b>3 puntos de detalle</b> (F).','Cambia a <b>Nivel y mira</b>: instala el nivel cerca del punto medio entre BM-1 y PR-2, lee la mira <b>atrás</b> y <b>adelante</b>, y calcula la <b>cota del PR-2</b>.']},
+sur:{p:'Un propietario quiere subdividir su campo junto al lago. Debes mensurar el lote y verificar que cumpla la superficie mínima de 0,5 ha.',s:['<b>A pie · GNSS:</b> recorre los mojones <b>M-1 a M-4</b> y mide cada uno a menos de 1 m (F), quieto 3 s.','El panel calcula la <b>superficie del lote</b>: debe ser de 0,5 ha o más.','Cambia a <b>Dron RPAS</b>, sube a 20–30 m y fotografía el predio con traslape en <b>verde</b> hasta cubrir el <b>70 %</b>.']}};
+function openBrief(){const b=BRIEF[Z.key];$('#bfT').textContent='Briefing · '+Z.name;$('#bfP').textContent=b.p;$('#bfL').innerHTML=b.s.map(x=>`<li>${x}</li>`).join('');$('#brief').hidden=false;$('#bfGo').focus()}
+$('#bfGo').onclick=()=>{$('#brief').hidden=true;cv.focus();musicStart();toast(`¡A terreno, ${LOOK.nm}! Sigue la flecha y el faro de luz.`)};
+$('#bbf').onclick=()=>{if(Z&&W.epp)openBrief()};
+function winShow(){sfx('win');const n=Z.goals(st()).length+1;$('#winP').textContent=`${Z.name}: completaste los ${n} objetivos. Tu libreta tiene ${REC.length} registros listos para exportar.`;$('#win').hidden=false}
+$('#winL').onclick=()=>{$('#win').hidden=true;toggleLib()};$('#winX').onclick=()=>{$('#win').hidden=true;cv.focus()};$('#winZ').onclick=()=>{$('#win').hidden=true;$('#start').hidden=false};
+/* ---------- guía: flecha, faro y semáforo ---------- */
+const BEA=new T3.Group();{const c=new T3.Mesh(new T3.CylinderGeometry(.35,.35,26,16,1,true),new T3.MeshBasicMaterial({color:0xff4d3a,transparent:true,opacity:.28,depthWrite:false,side:T3.DoubleSide}));c.position.y=13;BEA.add(c);const r=new T3.Mesh(new T3.RingGeometry(.82,1,32),new T3.MeshBasicMaterial({color:0xff4d3a,transparent:true,opacity:.9,side:T3.DoubleSide,depthWrite:false}));r.rotation.x=-Math.PI/2;r.position.y=.08;BEA.add(r);BEA.ring=r}BEA.visible=false;scene.add(BEA);
+const GC={g:'#2ecc71',a:'#f2b200',r:'#ff4d3a'};let gPrev='';
+function guide(){const s=st(),k=Z.key,E=mode==='sonda'?B:mode==='dron'?D:P0;
+ const pt=(x,z,r,t)=>({x,z,r,t}),mt=(t,v,col)=>({t,v,col});
+ const near=L=>L.reduce((a,p)=>Math.hypot(p[0]+.5-E.x,p[1]+.5-E.z)<Math.hypot(a[0]+.5-E.x,a[1]+.5-E.z)?p:a);
+ const flight=(cells,cov,gcps,seen)=>{if(mode!=='dron')return mt('Cambia a "Dron RPAS" para el vuelo fotogramétrico','','r');
+  const H=D.y-topAt(D.x,D.z);if(H<18||H>35)return mt(H<18?'Sube el dron a 20–30 m sobre el terreno (Espacio o ▲)':'Baja el dron a 20–30 m (C o ▼)',f2(H).replace('.',',')+' m AGL',H>=14&&H<=40?'a':'r');
+  const L=s.photos[s.photos.length-1];if(L){const w=1.5*H,h=H,ix=Math.max(0,Math.min(D.x+w/2,L.x1)-Math.max(D.x-w/2,L.x0)),iz=Math.max(0,Math.min(D.z+h/2,L.z1)-Math.max(D.z-h/2,L.z0)),p=Math.round(ix*iz/(w*h)*100);
+   if(p>=60&&p<=85)return mt('Traslape correcto: ¡toma la foto! (F)',p+' %','g');if(p>85)return mt('Avanza: el traslape con la foto anterior es excesivo',p+' %','a');if(p>0)return mt('Traslape bajo: retrocede hacia la foto anterior',p+' %','r')}
+  if(gcps){const u=gcps.filter((g,i)=>!seen[i]);if(u.length){const g=near(u);return pt(g[0]+.5,g[1]+.5,H*.45,'Vuela sobre el GCP y toma la foto (F)')}}
+  let best=null,bd=1e9;for(let i=0;i<cells.length;i+=3){if(cov[i])continue;const c=cells[i],d=Math.hypot(c[0]+.5-D.x,c[1]+.5-D.z);if(d<bd){bd=d;best=c}}
+  return best?pt(best[0]+.5,best[1]+.5,H*.45,'Vuela a la zona sin cubrir y toma la foto (F)'):null};
+ if(k==='anto'){if(!s.gnss)return mode==='pie'?pt(Z.bm[0]+.5,Z.bm[1]+.5,1.5,'Camina al BM-1 y mide con GNSS (F)'):mt('Cambia a "A pie · GNSS" para verificar el BM-1','','r');
+  if(mode!=='sonda')return pt(Z.pier.root+.5,Z.pier.z,3,'Ve al muelle y cambia a "Lancha · Ecosonda"');
+  const gx=Math.floor(B.x),gz=Math.floor(B.z),dp=inside(gx,gz)?Z.S-W.tf[gz*Z.N+gx]:0;
+  if(!s.deep)return mt('Navega mar adentro hasta superar 8 m de profundidad',f2(dp).replace('.',',')+' m',dp>8?'g':dp>5?'a':'r');
+  if(!s.arch)return pt(Z.arch.ax+.5,Z.arch.az+.5,2.4,'Pasa con la lancha bajo el arco de La Portada');
+  if(s.n<40)return mt('Completa los sondajes en líneas paralelas',`${s.n}/40`,s.n>=28?'a':'r');return null}
+ if(k==='mina'){if(!s.gnss)return mode==='pie'?(g=>pt(g[0]+.5,g[1]+.5,1.2,'Camina a un GCP y mídelo con GNSS (F)'))(near(Z.gcps)):mt('Cambia a "A pie · GNSS" para medir un GCP','','r');
+  if(Z.goals(s).every(x=>x[1]))return null;return flight(Z.cells,s.cov,Z.gcps,s.seen)}
+ if(k==='sur'){const i=s.mj.findIndex(v=>!v);if(i>=0){if(mode!=='pie')return mt('Cambia a "A pie · GNSS" para medir los mojones','','r');const g=near(Z.gcps.filter((q,j)=>!s.mj[j]));return pt(g[0]+.5,g[1]+.5,1,`Mide el mojón M-${Z.gcps.indexOf(g)+1} con GNSS (F)`)}
+  if(Z.goals(s).every(x=>x[1]))return null;return flight(Z.cells,s.cov,null,null)}
+ if(k==='obra'){const nv=s.nv,etDone=s.inst&&s.ori&&s.done.every(Boolean)&&s.det>=3;
+  if(mode==='nivel'&&!nv.cota){if(!nv.inst)return pt((Z.bm[0]+Z.pr2[0])/2+.5,(Z.bm[1]+Z.pr2[1])/2+.5,4,'Instala el nivel cerca del punto medio entre BM-1 y PR-2 (F)');
+   if(nv.LA==null||nv.LB==null){if(Math.hypot(P0.x-nv.ix,P0.z-nv.iz)>2.2)return pt(nv.ix,nv.iz,2.2,'Vuelve al nivel para mirar por el anteojo');return mt('Mira por el anteojo (F) y lee la mira',nv.LA==null?'atrás · BM-1':'adelante · PR-2','g')}
+   return mt('Calcula la cota del PR-2 en el panel de misión','','a')}
+  if(mode==='et'&&!etDone){if(!s.inst)return pt(Z.bm[0]+.5,Z.bm[1]+.5,2.5,'Camina al BM-1 e instala la estación (F)');if(!s.ori)return mt('Orienta la estación a la REF-1 (F)','','a');
+   if(!s.done.every(Boolean)){const p=Z.pts[s.sel];return pt(p[0],p[1],.10,`Replantea P${s.sel+1} y estaca con G (tolerancia 0,10 m)`)}
+   return mt('Mide 3 puntos de detalle con la estación (F)',`${s.det}/3`,'a')}
+  if(!etDone)return mt('Cambia a "Estación total" para replantear','','r');if(!nv.cota)return mt('Cambia a "Nivel y mira" para nivelar el PR-2','','r');return null}
+ return null}
+function guideUI(){const el=$('#guide');if(!Z||!W.epp||paused()){el.hidden=true;BEA.visible=false;return}const g=guide(),A=$('#gArr');el.hidden=false;
+ if(!g){el.style.setProperty('--gc',GC.g);$('#gTx').textContent='Misión cumplida: revisa y exporta tu libreta';$('#gVal').textContent='';A.style.visibility='hidden';BEA.visible=false;return}
+ let col=g.col||'r',val=g.v||'';
+ if(g.x!=null){const E=mode==='sonda'?B:mode==='dron'?D:P0,vx=g.x-E.x,vz=g.z-E.z,d=Math.hypot(vx,vz);col=d<=g.r?'g':(g.r<.5?d<=1:d<=g.r+6)?'a':'r';val=(d<10?f2(d).replace('.',','):Math.round(d))+' m';
+  const sy=Math.sin(P0.yaw),cy=Math.cos(P0.yaw),fa=-sy*vx-cy*vz,rb=cy*vx-sy*vz;A.style.transform=`rotate(${Math.atan2(rb,fa)}rad)`;A.style.visibility='visible';
+  BEA.position.set(g.x,mode==='sonda'?Z.S:colMax(g.x,g.z),g.z);BEA.ring.scale.setScalar(Math.max(.3,Math.min(g.r,8)));BEA.children.forEach(m=>m.material.color.set(GC[col]));BEA.visible=true}
+ else{A.style.visibility='hidden';BEA.visible=false}
+ el.style.setProperty('--gc',GC[col]);$('#gTx').textContent=g.t;$('#gVal').textContent=val;
+ const key=g.t+col;if(col==='g'&&gPrev!==key)sfx('near');gPrev=key}
+/* ---------- fichas de instrumento ---------- */
+const INFO={
+pie:['Receptor GNSS RTK','Posición (Este, Norte) y cota de un punto, con precisión de 1 a 3 cm.','El receptor del bastón rastrea satélites GPS, GLONASS, Galileo y BeiDou. Una base o una red RTK le envía correcciones en tiempo real y la solución pasa a "FIX". La altura elipsoidal se convierte en cota ortométrica con un modelo geoidal.','Este, Norte, cota, precisiones σH y σV, PDOP, satélites y tiempo de ocupación.',['Nivela la burbuja del bastón sobre el punto.','Espera la solución FIX y un PDOP bajo.','Ocupa el punto sin moverte (3 s, unas 15 épocas).','Guarda el punto con su código.']],
+sonda:['Ecosonda monohaz y GNSS','Profundidad del fondo bajo la lancha.','El transductor emite un pulso acústico de 200 kHz y mide el tiempo de ida y vuelta del eco. Profundidad = velocidad del sonido (≈ 1500 m/s) × tiempo / 2. El GNSS da la posición de cada sondaje y la profundidad se reduce por calado y marea al nivel de reducción de sondas (NRS).','Este, Norte, profundidad, tiempo del eco y hora.',['Calibra el calado y la velocidad del sonido.','Navega en líneas paralelas (transectos) a velocidad constante.','Registra un sondaje cada 2 m (modo automático).','Aplica la corrección de marea y genera el plano batimétrico.']],
+dron:['Dron RPAS con cámara RGB','Fotografías aéreas verticales con traslape para fotogrametría.','Con traslape frontal ≥ 70 % y lateral ≥ 60 %, un software SfM (Pix4D, Metashape) reconstruye la nube de puntos, el modelo digital de superficie y el ortomosaico. Los GCP medidos con GNSS amarran el modelo a coordenadas reales.','Cada foto con su posición, altura de vuelo, GSD (cm/píxel) y traslape.',['Completa la lista de prevuelo y verifica que la zona esté autorizada.','Define la altura según el GSD requerido.','Vuela en franjas manteniendo el traslape.','Asegúrate de que todos los GCP aparezcan en las fotos.']],
+et:['Estación total y prisma','Ángulo horizontal (Hz), ángulo vertical (V) y distancia al prisma.','El distanciómetro (EDM) mide la distancia inclinada DI con un haz infrarrojo y los círculos miden Hz y V. Instalada en un punto conocido y orientada a una referencia: DH = DI · sen V, E = E₀ + DH · sen Az y N = N₀ + DH · cos Az. En replanteo se calcula al revés: la estación indica cuánto mover el prisma.','Hz, V, DI, DH, DV y coordenadas del prisma.',['Centra y nivela la estación sobre el BM-1.','Orienta a la REF-1 (acimut conocido).','Sostén el prisma vertical sobre el punto.','Mide o replantea hasta quedar dentro de tolerancia.']],
+nivel:['Nivel automático y mira','Desnivel entre dos puntos, con precisión milimétrica.','El nivel define una visual horizontal. Se lee la mira sobre el punto de cota conocida (lectura atrás) y sobre el punto nuevo (lectura adelante). Δh = L atrás − L adelante; cota B = cota A + Δh.','Lecturas atrás y adelante, distancias y cota calculada.',['Instala el nivel a media distancia entre ambos puntos.','Lee la mira sobre el BM-1 (atrás).','El alarife lleva la mira al PR-2; lee adelante.','Calcula el desnivel y la cota del PR-2.']]};
+function infoCard(){const I=INFO[mode];if(!I)return'';return `<details class="ins" open><summary>Instrumento: ${I[0]}</summary><dl><dt>Qué mide</dt><dd>${I[1]}</dd><dt>Cómo lo hace</dt><dd>${I[2]}</dd><dt>Qué queda en la libreta</dt><dd>${I[3]}</dd></dl><b style="font-size:12.5px;color:#ff7a1a">Paso a paso</b><ol>${I[4].map(x=>`<li>${x}</li>`).join('')}</ol></details>`}
+/* ---------- personaje y EPP ---------- */
+let pvR=null,pvS=null,pvC=null,pvP=null,pvA=0;
+function prepOpen(){$('#prepZ').textContent=`Faena: ${Z.name}. Elige tu personaje y verifica tu equipo de protección personal (EPP).`;$('#nm').value=LOOK.nm;renderOpts();renderEpp();$('#prepMsg').hidden=true;$('#prep').hidden=false;
+ if(!pvR){pvR=new T3.WebGLRenderer({canvas:$('#pv'),antialias:true,alpha:true});pvS=new T3.Scene();pvS.add(new T3.HemisphereLight(0xffffff,0x8a6a4a,.85));const l=new T3.DirectionalLight(0xffffff,.7);l.position.set(3,5,4);pvS.add(l);pvC=new T3.PerspectiveCamera(30,1,.1,50);pvC.position.set(0,1.45,5.8);pvC.lookAt(0,1.12,0)}
+ pvBuild();requestAnimationFrame(()=>{const c=$('#pv');pvR.setPixelRatio(Math.min(devicePixelRatio,2));pvR.setSize(c.clientWidth,c.clientHeight,false);pvC.aspect=c.clientWidth/Math.max(1,c.clientHeight);pvC.updateProjectionMatrix()})}
+function pvBuild(){if(!pvS)return;if(pvP)pvS.remove(pvP.g);pvP=person(LOOK,EPP);pvP.g.rotation.y=pvA;pvS.add(pvP.g)}
+function renderOpts(){document.querySelectorAll('#prep .opt').forEach(el=>{const k=el.dataset.k;el.innerHTML=OPT[k].map((v,i)=>Array.isArray(v)?`<button data-v="${v[0]}" aria-pressed="${LOOK[k]===v[0]}" class="${LOOK[k]===v[0]?'on':''}">${v[1]}</button>`:`<button class="sw2 ${LOOK[k]===i?'on':''}" data-v="${i}" aria-pressed="${LOOK[k]===i}" aria-label="Opción ${i+1}" style="background:#${v.toString(16).padStart(6,'0')}"></button>`).join('')})}
+function renderEpp(){$('#eppL').innerHTML=EPPI.map(([id,t,z])=>{const q=z.includes(Z.key);return `<label class="${EPP[id]?'ok':''}"><input type="checkbox" data-e="${id}" ${EPP[id]?'checked':''}><span>${t}${q?'<em>Obligatorio en esta faena</em>':''}</span></label>`}).join('')}
+document.querySelectorAll('#prep .opt').forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=el.dataset.k;LOOK[k]=Array.isArray(OPT[k][0])?b.dataset.v:+b.dataset.v;if(k==='gen'&&/^Geomensor[a]?$/.test(LOOK.nm)){LOOK.nm=LOOK.gen==='f'?'Geomensora':'Geomensor';$('#nm').value=LOOK.nm}renderOpts();pvBuild()}));
+$('#nm').addEventListener('input',e=>{LOOK.nm=e.target.value.trim()||'Geomensor/a'});
+$('#eppL').addEventListener('change',e=>{const c=e.target.closest('input[data-e]');if(!c)return;EPP[c.dataset.e]=c.checked;$('#prepMsg').hidden=true;c.closest('label').classList.toggle('ok',c.checked);pvBuild()});
+$('#goT').onclick=()=>{const miss=EPPI.filter(([id,t,z])=>z.includes(Z.key)&&!EPP[id]).map(x=>x[1]);const m=$('#prepMsg');
+ if(miss.length){m.hidden=false;m.textContent='Falta EPP obligatorio para esta faena: '+miss.join(' · ')+'.';fb('bad');return}
+ W.epp=true;$('#prep').hidden=true;applyLook();setMode(mode);openBrief()};
+$('#bper').onclick=()=>{if(Z)prepOpen()};
+/* ---------- nivel y mira (módulo de MensuraLab) ---------- */
+const RAD=Math.PI/180,FOV=1.4167,tolMM=D=>D<=30?1:D<=60?2:D<=80?3:5;
+function drawRod(ctx,x0,w,ppm,yOf,hmin,hmax,L,simple){const yTop=yOf(L),yBot=yOf(0);ctx.fillStyle='#f5f0d8';ctx.fillRect(x0,yTop,w,yBot-yTop);
+ const g=ctx.createLinearGradient(x0,0,x0+w,0);g.addColorStop(0,'rgba(0,0,0,.16)');g.addColorStop(.08,'rgba(0,0,0,0)');g.addColorStop(.92,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.2)');ctx.fillStyle=g;ctx.fillRect(x0,yTop,w,yBot-yTop);
+ const i0=Math.max(0,Math.floor(hmin*10)),i1=Math.min(L*10-1,Math.floor(hmax*10)),cm=ppm/100;
+ for(let i=i0;i<=i1;i++){const col=Math.floor(i/10)%2===0?'#111':'#c1121f',yb=yOf(i/10);ctx.fillStyle=col;
+  if(simple){if(i%2===0)ctx.fillRect(x0+w*.08,yb-10*cm,w*.4,10*cm)}
+  else{for(const c of[0,2,4])ctx.fillRect(x0+w*.06,yb-(c+1)*cm,w*.3,cm);ctx.fillRect(x0+w*.06,yb-5*cm,w*.075,5*cm);for(const c of[6,8])ctx.fillRect(x0+w*.24,yb-(c+1)*cm,w*.3,cm);ctx.fillRect(x0+w*.465,yb-9*cm,w*.075,3*cm);ctx.fillStyle='#111';ctx.fillRect(x0,yb-Math.max(.6,cm*.06),w,Math.max(1.2,cm*.12)/1.2)}
+  const fpx=simple?0:.062*ppm/.72;if(fpx>=5){ctx.fillStyle=col;ctx.font=`bold ${fpx}px "Arial Narrow",Arial,sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText(String(i).padStart(2,'0'),x0+w*.765,yb-.014*ppm,w*.4)}}
+ if(simple){ctx.fillStyle='#333';ctx.font='bold 20px Arial';ctx.textAlign='center';for(let m=0;m<L;m++)ctx.fillText(m,x0+w*.76,yOf(m+.5)+6)}
+ ctx.strokeStyle='#2a2a2a';ctx.lineWidth=Math.max(1,w*.012);ctx.strokeRect(x0,yTop,w,yBot-yTop)}
+drawRod(rodC.getContext('2d'),0,32,128,h=>512-h*128,0,4,4,true);ROD.material.map.needsUpdate=true;
+function drawTel(){const cv2=$('#tel'),S=cv2.clientWidth;if(!S||!SC)return;const dpr=devicePixelRatio||1;cv2.width=cv2.height=Math.round(S*dpr);const ctx=cv2.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const cx=S/2,cy=S/2,R=S/2-6,vis=2*SC.D*Math.tan(FOV/2*RAD),ppm=2*R/vis,yOf=h=>cy-(h-SC.h)*ppm;
+ ctx.clearRect(0,0,S,S);ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,2*Math.PI);ctx.clip();
+ const bg=ctx.createLinearGradient(0,0,0,S);bg.addColorStop(0,'#cfe1ea');bg.addColorStop(.55,'#bfd0b8');bg.addColorStop(1,'#9fae8c');ctx.fillStyle=bg;ctx.fillRect(0,0,S,S);
+ for(let i=0;i<9;i++){const bx=hash(i,SC.seed,1)*S,by=hash(i,SC.seed,2)*S,br=(.15+hash(i,SC.seed,3)*.3)*S,gg=ctx.createRadialGradient(bx,by,0,bx,by,br),tone=['120,150,110','150,170,140','200,215,220','140,130,105'][Math.floor(hash(i,SC.seed,4)*4)];gg.addColorStop(0,`rgba(${tone},.55)`);gg.addColorStop(1,`rgba(${tone},0)`);ctx.fillStyle=gg;ctx.fillRect(0,0,S,S)}
+ const yG=yOf(0);if(yG<S+5){const gr=ctx.createLinearGradient(0,yG,0,yG+S*.5);gr.addColorStop(0,'#77714f');gr.addColorStop(1,'#8d8763');ctx.fillStyle=gr;ctx.fillRect(0,yG,S,S)}
+ const w=.085*ppm,x0=cx+SC.off*ppm-w/2;drawRod(ctx,x0,w,ppm,yOf,SC.h-vis/2-.1,SC.h+vis/2+.1,4,false);ctx.restore();
+ const vg=ctx.createRadialGradient(cx,cy,R*.72,cx,cy,R);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=vg;ctx.beginPath();ctx.arc(cx,cy,R,0,2*Math.PI);ctx.fill();
+ const sOff=R/(200*Math.tan(FOV/2*RAD));ctx.strokeStyle='rgba(0,0,0,.9)';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(cx-R,cy);ctx.lineTo(cx+R,cy);ctx.moveTo(cx,cy-R);ctx.lineTo(cx,cy+R);ctx.moveTo(cx-R*.2,cy-sOff);ctx.lineTo(cx+R*.2,cy-sOff);ctx.moveTo(cx-R*.2,cy+sOff);ctx.lineTo(cx+R*.2,cy+sOff);ctx.stroke();
+ ctx.strokeStyle='#000';ctx.lineWidth=5;ctx.beginPath();ctx.arc(cx,cy,R,0,2*Math.PI);ctx.stroke();
+ if(SC.help){const mm=Math.round(SC.h*1000),dm=Math.floor(mm/100),ya=yOf(dm/10),yb=yOf((dm+1)/10),xr=x0+w;ctx.strokeStyle='#f2a900';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(xr+8,ya);ctx.lineTo(xr+16,ya);ctx.lineTo(xr+16,yb);ctx.lineTo(xr+8,yb);ctx.stroke();
+  const t=`Decímetro "${String(dm).padStart(2,'0')}" → ${(dm/10).toFixed(1).replace('.',',')} m`;ctx.font='600 13px Inter,Arial';const tw=ctx.measureText(t).width+12;let ty=clamp((ya+yb)/2,cy-R*.6,cy+R*.6);if(Math.abs(ty-cy)<16)ty+=26;const tx=Math.max(cx-R*.8,Math.min(xr+22,cx+R*.8-tw));ctx.fillStyle='rgba(180,120,0,.95)';ctx.fillRect(tx,ty-11,tw,22);ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(t,tx+6,ty)}}
+function nivAct(){const nv=st().nv;
+ if(!nv.inst){const ix=P0.x+Math.sin(P0.face)*.9,iz=P0.z+Math.cos(P0.face)*.9;if(standTop(ix,iz,P0.y)===null){toast('No se puede instalar ahí.');return}
+  nv.inst=true;nv.ix=ix;nv.iz=iz;nv.hi=topAt(ix,iz)+1.55;LVL.position.set(ix,topAt(ix,iz),iz);LVL.visible=true;toast('Nivel instalado y calado. La visual queda a 1,550 m sobre el suelo.');refreshActions();renderMission();return}
+ if(Math.hypot(P0.x-nv.ix,P0.z-nv.iz)>2.2){toast('Acércate al nivel para mirar por el anteojo.');return}
+ if(nv.LA!=null&&nv.LB!=null){toast('Ya tienes ambas lecturas. Calcula la cota del PR-2 en el panel de misión.');return}
+ const t=nv.LA==null?Z.bm:Z.pr2,rx=t[0]+.5,rz=t[1]+.5,D=Math.hypot(rx-nv.ix,rz-nv.iz);
+ if(D>100){toast('La mira está a más de 100 m: acerca el nivel.');return}
+ if(!los(nv.ix,nv.hi,nv.iz,rx,nv.hi,rz)){toast('La visual está obstruida. Cambia la posición del nivel.');return}
+ const h=nv.hi-W.tf[t[1]*Z.N+t[0]];if(h<.05||h>3.95){toast(`La visual pasa fuera de la mira (${f2(h)} m). Reinstala el nivel.`);return}
+ SC={D,h,off:(hash(Math.round(D*10),t[0],4)-.5)*.024,seed:Math.round(D*100)+t[0],help:false,shot:nv.LA==null?'A':'B'};
+ $('#scT').textContent=SC.shot==='A'?'Anteojo · lectura atrás (BM-1)':'Anteojo · lectura adelante (PR-2)';
+ $('#scInfo').textContent=`Distancia nivel–mira: ${f2(D).replace('.',',')} m · tolerancia ±${tolMM(D)} mm`;
+ $('#scIn').value='';$('#scMsg').hidden=true;$('#scH').setAttribute('aria-pressed','false');$('#scH').classList.remove('on');$('#scope').hidden=false;requestAnimationFrame(drawTel);$('#scIn').focus()}
+function nivRead(){const nv=st().nv,v=parseFloat($('#scIn').value.replace(',','.')),m=$('#scMsg');m.hidden=false;
+ if(isNaN(v)){m.className='msg bad';m.textContent='Escribe la lectura en metros con tres decimales, por ejemplo 1.310.';return}
+ if(Math.abs(v-SC.h)>tolMM(SC.D)/1000+1e-9){m.className='msg bad';m.textContent=`Fuera de tolerancia (±${tolMM(SC.D)} mm). Vuelve a leer: metros y decímetros, luego centímetros y milímetros.`;fb('bad');return}
+ const cbm=W.tf[Z.bm[1]*Z.N+Z.bm[0]]+Z.zoff;
+ if(SC.shot==='A'){nv.LA=v;rec('Nivel · lectura atrás',Z.bm[0]+.5,Z.bm[1]+.5,cbm+v,`BM-1 · L = ${f3(v)} m · D = ${f2(SC.D)} m · cota = cota instrumental`);toast('Lectura atrás registrada. El alarife lleva la mira al PR-2.')}
+ else{nv.LB=v;rec('Nivel · lectura adelante',Z.pr2[0]+.5,Z.pr2[1]+.5,cbm+nv.LA,`PR-2 · L = ${f3(v)} m · D = ${f2(SC.D)} m · cota = cota instrumental`);toast('Lectura adelante registrada. Calcula la cota del PR-2 en el panel de misión.');if($('#mis').hidden)$('#bmis').click()}
+ fb('ok');$('#scope').hidden=true;refreshActions();renderMission();cv.focus()}
+$('#scOk').onclick=nivRead;$('#scIn').addEventListener('keydown',e=>{if(e.key==='Enter')nivRead()});
+$('#scX').onclick=()=>{$('#scope').hidden=true;cv.focus()};
+$('#scH').onclick=()=>{if(!SC)return;SC.help=!SC.help;$('#scH').classList.toggle('on',SC.help);$('#scH').setAttribute('aria-pressed',SC.help);drawTel()};
+addEventListener('resize',()=>{if(!$('#scope').hidden)drawTel()});
+$('#mis').addEventListener('click',e=>{if(e.target.id!=='cbOk')return;const nv=st().nv,v=parseFloat($('#cbIn').value.replace(',','.')),cbm=W.tf[Z.bm[1]*Z.N+Z.bm[0]]+Z.zoff,tg=cbm+nv.LA-nv.LB;
+ if(Math.abs(v-tg)<=.002){nv.cota=true;rec('Cota PR-2',Z.pr2[0]+.5,Z.pr2[1]+.5,v,`Δh = ${f3(nv.LA-nv.LB)} m`);toast('¡Correcto! Cota del PR-2 = '+fmt(tg)+' m');renderMission()}else{toast('Revisa el cálculo: cota B = cota A + (L atrás − L adelante).');fb('bad')}});
+resize();requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
