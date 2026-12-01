@@ -15,3 +15,10 @@ Incluye briefing de cada misión, indicador rojo/amarillo/verde de tolerancia, l
 Coordenadas UTM ficticias con fines didácticos. Escala: 1 bloque = 1 m.
 
 Autor: Ian Arias Carrasco · GeoIAN
+
+## Imágenes
+
+![Antofagasta](img/li_01_antofagasta.png)
+![Mina](img/li_02_mina.png)
+![Santiago](img/li_03_santiago.png)
+![Sur](img/li_04_sur.png)
