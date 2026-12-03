@@ -2,7 +2,7 @@
   "nombre": "Ian Franco Arias Carrasco",
   "titular": "Ingeniero en Geomensura y Cartografía | Analista Geoespacial | Docente de Educación Superior",
   "ubicacion": "Santiago, Chile",
-  "actualizado": "Octubre 2026",
+  "actualizado": "Diciembre 2026",
   "contacto": {
     "correo": "ian.arias.carrasco@gmail.com",
     "correo_docente": "iarias4@santotomas.cl",
@@ -25,7 +25,7 @@
   "perfil": [
     "Ingeniero en Geomensura y Cartografía con más de 12 años de trayectoria en el Servicio Aerofotogramétrico, institución pública de Chile. Especializado en análisis geoespacial y control de calidad (QA/QC) de productos vectoriales, ráster, LiDAR e imágenes satelitales bajo estándares ASPRS 2015 e IPHG, con tasas de aprobación sostenidas sobre el 95 % en aproximadamente 80 productos validados por año. Cursa dos magíster en paralelo: Estadística Aplicada y Ciencia de Datos (UBO) y Educación (UMC).",
     "Perfil integrado en tres ejes: SIG de alta precisión (ArcGIS Pro, ArcGIS Online, fotogrametría); análisis de datos espaciales, teledetección aplicada y GeoIA (NASA ARSET, CONAE, Google Earth Engine, Python geoespacial); y operación RPAS certificada DGAC con aplicación en minería, geotecnia e infraestructura (WingtraOne GEN II, WingtraRAY, Pix4D, Agisoft Metashape).",
-    "Docencia activa en dos instituciones de educación superior (IP AIEP e IP Santo Tomás) y relatoría técnica en OTEC (Corvus Group y Cetye). En octubre de 2026, como relator internacional contratado por Inel (Perú), capacitó a personal de Chilquinta Energía en el software LiPowerline para el análisis LiDAR de líneas eléctricas."
+    "Docencia activa en dos instituciones de educación superior (IP AIEP e IP Santo Tomás) y relatoría técnica en OTEC (Corvus Group y Cetye). En octubre de 2026, como relator internacional contratado por Inel (Perú), capacitó a personal de Chilquinta Energía en el software LiPowerline para el análisis LiDAR de líneas eléctricas. En 2026 ganó el programa de emprendimiento Atrévete y Emprende (UBO) y el Concurso de Innovación Docente AIEP con el proyecto \"Aula Aerotransportada\"."
   ],
   "experiencia": [
     {
@@ -76,7 +76,7 @@
             "Seis asignaturas: Taller Básico de Topografía, Cartografía Digital, Dibujo Topográfico y Cubicación, Taller de Información Catastral y Geoinformación, Modelamiento Básico Digital y Taller de Fotogrametría.",
             "Ciclo completo del dato geoespacial: captura con instrumental topográfico y GNSS, planificación de vuelos RPAS bajo normativa DGAC (DAN 91/151), nubes de puntos, MDE, ortofoto, modelamiento digital y cartografía catastral.",
             "Diseño de material, rúbricas y evaluaciones con Aprendizaje Basado en Proyectos (ABP).",
-            "Ganador del Concurso de Innovación Docente AIEP 2026 con el proyecto «Aula Aerotransportada»."
+            "Ganador del Concurso de Innovación Docente AIEP 2026 con el proyecto \"Aula Aerotransportada\"."
           ]
         }
       ]
@@ -183,18 +183,18 @@
       {
         "titulo": "Ingeniería en Geomensura y Cartografía",
         "institucion": "Universidad Bernardo O'Higgins",
-        "detalle": "2025 · Aprobado con distinción · Título con certificación blockchain",
+        "detalle": "2025 · Título con certificación blockchain",
         "logo": "assets/logos/ubo.png"
       },
       {
         "titulo": "Técnico de Nivel Superior en Geomensura y Cartografía",
         "institucion": "Universidad Bernardo O'Higgins",
-        "detalle": "2022 · Aprobado con distinción",
+        "detalle": "2022",
         "logo": "assets/logos/ubo.png"
       },
       {
         "titulo": "Técnico de Nivel Superior en Aerofotogrametría",
-        "institucion": "Escuela de Especialidades «Sgto. 1° Adolfo Menadier Rojas» – FACh",
+        "institucion": "Escuela de Especialidades \"Sgto. 1° Adolfo Menadier Rojas\" – FACh",
         "detalle": "2015 · Título técnico de nivel superior reconocido por el Mineduc",
         "logo": "assets/logos/eesp-fach.png"
       }
@@ -332,13 +332,20 @@
   },
   "reconocimientos": [
     {
+      "titulo": "Ganador – Programa Atrévete y Emprende 2026",
+      "detalle": "Expo Emprende · Dirección de Desarrollo Profesional y Alumni UBO y Consultora Mi Búsqueda (noviembre 2026)",
+      "logo": "assets/logos/ubo.png",
+      "destacado": true
+    },
+    {
       "titulo": "Ganador – Concurso de Innovación Docente AIEP 2026",
-      "detalle": "Proyecto «Aula Aerotransportada», Instituto Profesional AIEP (2026)",
-      "logo": "assets/logos/aiep.png"
+      "detalle": "Proyecto \"Aula Aerotransportada\", Instituto Profesional AIEP (2026)",
+      "logo": "assets/logos/aiep.png",
+      "destacado": true
     },
     {
       "titulo": "Primer lugar – Curso de Instructor Técnico",
-      "detalle": "Escuela de Perfeccionamiento de Suboficiales – FACh · 160 h (2026)",
+      "detalle": "Escuela de Perfeccionamiento de Suboficiales – FACh (2026)",
       "logo": "assets/logos/eps-fach.png"
     },
     {
@@ -526,5 +533,48 @@
     "MICROGEO": "https://microgeo.cl/wp-content/uploads/2022/04/logo-microgeo-color.svg",
     "Centry": "https://www.google.com/s2/favicons?domain=centryclass.com&sz=128",
     "Continuum": "https://www.google.com/s2/favicons?domain=continuumconsultoria.com&sz=128"
-  }
+  },
+  "proyectos": [
+    {
+      "nombre": "Clasificador LiDAR",
+      "url": "https://ayam-arias.github.io/clasificador-lidar/",
+      "repo": "https://github.com/ayam-arias/clasificador-lidar",
+      "desc": "Clasificación y segmentación de nubes de puntos LAS/LAZ en el navegador, con visor 3D.",
+      "tags": [
+        "LiDAR",
+        "GeoIA",
+        "three.js"
+      ]
+    },
+    {
+      "nombre": "Visor BIM",
+      "url": "https://ayam-arias.github.io/visor-bim/",
+      "desc": "Visor IFC con medición, cortes, planificación 4D, costos 5D y detección de interferencias.",
+      "tags": [
+        "BIM",
+        "IFC",
+        "SIG–BIM"
+      ]
+    },
+    {
+      "nombre": "Chile 3D",
+      "url": "https://ayam-arias.github.io/chile-3d/",
+      "desc": "Atlas 3D del relieve chileno con maquetas de cumbres y sitios patrimoniales.",
+      "tags": [
+        "Relieve",
+        "3D",
+        "Cartografía"
+      ]
+    },
+    {
+      "nombre": "Monitor de cortes de luz",
+      "url": "https://ayam-arias.github.io/monitor-sinluz/",
+      "desc": "Monitoreo territorial de clientes sin suministro eléctrico a partir de datos abiertos.",
+      "tags": [
+        "Datos abiertos",
+        "Energía",
+        "Leaflet"
+      ]
+    }
+  ]
 }
