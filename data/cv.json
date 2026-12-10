@@ -567,6 +567,17 @@
       ]
     },
     {
+      "nombre": "Cencosud 3D + Canasta Saludable",
+      "url": "https://ayam-arias.github.io/geo-cencosud/",
+      "repo": "https://github.com/ayam-arias/geo-cencosud",
+      "desc": "Mapa 3D de la red de tiendas Cencosud en Chile (OpenStreetMap) y juego educativo 3D de alimentación saludable.",
+      "tags": [
+        "Retail",
+        "3D",
+        "Serious game"
+      ]
+    },
+    {
       "nombre": "Monitor de cortes de luz",
       "url": "https://ayam-arias.github.io/monitor-sinluz/",
       "desc": "Monitoreo territorial de clientes sin suministro eléctrico a partir de datos abiertos.",
