@@ -56,7 +56,7 @@ revoke all on public.tb_jugadores, public.tb_sesiones, public.tb_partidas, publi
 
 -- ---------- Utilidades ----------
 create or replace function public.tb_semana_actual()
-returns date language sql stable as $$
+returns date language sql stable set search_path = public as $$
   select date_trunc('week', now() at time zone 'America/Santiago')::date
 $$;
 
@@ -183,7 +183,9 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- ---------- Permisos: el navegador (rol anon) solo ejecuta funciones ----------
+grant usage on schema public to anon, authenticated;
 revoke execute on all functions in schema public from public;
+revoke execute on all functions in schema public from anon, authenticated;
 grant execute on function
   public.tb_registrar(text,text,text), public.tb_ingresar(text,text), public.tb_salir(uuid),
   public.tb_guardar_partida(uuid,jsonb), public.tb_cargar_partida(uuid),
