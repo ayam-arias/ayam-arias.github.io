@@ -578,6 +578,17 @@
       ]
     },
     {
+      "nombre": "SQM 3D · Atlas geoambiental",
+      "url": "https://ayam-arias.github.io/geo-sqm/",
+      "repo": "https://github.com/ayam-arias/geo-sqm",
+      "desc": "Faenas de litio, yodo y nitratos en 3D con imagen satelital y relieve reales, sismicidad, aluviones, humedales, clima de evaporación y carga de imágenes de dron.",
+      "tags": [
+        "Minería",
+        "3D",
+        "Drones"
+      ]
+    },
+    {
       "nombre": "Monitor de cortes de luz",
       "url": "https://ayam-arias.github.io/monitor-sinluz/",
       "desc": "Monitoreo territorial de clientes sin suministro eléctrico a partir de datos abiertos.",
