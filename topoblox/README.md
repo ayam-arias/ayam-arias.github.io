@@ -46,8 +46,6 @@ Coordenadas UTM ficticias con fines didácticos. Escala: 1 bloque = 1 m (alturas
 ## Créditos y autor
 Ian Arias Carrasco · **GeoIAN** — [GitHub](https://github.com/ayam-arias) · [LinkedIn](https://www.linkedin.com/in/ian-arias-carrasco/) · [Portafolio](https://ayam-arias.github.io)
 
-Paleta inspirada en fach.mil.cl; sitio personal sin vínculo oficial con la FACH.
-
 ## Imágenes
 
 ![Antofagasta](img/li_01_antofagasta.png)
