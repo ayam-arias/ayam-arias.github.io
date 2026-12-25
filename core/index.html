@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Core en casa</title>
+<meta name="claude:search" content="Aplicación de ejercicios de core en español con temporizador guiado. La persona elige un nivel, mira la figura animada de cada ejercicio y sigue series, repeticiones, sostenidos y descansos con sonido y voz. Muestra una persona en 3D haciendo el movimiento sobre una colchoneta azul y registra las sesiones. También: rutina de abdominales, entrenador, cronómetro de intervalos.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2438c9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1230);--ink:light-dark(#14183d,#f1f2ff);--soft:light-dark(#ffdfe6,#3a2140);--line:light-dark(#c9cce6,#3c4175);--blue:#2438c9;--sun:#ffe14d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h2{font-size:26px;line-height:1.1;font-weight:800}h3{font-size:18px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:10px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.in{max-width:760px;margin:auto;padding:28px 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{background:var(--blue);color:#fff}.stage .in{padding-block:16px 22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.top h1{font-size:20px;font-weight:800}
+.top button:not(#inst){background:#ffffff26;color:#fff;padding:0 14px;font-size:14px}.top button[aria-pressed=true]:not(#inst){background:#fff;color:#14183d}
+#fig{display:block;width:calc(100% + 32px);margin:12px -16px 14px;background:#bdbab6}@media(min-width:760px){#fig{width:100%;margin-inline:0;border-radius:12px}}
+#inst{background:var(--sun);color:#14183d;font-weight:800;padding:0 14px}
+#name{font-size:32px;color:#fff;text-align:center}
+#cue{text-align:center;min-height:3em;margin-top:4px}
+.clock{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center;margin:4px 0 10px}
+#sec{font-size:84px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;min-width:1.3em}
+.clock b{display:block;font-size:22px;line-height:1.2}.clock span{font-size:14px}
+#phase{display:block;width:max-content;max-width:100%;margin:8px auto 0;padding:4px 14px;border-radius:8px;background:#ffffff26;font-weight:600}
+#phase.go{background:var(--sun);color:#14183d}
+.bar{height:8px;border-radius:4px;background:#ffffff33;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--sun)}
+.ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;margin-top:14px}
+.ctl button{min-height:56px;background:#ffffff26;color:#fff;font-weight:600}.ctl #go{background:var(--sun);color:#14183d;font-size:20px;font-weight:800}
+#left{text-align:center;font-size:14px;margin-top:10px}
+</style>
+<section class="stage"><div class="in">
+  <div class="top"><h1>Core en casa</h1><div><button id="inst" hidden>Instalar</button> <button id="voz" aria-pressed="true">Voz</button> <button id="snd" aria-pressed="true">Sonido</button></div></div>
+  <canvas id="fig" width="720" height="400" role="img" aria-label="Persona que muestra el ejercicio"></canvas>
+  <h2 id="name">Curl-up corto</h2>
+  <span id="phase" aria-live="polite">Demostración</span>
+  <p id="cue"></p>
+  <div class="clock"><div><b id="ser">–</b><span id="sl">serie</span></div><div id="sec">0</div><div><b id="rep">–</b><span id="rl">repetición</span></div></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="ctl"><button id="prev">Atrás</button><button id="go">Comenzar</button><button id="next">Saltar</button></div>
+  <p id="left"></p>
+</div></section>
+
+<style>
+.done{background:var(--soft)}.done p{margin:8px 0}.done label{display:block;font-weight:600;margin-top:14px}
+.done input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.pair button{background:var(--bg);border:2px solid var(--line)}.pair button[aria-pressed=true],.lv button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#save{background:var(--blue);color:#fff;font-weight:800;width:100%;margin-top:16px;min-height:52px}#verdict{font-weight:600}
+</style>
+<section class="done" id="done" hidden><div class="in">
+  <h2>¿Cómo quedaste?</h2>
+  <label for="pain">Molestia lumbar: <output id="pv">0</output> de 10</label><input id="pain" type="range" min="0" max="10" value="0">
+  <label id="ll">¿Dolor u hormigueo que baja a la pierna?</label>
+  <div class="pair" role="group" aria-labelledby="ll"><button id="no" aria-pressed="false">No</button><button id="si" aria-pressed="false">Sí</button></div>
+  <button id="save">Guardar sesión</button><p id="verdict" aria-live="polite"></p>
+</div></section>
+
+<style>
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 8px}.lv button{border:2px solid var(--line);background:none;padding:8px 4px;line-height:1.2;font-weight:600}
+#list{list-style:none;padding:0;margin-top:14px}#list>li{border-top:1px solid var(--line)}
+#list li>button{width:100%;background:none;text-align:left;padding:14px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;border-radius:0}
+#list button b{display:block;font-size:18px}#list span{font-size:15px}#list em{font-style:normal;font-weight:800;white-space:nowrap}
+.how{padding:0 0 18px}.how ol{padding-left:22px;margin-bottom:10px}.how p{margin-top:6px}
+</style>
+<section><div class="in">
+  <h2>Tu rutina de hoy</h2>
+  <div class="lv" id="lv" role="group" aria-label="Nivel"></div>
+  <p id="lvt"></p>
+  <ul id="list"></ul>
+</div></section>
+
+<style>
+.stop{background:var(--soft)}.stop ul{padding-left:20px;margin-top:10px}.stop li{margin-top:6px}.stop p{margin-top:10px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0}.week div{text-align:center;font-size:14px}.week i{display:block;height:44px;border-radius:8px;border:2px solid var(--line);margin-bottom:4px}.week .y i{background:var(--blue);border-color:var(--blue)}
+#undo{background:none;border:2px solid var(--line);padding:0 16px;margin-top:10px}
+</style>
+<section class="stop"><div class="in">
+  <h2>Cuándo parar</h2>
+  <ul><li>Dolor u hormigueo que baja a la pierna: suspende la rutina y avisa a tu kinesiólogo.</li><li>Molestia lumbar de hasta 2 de 10 que se va en 24 horas: aceptable.</li></ul>
+  <p><b>Urgencia el mismo día:</b> dificultad para orinar o incontinencia, adormecimiento en genitales o entrepierna, debilidad nueva o pie que se cae, dolor en ambas piernas, fiebre o herida roja o con secreción.</p>
+</div></section>
+<section><div class="in">
+  <h2>Últimos 7 días</h2><div class="week" id="week"></div><p id="hist"></p><button id="undo" hidden>Borrar último registro</button>
+  <p style="margin-top:14px;font-size:14px">El registro se guarda solo en este teléfono. Material educativo: prevalece lo que indiquen tu traumatólogo y tu kinesiólogo.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const sides=(a,b)=>[a,b];
+/* img: tira de cuadros img/<clave>.webp; z: el dibujo sin espejar muestra el lado derecho */
+const EX={
+curl:{n:'Curl-up corto',z:true, on:'Levanta cabeza y hombros solo unos centímetros. Respira.',off:'Baja suave.',half:['Rodilla izquierda flexionada','Rodilla derecha flexionada'],
+ how:['Boca arriba, una rodilla flexionada y la otra pierna estirada.','Manos bajo la zona lumbar, para conservar su curva.','Levanta cabeza y hombros como un bloque, sin doblar la zona lumbar, y sostén.'],err:'Enrollarte como en un abdominal clásico, tirar del cuello o aguantar la respiración.'},
+plank:{n:'Plancha lateral',z:true, on:'Sube la cadera: rodilla, cadera y hombro en línea.',off:'Baja la cadera.',side:['Apoyado en el lado izquierdo','Apoyado en el lado derecho'],
+ how:['De lado, codo justo bajo el hombro y rodillas flexionadas.','Sube la cadera hasta alinear rodillas, cadera y hombro.','Sostén respirando normal y baja con control.'],err:'Dejar caer la cadera, llevarla hacia atrás o hundir el hombro.'},
+bird:{n:'Bird dog',z:false, on:'Estira hasta la horizontal, sin girar la pelvis.',off:'Vuelve a cuatro apoyos.',side:['Pierna izquierda y brazo derecho','Pierna derecha y brazo izquierdo'],
+ how:['En cuatro apoyos: manos bajo los hombros, rodillas bajo las caderas.','Estira una pierna atrás y el brazo contrario adelante, hasta la horizontal.','Sostén con la espalda quieta, como si llevaras un vaso de agua encima.'],err:'Subir la pierna más allá de la horizontal, arquear la espalda o girar la pelvis.'},
+bridge:{n:'Puente de glúteos', on:'Aprieta glúteos y sube la pelvis.',off:'Baja lento.',
+ how:['Boca arriba, rodillas flexionadas y pies apoyados.','Aprieta los glúteos y sube hasta alinear rodillas, cadera y hombros.','Sostén y baja lento.'],err:'Empujar con la espalda o arquearla arriba.'},
+bug:{n:'Dead bug', on:'Baja lento brazo y pierna contraria.',off:'Vuelve al centro.',alt:['Pierna izquierda y brazo derecho','Pierna derecha y brazo izquierdo'],
+ how:['Boca arriba, brazos al techo, caderas y rodillas a 90 grados.','Baja lento una pierna y el brazo contrario.','Llega solo hasta donde la zona lumbar siga quieta, y vuelve.'],err:'Arquear la zona lumbar o apurarte.'},
+hip:{n:'Elevación lateral de pierna',z:false, on:'Sube la pierna estirada, sin rotar la cadera.',off:'Baja con control.',side:['Sube la pierna izquierda','Sube la pierna derecha'],
+ how:['De lado, cuerpo en línea y cabeza apoyada en el brazo.','Sube la pierna de arriba estirada, con la punta del pie al frente.','Sostén y baja con control.'],err:'Girar la cadera hacia atrás o llevar la pierna adelante.'}};
+/* s: repeticiones por serie (por lado si hay lados), t: segundos sostenidos */
+const LV=[
+{n:'Primeros días',t:'La mitad de las repeticiones, para probar tolerancia durante 2 o 3 días.',e:[['curl',[3,2,1],8],['plank',[3,2,1],8],['bird',[3,2,1],8],['bridge',[8],3]]},
+{n:'Base',t:'Una vez al día. Es la dosis inicial recomendada para la semana 8.',e:[['curl',[6,4,2],8],['plank',[6,4,2],8],['bird',[6,4,2],8],['bridge',[10,10],4]]},
+{n:'Avanzado',t:'Desde la semana 9, solo si completas la base sin dolor de pierna.',e:[['curl',[6,4,2],10],['plank',[6,4,2],10],['bird',[6,4,2],10],['bridge',[10,10],5],['bug',[12,12],3],['hip',[10,10],2]]}];
+const REST=30,GAP=3;
+let lv=0,sel='curl',plan=[],i=0,left=0,run=false,started=false,endAt=0,leg=null,voz=true,snd=true,log=[],ctx,said='';
+try{const s=JSON.parse(localStorage.getItem('core-casa')||'{}');if(Array.isArray(s.log))log=s.log;if(LV[s.lv])lv=s.lv;if(s.voz===false)voz=false;if(s.snd===false)snd=false}catch(e){}
+const keep=()=>{try{localStorage.setItem('core-casa',JSON.stringify({log,lv,voz,snd}))}catch(e){}};
+
+const steps=(e,first)=>{const[k,sets,t]=e,x=EX[k],o=[{k,p:'prep',d:first?10:20,s:1,S:sets.length,r:0,R:sets[0],w:x.side?x.side[0]:''}];
+ sets.forEach((R,si)=>{(x.side||['']).forEach((w,wi)=>{if(wi)o.push({k,p:'lado',d:8,s:si+1,S:sets.length,r:0,R,w});
+  for(let r=1;r<=R;r++){const w2=x.half?x.half[r<=R/2?0:1]:x.alt?x.alt[(r-1)%2]:w;
+   o.push({k,p:'on',d:t,s:si+1,S:sets.length,r,R,w:w2});if(r<R)o.push({k,p:'off',d:GAP,s:si+1,S:sets.length,r,R,w:w2})}});
+  if(si<sets.length-1)o.push({k,p:'rest',d:REST,s:si+1,S:sets.length,r:R,R,w:''})});return o};
+const sum=a=>a.reduce((n,s)=>n+s.d,0),mm=s=>s<60?s+' s':Math.round(s/60)+' min';
+const build=()=>{plan=LV[lv].e.flatMap((e,n)=>steps(e,!n))};
+
+/* Figura: 13 cuadros por ejercicio, de reposo a sostén; entre dos cuadros se funden */
+const N=13,IW=720,IH=400,im={},g=$('fig').getContext('2d');
+for(const k of['curl','plank','bird','bridge','bug','bug2','hip']){im[k]=new Image();im[k].src='img/'+k+'.webp'}
+const izq=w=>/izquierd|derech/.exec(w||'')?.[0]==='izquierd';
+const draw=(k,t,w)=>{const x=EX[k];if(k==='bug'&&izq(w))k='bug2';const m=im[k];if(!m.complete||!m.naturalWidth)return;
+ const p=Math.max(0,Math.min(1,t))*(N-1),a=Math.floor(p),q=p-a;
+ g.setTransform(1,0,0,1,0,0);if(w&&x.z!==undefined&&izq(w)===x.z)g.setTransform(-1,0,0,1,IW,0);
+ g.globalAlpha=1;g.drawImage(m,0,a*IH,IW,IH,0,0,IW,IH);if(q>.02&&a<N-1){g.globalAlpha=q;g.drawImage(m,0,(a+1)*IH,IW,IH,0,0,IW,IH)}};
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let pose=0,lastT=0,last='';
+const loop=now=>{const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const st=plan[i],k=started?st.k:sel;
+ let goal=started?(st.p==='on'?1:0):(now/1000%5<2.8?1:0);
+ if(still.matches)pose=started?goal:1;else pose+=Math.sign(goal-pose)*Math.min(Math.abs(goal-pose),dt*(.25+3.2*Math.sqrt(Math.max(0,pose*(1-pose)))));
+ const x=EX[k];draw(k,pose,started?st.w||last:(x.side||x.half||x.alt||[''])[0]);if(started&&st.w)last=st.w;requestAnimationFrame(loop)};
+
+/* Sonido y voz */
+const beep=(f,d=.15)=>{if(!snd||!ctx)return;try{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch(e){}};
+const say=t=>{if(!voz||!self.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-CL';speechSynthesis.speak(u)}catch(e){}};
+if(!self.speechSynthesis)$('voz').hidden=true;
+
+const PH={prep:'Prepárate',on:'Sostén',off:'Suelta',rest:'Descanso',lado:'Cambia de lado'};
+const announce=()=>{const s=plan[i],x=EX[s.k];beep(s.p==='on'?880:440,s.p==='on'?.25:.15);
+ if(s.p==='prep')say(`${x.n}. ${s.w}`);else if(s.p==='on')say(s.r===1||x.alt||(x.half&&s.w!==said)?`${s.w}. Sostén`:'Sostén');else if(s.p==='rest')say('Descansa treinta segundos');else if(s.p==='lado')say('Cambia. '+s.w);
+ if(s.p==='on')said=s.w};
+const put=(id,t)=>{const e=$(id);if(e.textContent!==String(t))e.textContent=t};
+const show=()=>{const s=plan[i],x=EX[started?s.k:sel];put('name',x.n);$('phase').className=started&&s.p==='on'?'go':'';
+ if(!started){put('phase','Demostración');put('cue',x.on);const e=LV[lv].e.find(e=>e[0]===sel);put('sec',e?e[2]:'–');put('ser',e?e[1].length:'–');put('rep',e?e[1].join('-'):'–')}
+ else{put('phase',PH[s.p]);const c=s.p==='on'?x.on:s.p==='off'?x.off:s.p==='rest'?'Respira y suelta los hombros.':'Colócate en posición.';put('cue',(s.w?s.w+'. ':'')+c);put('sec',Math.max(0,Math.ceil(left)));put('ser',s.s+' de '+s.S);put('rep',s.r+' de '+s.R)}
+ put('sl',started?'serie':'series');put('rl',started?'repetición':'repeticiones');const tot=sum(plan),rem=sum(plan.slice(i))-(started?s.d-left:0);$('bar').style.width=(started?100*(1-rem/tot):0)+'%';
+ put('left',started?`Quedan ${mm(Math.max(1,Math.ceil(rem)))}`:`Sesión completa: ${mm(tot)}. Sostén los segundos indicados en cada repetición.`);
+ put('go',run?'Pausar':started?'Seguir':'Comenzar')};
+const to=n=>{if(n>=plan.length)return finish();i=Math.max(0,n);left=plan[i].d;endAt=Date.now()+left*1000;if(run)announce();show()};
+const finish=()=>{run=started=false;i=0;beep(660,.5);say('Terminaste. Buen trabajo.');$('done').hidden=false;$('verdict').textContent='';leg=null;$('pain').value=0;$('pv').textContent=0;mark();$('save').hidden=false;show();$('done').scrollIntoView({behavior:still.matches?'auto':'smooth'})};
+let shown=0;
+setInterval(()=>{if(!run)return;left=(endAt-Date.now())/1000;const c=Math.ceil(left);if(c!==shown&&c>0&&c<4&&plan[i].d>7)beep(520,.07);shown=c;if(left<=0)to(i+1);else show()},100);
+let lock;const awake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+const pause=()=>{if(run){run=false;left=(endAt-Date.now())/1000;try{lock?.release();speechSynthesis.cancel()}catch(e){}show()}};
+$('go').onclick=()=>{try{ctx=ctx||new AudioContext();ctx.resume()}catch(e){}
+ if(run)return pause();run=true;awake();$('done').hidden=true;if(!started){started=true;pose=0;return to(0)}endAt=Date.now()+left*1000;show()};
+/* Saltar y Atrás mueven por ejercicio */
+$('next').onclick=()=>{if(started){const n=plan.findIndex((s,q)=>q>i&&s.p==='prep');return n<0?finish():to(n)}const ks=LV[lv].e.map(e=>e[0]);sel=ks[(ks.indexOf(sel)+1)%ks.length];list();show()};
+$('prev').onclick=()=>{if(started){const a=plan.map((s,q)=>s.p==='prep'?q:-1).filter(q=>q>=0&&q<=i),cur=a.at(-1);return to(i-cur>1?cur:a.at(-2)??0)}const ks=LV[lv].e.map(e=>e[0]);sel=ks.at(ks.indexOf(sel)-1);list();show()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+
+const tog=()=>{$('voz').setAttribute('aria-pressed',voz);$('snd').setAttribute('aria-pressed',snd)};
+$('voz').onclick=()=>{voz=!voz;tog();keep()};$('snd').onclick=()=>{snd=!snd;tog();keep()};
+
+const list=()=>{$('lv').innerHTML=LV.map((l,n)=>`<button data-l="${n}" aria-pressed="${n===lv}">${l.n}</button>`).join('');put('lvt',LV[lv].t);
+ $('list').innerHTML=LV[lv].e.map(e=>{const[k,s,t]=e,x=EX[k],o=k===sel,same=s.every(v=>v===s[0]);
+ return`<li><button data-k="${k}" aria-expanded="${o}"><span><b>${x.n}</b>${s.length} ${s.length>1?'series':'serie'} de ${same?s[0]:s.join(', ')} repeticiones${x.side?' por lado':x.alt?' alternadas':''}, ${t} s cada una</span><em>${mm(sum(steps(e))-20)}</em></button>${o?`<div class="how"><ol>${x.how.map(h=>`<li>${h}</li>`).join('')}</ol><p><b>Evita:</b> ${x.err}</p></div>`:''}</li>`}).join('')};
+$('lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;pause();started=false;lv=+b.dataset.l;if(!LV[lv].e.some(e=>e[0]===sel))sel='curl';i=0;build();keep();list();show()};
+$('list').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;sel=b.dataset.k;list();if(started){pause();const n=plan.findIndex(s=>s.k===sel);i=n;left=plan[n].d}show();scrollTo({top:0,behavior:still.matches?'auto':'smooth'})};
+
+const mark=()=>{$('no').setAttribute('aria-pressed',leg===false);$('si').setAttribute('aria-pressed',leg===true)};
+$('no').onclick=()=>{leg=false;mark()};$('si').onclick=()=>{leg=true;mark()};$('pain').oninput=e=>put('pv',e.target.value);
+$('save').onclick=()=>{if(leg===null)return put('verdict','Responde primero si el dolor baja a la pierna.');const p=+$('pain').value;
+ log.push({d:Date.now(),p,leg,lv});keep();$('save').hidden=true;week();
+ put('verdict',leg?'Suspende la rutina y avisa a tu kinesiólogo antes de repetirla. Si notas debilidad nueva, ve a urgencia.':p>4?'Es mucha molestia. Suspende la rutina y consulta antes de repetirla.':p>2?'Mantén o baja el nivel. Revisa la técnica y cuánto rato pasaste sentado.':'Buena respuesta. Si mañana sigues igual, continúa.')};
+const day=t=>new Date(t).toDateString();
+const week=()=>{const o=[];for(let n=6;n>=0;n--){const d=new Date();d.setDate(d.getDate()-n);o.push(`<div class="${log.some(l=>day(l.d)===d.toDateString())?'y':''}"><i></i>${d.toLocaleDateString('es-CL',{weekday:'short'}).replace('.','')}</div>`)}
+ $('week').innerHTML=o.join('');const l=log.at(-1);put('hist',l?`${log.length} ${log.length>1?'sesiones':'sesión'} en total. Última: molestia ${Number(l.p)} de 10${l.leg?', con síntomas en la pierna':''}.`:'Aún no hay sesiones. La primera aparecerá aquí al guardarla.');$('undo').hidden=!l};
+$('undo').onclick=()=>{log.pop();keep();week()};
+
+const start=d=>{if(d&&LV[d.lv]){lv=d.lv}build();if(d&&d.started&&plan[d.i]){started=true;i=d.i;left=plan[i].d}tog();list();show();week();requestAnimationFrame(loop)};
+/* Instalación: solo actúa fuera de Claude, en su propia dirección */
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});addEventListener('appinstalled',()=>$('inst').hidden=true);
+$('inst').onclick=()=>{ask?.prompt();$('inst').hidden=true};
+if(self===top&&/github\.io$/.test(location.hostname))navigator.serviceWorker?.register('sw.js').catch(()=>{});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({lv,started,i}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
