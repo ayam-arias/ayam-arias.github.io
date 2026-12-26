@@ -26,6 +26,7 @@ Sitio estático: https://ayam-arias.github.io. Reúne proyectos, docencia, traye
 
 - **Agregar un proyecto, una publicación o una ponencia:** copia un bloque en `data/ecosistema.json` y guarda su imagen en `assets/previews/` (880 × 550 px, `.webp`).
 - **Actualizar los currículos descargables:** edita `data/cv.json` y ejecuta `python scripts/generar_curriculos.py`. No salen horas ni distinciones de estudios.
+- **Al cambiar CSS o JS:** sube el número `?v=` en `index.html` para que los navegadores no usen la versión guardada.
 - **Cambiar la escena 3D:** `npm i three@0.170 esbuild` y luego `npx esbuild src/escena.js --bundle --minify --format=iife --outfile=assets/js/escena.js`.
 
 - **Rehacer los modelos o el árbol:** `src/modelos/equipos.py` y `src/modelos/arbol.py` (Blender en Python: `pip install bpy scipy`).
