@@ -448,7 +448,7 @@ function renderHero(cv){
   $('#foto').src=BASE+'assets/foto.jpg';$('#titular').textContent=cv.titular;
   const b=`<a class="btn" href="${esc(c.linkedin)}" target="_blank" rel="noopener">${IC.li}LinkedIn</a><a class="btn" href="mailto:${esc(c.correo)}">${IC.mail}Correo</a><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a>`;
   $('#btns').innerHTML=b+`<a class="btn primary" href="${BASE}assets/cv-ian-arias.pdf" download>${IC.dl}Descargar CV</a>`;
-  $('#btns2').innerHTML=b+`<a class="btn" href="${esc(c.github)}" target="_blank" rel="noopener">${IC.gh}GitHub</a>`+[c.correo_docente,c.correo_aiep].filter(Boolean).map(x=>`<a class="btn" href="mailto:${esc(x)}">${IC.mail}${esc(x)}</a>`).join('')+(c.instagram?`<a class="btn" href="${esc(c.instagram)}" target="_blank" rel="noopener">${IC.ig}Instagram ${esc(c.instagram_usuario||'')}</a>`:'');
+  $('#btns2').innerHTML=b+`<a class="btn" href="${esc(c.github)}" target="_blank" rel="noopener">${IC.gh}GitHub</a>`+(c.correos||[]).map(x=>`<a class="btn" href="mailto:${esc(x.correo)}">${IC.mail}${esc(x.etiqueta)}: ${esc(x.correo)}</a>`).join('')+(c.instagram?`<a class="btn" href="${esc(c.instagram)}" target="_blank" rel="noopener">${IC.ig}Instagram ${esc(c.instagram_usuario||'')}</a>`:'');
 }
 function countUp(el,to,suffix=''){
   if(reduce){el.textContent=fmt(to)+suffix;return;}
@@ -477,7 +477,6 @@ const P={
  aerocursos:[-33.42627,-70.61858,'Santa Beatriz 111, of. 408, Providencia'],
  sqm:[-22.3972,-69.628,'Coya Sur, comuna de María Elena, Región de Antofagasta'],
  corvus:[-33.04585,-71.61967,'Valparaíso'],
- cetye:[-33.4377,-70.65107,'Santiago (modalidad online)'],
  inel:[-12.09584,-77.02349,'Calle Germán Schreiber 210, of. 302, San Isidro, Lima, Perú'],
  chilquinta:[-33.04251,-71.60466,'Av. Argentina 1, piso 9, Edificio Plaza Barón, Valparaíso'],
  qi:[-33.43116,-70.62326,'Huelén 10, oficina 3A, Providencia'],
@@ -493,7 +492,7 @@ const P={
  ipchile:[-33.4481,-70.6676,'Casa Central – Av. República 285, Santiago'],
  patrimonio:[-33.44206,-70.64566,"Av. Libertador Bernardo O'Higgins 651, Santiago"]
 };
-const EXP_LUGAR={'Servicio Aerofotogramétrico':'saf','Instituto Profesional AIEP':'aiepBella','Instituto Profesional Santo Tomás':'ust','IPLACEX':'iplacexPrat','Aerocursos CG':'aerocursos','Corvus Group SpA':'corvus','Cetye':'cetye','Inel (Perú)':'inel','Quality & Improvement':'qi'};
+const EXP_LUGAR={'Servicio Aerofotogramétrico':'saf','Instituto Profesional AIEP':'aiepBella','Instituto Profesional Santo Tomás':'ust','IPLACEX':'iplacexPrat','Aerocursos CG':'aerocursos','Corvus Group SpA':'corvus','Inel (Perú)':'inel','Quality & Improvement':'qi'};
 // Segunda sede de una misma institución: agrega otro punto en el mapa
 const SEDE_EXTRA={'IPLACEX':'iplacexBrasil'};
 const CLIENTE_LUGAR={'SQM':'sqm','Chilquinta Energía':'chilquinta','Municipalidad de Maipú':'maipu'};

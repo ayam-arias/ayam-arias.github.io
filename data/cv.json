@@ -5,7 +5,6 @@
   "actualizado": "Diciembre 2026",
   "contacto": {
     "correo": "ian.arias.carrasco@gmail.com",
-    "correo_docente": "iarias4@santotomas.cl",
     "linkedin": "https://www.linkedin.com/in/ian-arias",
     "github": "https://github.com/ayam-arias",
     "sitio": "https://ayam-arias.github.io",
@@ -16,16 +15,21 @@
     ],
     "instagram": "https://www.instagram.com/_geoia.n",
     "instagram_usuario": "@_geoia.n",
-    "correo_aiep": "ian.arias@correoaiep.cl"
+    "correos": [
+      { "etiqueta": "AIEP", "correo": "ian.arias@correoaiep.cl" },
+      { "etiqueta": "Santo Tomás", "correo": "iarias4@santotomas.cl" },
+      { "etiqueta": "IPLACEX", "correo": "iarias@profesor.iplacex.cl" },
+      { "etiqueta": "Alumno Magíster UBO", "correo": "iana@postgrado.ubo.cl" }
+    ]
   },
   "cifras": {
     "anios_experiencia": "12+",
     "licencia_rpas": "DGAC N° 16114"
   },
   "perfil": [
-    "Ingeniero en Geomensura y Cartografía con más de 12 años de trayectoria en el Servicio Aerofotogramétrico, institución pública de Chile. Especializado en análisis geoespacial y control de calidad (QA/QC) de productos vectoriales, ráster, LiDAR e imágenes satelitales bajo estándares ASPRS 2015 e IPHG, con tasas de aprobación sostenidas sobre el 95 % en aproximadamente 80 productos validados por año. Cursa dos magíster en paralelo: Estadística Aplicada y Ciencia de Datos (UBO) y Educación (UMC).",
-    "Perfil integrado en tres ejes: SIG de alta precisión (ArcGIS Pro, ArcGIS Online, fotogrametría); análisis de datos espaciales, teledetección aplicada y GeoIA (NASA ARSET, CONAE, Google Earth Engine, Python geoespacial); y operación RPAS certificada DGAC con aplicación en minería, geotecnia e infraestructura (WingtraOne GEN II, WingtraRAY, Pix4D, Agisoft Metashape).",
-    "Docencia activa en tres instituciones de educación superior (IP AIEP, IP Santo Tomás e IPLACEX), instrucción de fotogrametría con drones en Aerocursos CG, con un curso para SQM en María Elena, y relatoría técnica en OTEC (Corvus Group y Cetye). En octubre de 2026, como relator internacional contratado por Inel (Perú), capacitó a personal de Chilquinta Energía en el software LiPowerline para el análisis LiDAR de líneas eléctricas. En 2026 ganó el programa de emprendimiento Atrévete y Emprende (UBO) y el Concurso de Innovación Docente AIEP con el proyecto \"Aula Aerotransportada\"."
+    "Ingeniero en Geomensura y Cartografía con más de 12 años de trayectoria, actualmente Analista Geoespacial en el Servicio Aerofotogramétrico. Transforma datos de drones, LiDAR, GNSS e imágenes satelitales en información confiable para proyectos de minería, geotecnia e infraestructura.",
+    "Integra tres especialidades: SIG y control de calidad cartográfico (ArcGIS Pro, ArcGIS Online); fotogrametría y LiDAR, con licencia RPAS de la DGAC (Pix4D, Agisoft Metashape); y ciencia de datos espaciales e inteligencia artificial (Python, Google Earth Engine).",
+    "Docente en IP AIEP, IP Santo Tomás e IPLACEX, e instructor en Aerocursos CG. En 2026 dictó capacitaciones para SQM y, como relator internacional de Inel (Perú), para Chilquinta Energía; además, ganó el Concurso de Innovación Docente AIEP y el programa Atrévete y Emprende UBO. Cursa los magísteres en Estadística Aplicada y Ciencia de Datos (UBO) y en Educación (UMC)."
   ],
   "experiencia": [
     {
@@ -125,7 +129,7 @@
       "cargos": [
         {
           "cargo": "Instructor – Fotogrametría Aérea con Drones",
-          "periodo": "2026 – Actualidad",
+          "periodo": "Oct. 2026 – Actualidad",
           "logros": [
             "Curso presencial de fotogrametría aérea con drones en la sede de Santa Beatriz, Providencia.",
             "Curso dictado para SQM en Coya Sur, comuna de María Elena, Región de Antofagasta.",
@@ -146,24 +150,10 @@
       "cargos": [
         {
           "cargo": "Instructor – Curso de Fotogrametría con Drones",
-          "periodo": "Ago. 2025 – Actualidad",
+          "periodo": "Ago. 2025 – Abr. 2026",
           "logros": [
             "Diseño e impartición de un curso de 12 horas académicas para geógrafos y operadores RPAS, con foco en cubicación volumétrica y productos cartográficos.",
             "Flujos prácticos con Pix4D Mapper y Agisoft Metashape integrados a entornos SIG."
-          ]
-        }
-      ]
-    },
-    {
-      "organizacion": "Cetye",
-      "logo": "https://www.cetye.cl/assets/logo.png",
-      "tipo": "docencia",
-      "cargos": [
-        {
-          "cargo": "Relator – Formación Técnica en Geomática y RPAS",
-          "periodo": "2026 – Actualidad",
-          "logros": [
-            "Formación técnica en sistemas de información geográfica y operación RPAS para profesionales del sector, en modalidad OTEC."
           ]
         }
       ]
@@ -547,7 +537,6 @@
     "Fundación Telefónica": "https://commons.wikimedia.org/wiki/Special:FilePath/Telefonica-Logo-1zeilig-Blue-RGB.png?width=240",
     "UNSAAC": "https://commons.wikimedia.org/wiki/Special:FilePath/Escudo%20UNSAAC.png?width=240",
     "Mine-Class": "https://mine-class.com/__l5e/assets-v1/4f97a6a5-84e3-4838-8d6e-bbdc891b7cd0/logo_m.png",
-    "Cetye": "https://www.cetye.cl/assets/logo.png",
     "Quality & Improvement": "assets/logos/quality-improvement.png",
     "Escuela de Especialidades": "assets/logos/eesp-fach.png",
     "Escuela de Perfeccionamiento": "assets/logos/eps-fach.png",
