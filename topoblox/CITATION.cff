@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Si usas Topoblox en clases o en investigación, cítalo así."
+title: "Topoblox by GeoIAN"
+abstract: "Juego educativo de geomensura por bloques, con diez faenas en ubicaciones reales de Chile. En español, inglés y portugués de Brasil."
+type: software
+version: 4.0.0
+date-released: 2026-12-26
+authors:
+  - family-names: "Arias-Carrasco"
+    given-names: "Ian"
+    orcid: "https://orcid.org/0009-0000-6518-7572"
+url: "https://ayam-arias.github.io/topoblox/"
+repository-code: "https://github.com/ayam-arias/ayam-arias.github.io"
+keywords:
+  - geoian
+  - geomensura
+  - topografía
+  - GNSS
+  - fotogrametría
+  - juego educativo
+  - patrimonio
+  - Chile

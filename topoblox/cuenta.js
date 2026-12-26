@@ -31,6 +31,7 @@
 
   /* ---------- estado de juego que se sincroniza ---------- */
   function snapshot() {
+    try { if (window.TopobloxJuego && TopobloxJuego.guardarCurso) TopobloxJuego.guardarCurso(); } catch (e) { }
     const o = {};
     try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('geoian.') === 0) o[k] = localStorage.getItem(k); } } catch (e) { }
     return { v: 1, ls: o, guardado: new Date().toISOString() };
@@ -40,14 +41,16 @@
     Object.keys(est.ls).forEach(k => {
       if (k.indexOf('geoian.') !== 0) return;
       let v = est.ls[k];
+      // faenas a medias: gana la versión más reciente entre la nube y este equipo
+      if (k.indexOf('geoian.curso.') === 0) { try { const a = JSON.parse(localStorage.getItem(k) || 'null'), b = JSON.parse(v); if (a && a.ts >= b.ts) return; } catch (e) { } }
       if (k.indexOf('geoian.best.') === 0) { const cur = +localStorage.getItem(k) || 0; v = String(Math.max(cur, +v || 0)); }
       try { localStorage.setItem(k, v) } catch (e) { }
     });
     if (window.TopobloxJuego && TopobloxJuego.refrescar) TopobloxJuego.refrescar();
   }
   async function guardar(silencioso) {
-    if (!ON || !S) { if (!silencioso) toast('Tu avance queda guardado en este navegador.'); return; }
-    try { await rpc('tb_guardar_partida', { p_token: S.token, p_estado: snapshot() }); if (!silencioso) toast('Partida guardada en la nube ☁'); }
+    if (!ON || !S) { if (!silencioso) toast('Tu avance, incluida la faena a medias, queda guardado en este navegador.'); return; }
+    try { await rpc('tb_guardar_partida', { p_token: S.token, p_estado: snapshot() }); if (!silencioso) toast('Partida guardada en la nube ☁, incluida la faena a medias.'); }
     catch (e) { if (!silencioso) toast(e.message); }
   }
   async function cargar() {
@@ -157,10 +160,12 @@
         <div class="msg" id="tbMsg" hidden></div>`;
       return;
     }
+    const cu = window.TopobloxJuego && TopobloxJuego.enCurso ? TopobloxJuego.enCurso() : [], pc0 = cu.reduce((a, b) => a + (b.pts || 0), 0);
     const meta = +CFG.metaSemanal || 0, tot = semana ? semana.total : 0, pc = meta ? Math.min(100, Math.round(tot / meta * 100)) : 0;
     b.innerHTML = `<h3>Topoblox · semana del ${esc(lunes())}</h3>
-      <div class="me"><b>👷 ${esc(S.apodo)}</b>${S.curso ? `<small>${esc(S.curso)}</small>` : ''}<span style="margin-left:auto">★ ${tot} esta semana${semana && semana.puesto ? ` · puesto ${semana.puesto}` : ''}</span></div>
+      <div class="me"><b>👷 <span data-no>${esc(S.apodo)}</span></b>${S.curso ? `<small>${esc(S.curso)}</small>` : ''}<span style="margin-left:auto">★ ${tot} esta semana${semana && semana.puesto ? ` · puesto ${semana.puesto}` : ''}</span></div>
       ${meta ? `<div class="bar" title="Meta semanal"><i style="width:${pc}%"></i></div><small>${tot >= meta ? '🎉 ¡Meta semanal lograda! Ganaste el adhesivo Topoblox: muéstrale tu puesto a tu profe.' : `Meta semanal para el adhesivo Topoblox: ★ ${meta} (te faltan ${meta - tot}).`}</small>` : ''}
+      ${cu.length ? `<small style="display:block;margin-top:6px;color:#ffd9bf">Tienes ★ ${pc0} en ${cu.length} faena(s) a medias. Se suman al ranking cuando terminas la faena.</small>` : ''}
       <div class="bt"><button data-tb="rank" class="ac">🏆 Ranking semanal</button><button data-tb="save">☁ Guardar partida</button><button data-tb="out">Salir</button></div>`;
   }
   function msg(t) { const m = $('#tbMsg'); if (m) { m.hidden = !t; m.textContent = t || ''; } }
@@ -211,6 +216,7 @@
     else if (a === 'rkS') rank('s'); else if (a === 'rkH') rank('h');
     else if (a === 'rankX') { $('#tbRank').hidden = true; }
   }
+  document.addEventListener('topoblox:inicio', render);
   // guardar al salir de la página
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardar(true); });
 

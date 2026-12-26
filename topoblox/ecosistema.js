@@ -20,6 +20,12 @@
     { id: 'monitor-sinluz', t: 'Monitor de cortes de luz', d: 'Datos SEC en tiempo casi real', i: 'M13 2L4 14h7l-1 8 9-12h-7z' },
     { id: 'geoia-geomatica-general-2026', t: 'Geomática General 2026', d: 'Libro abierto GeoIA', i: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5' }
   ];
+  // visores agregados el 26-12-2026
+  APPS.push(
+    { id: 'chile-3d', t: 'Chile 3D', d: 'Atlas 3D de hitos y riesgo de desastres', i: 'M3 20l6-11 4 6 3-5 5 10zM16 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z' },
+    { id: 'geo-los-bronces', t: 'Los Bronces y el río Mapocho', d: 'Lo medido, lo modelado y lo pendiente', i: 'M3 7c4-3 6 3 10 0s6 1 8 0M3 13c4-3 6 3 10 0s6 1 8 0M3 19c4-3 6 3 10 0s6 1 8 0' },
+    { id: 'geo-sqm', t: 'Atlas geoambiental SQM', d: 'Litio, yodo y nitratos en 3D', i: 'M4 20h16M6 20l2-9h8l2 9M9 11l1-6h4l1 6' },
+    { id: 'geodesia-cti-v0022', t: 'Misión Elipsoide', d: 'Geodesia geométrica', i: 'M12 5c5 0 9 3 9 7s-4 7-9 7-9-3-9-7 4-7 9-7zM3 12h18' });
   const here = location.pathname.split('/').filter(Boolean);
   const cur = APPS.find(a => here.includes(a.id));
   // en local (python servidor_geoian.py) los repos hermanos se sirven desde la misma raíz
@@ -47,7 +53,7 @@
     nav.innerHTML = '<div class="in"><span class="lb">Ecosistema GeoIAN · más visualizadores</span><div class="gr">' +
       APPS.map(a => '<a href="' + href(a) + '" title="' + a.d + '"' + (cur && cur.id === a.id ? ' class="on" aria-current="page"' : '') + '><svg viewBox="0 0 24 24"><path d="' + a.i + '"/></svg><span>' + a.t + '<small>' + a.d + '</small></span></a>').join('') +
       '</div><div class="ft"><a href="https://github.com/ayam-arias' + (cur ? '/' + cur.id : '') + '" target="_blank" rel="noopener">Código en GitHub</a>' +
-      '<a href="https://www.linkedin.com/in/ian-arias-carrasco/" target="_blank" rel="noopener">LinkedIn</a>' +
+      '<a href="https://www.linkedin.com/in/ian-arias/" target="_blank" rel="noopener">LinkedIn</a>' +
       '<a href="https://ayam-arias.github.io" target="_blank" rel="noopener">Portafolio</a></div></div>';
     const slot = document.getElementById('geo-eco');
     if (slot) { slot.replaceWith(nav); return; }
