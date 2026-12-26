@@ -162,7 +162,7 @@ function mapa(cv) {
     const x = L[i]; act = i; ficha.hidden = false; ficha.innerHTML = `<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p>${esc(x.lugar)}</p>${x.id ? `<div class="fila"><button class="boton chico" type="button" data-abrir="${x.id}">${x.b}</button></div>` : ''}`;
     lista.querySelectorAll('button').forEach(b => { const on = +b.dataset.i === i; b.setAttribute('aria-current', on); if (on) lista.scrollTo({ top: b.offsetTop - 60, left: b.offsetLeft - 20, behavior: quieto ? 'auto' : 'smooth' }); });
     L.forEach(y => y.el?.classList.toggle('on', y.i === i));
-    m?.flyTo({ center: [x.lon, x.lat], zoom: x.id === 'geo-los-bronces' ? 12.4 : x.t === 'cli' && x.id ? 12.8 : 14.6, pitch: 64, bearing: (i * 47) % 360 - 180, duration: quieto ? 0 : vuelo, curve: 1.5, padding: movil ? { bottom: 200 } : { left: 300 } });
+    m?.flyTo({ center: [x.lon, x.lat], zoom: x.id === 'geo-los-bronces' ? 11.3 : x.t === 'cli' && x.id ? 12.3 : 14.3, pitch: x.id === 'geo-los-bronces' ? 52 : 60, bearing: (i * 47) % 360 - 180, duration: quieto ? 0 : vuelo, curve: 1.5, padding: movil ? { bottom: 200 } : { left: 300 } });
   }
   function parar() { clearTimeout(tour); tour = 0; $('#recorrer').textContent = 'Iniciar recorrido'; }
   function paso(k) { const v = visibles(); if (k >= v.length) { parar(); return general(); } ir(v[k].i, 4200); tour = setTimeout(() => paso(k + 1), 7600); }
