@@ -2,7 +2,7 @@
 
 # Topoblox · by GeoIAN
 
-![GeoIAN](https://img.shields.io/badge/GeoIAN-geomensura%20por%20bloques-22d3ee)
+![GeoIAN](https://img.shields.io/badge/GeoIAN-geomensura%20por%20bloques-22d3ee) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25665592.svg)](https://doi.org/10.5281/zenodo.25665592)
 
 Juego educativo de geomensura por bloques, ambientado en Chile. Funciona en el navegador (PC, tablet y celular), sin instalación. Se juega en español (original), inglés y portugués de Brasil.
 
@@ -75,9 +75,14 @@ Para corregir una traducción, edita `textos.js`: cada línea tiene el texto en 
 El código, los textos y las traducciones se hicieron con apoyo de Claude (Anthropic), con dirección y revisión de Ian Arias Carrasco. Falta que hablantes nativos revisen el inglés y el portugués.
 
 ## Cómo citar
-Arias-Carrasco, I. (2026). *Topoblox by GeoIAN* (versión 4.0.0) [Videojuego educativo]. https://ayam-arias.github.io/topoblox/
+Arias-Carrasco, I. (2026). *Topoblox by GeoIAN* (versión 4.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25665592
 
 Los datos para gestores bibliográficos están en [`CITATION.cff`](CITATION.cff).
+
+**Artículo técnico (preprint, sin revisión por pares):** Arias-Carrasco, I. (2026). *Topoblox 4.0.0: diseño técnico y verificación geodésica de un videojuego web para aprender geomensura en lugares reales de Chile*. Zenodo. https://doi.org/10.5281/zenodo.25665605
+
+## Licencia
+Código con licencia [MIT](LICENSE). Los datos y componentes de terceros conservan sus condiciones: [avisos](AVISOS_DE_TERCEROS.md).
 
 ## Créditos y autor
 Ian Arias Carrasco · **GeoIAN** — [GitHub](https://github.com/ayam-arias) · [LinkedIn](https://www.linkedin.com/in/ian-arias/) · [Portafolio](https://ayam-arias.github.io)

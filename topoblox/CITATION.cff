@@ -5,10 +5,13 @@ abstract: "Juego educativo de geomensura por bloques, con diez faenas en ubicaci
 type: software
 version: 4.0.0
 date-released: 2026-12-26
+doi: 10.5281/zenodo.25665592
+license: MIT
 authors:
   - family-names: "Arias-Carrasco"
     given-names: "Ian"
     orcid: "https://orcid.org/0009-0000-6518-7572"
+    affiliation: "Instituto Profesional AIEP"
 url: "https://ayam-arias.github.io/topoblox/"
 repository-code: "https://github.com/ayam-arias/ayam-arias.github.io"
 keywords:
