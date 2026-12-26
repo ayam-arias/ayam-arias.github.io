@@ -1,5 +1,5 @@
 {
-  "nombre": "Ian Franco Arias Carrasco",
+  "nombre": "Ian Arias Carrasco",
   "titular": "Ingeniero en Geomensura y Cartografía | Analista Geoespacial | Docente de Educación Superior",
   "ubicacion": "Santiago, Chile",
   "actualizado": "Diciembre 2026",
@@ -16,10 +16,22 @@
     "instagram": "https://www.instagram.com/_geoia.n",
     "instagram_usuario": "@_geoia.n",
     "correos": [
-      { "etiqueta": "AIEP", "correo": "ian.arias@correoaiep.cl" },
-      { "etiqueta": "Santo Tomás", "correo": "iarias4@santotomas.cl" },
-      { "etiqueta": "IPLACEX", "correo": "iarias@profesor.iplacex.cl" },
-      { "etiqueta": "Alumno Magíster UBO", "correo": "iana@postgrado.ubo.cl" }
+      {
+        "etiqueta": "AIEP",
+        "correo": "ian.arias@correoaiep.cl"
+      },
+      {
+        "etiqueta": "Santo Tomás",
+        "correo": "iarias4@santotomas.cl"
+      },
+      {
+        "etiqueta": "IPLACEX",
+        "correo": "iarias@profesor.iplacex.cl"
+      },
+      {
+        "etiqueta": "Alumno Magíster UBO",
+        "correo": "iana@postgrado.ubo.cl"
+      }
     ]
   },
   "cifras": {
@@ -40,31 +52,17 @@
         {
           "cargo": "Analista Geoespacial – Infraestructura de Datos Espaciales",
           "periodo": "Dic. 2023 – Actualidad",
-          "logros": [
-            "Valida aproximadamente 80 productos geoespaciales al año bajo estándares ASPRS 2015 e IPHG (cartas aeronáuticas, DEM/DTM/DSM, nubes de puntos LiDAR, mosaicos, fotogramas, informes de vuelo, datos cinemáticos, puntos de referencia topográficos y planimetría SIG), con una tasa de aprobación sostenida sobre el 95 %.",
-            "Gestiona, analiza y visualiza información geoespacial en ArcGIS Pro y ArcGIS Online como contraparte técnica en proyectos geomáticos.",
-            "Desarrolla y administra plataformas SIG web (Web Maps, Dashboards, StoryMaps, Field Maps, Survey123 y Hub) para difusión y apoyo a la toma de decisiones.",
-            "Referente de validación y auditoría de planes de vuelo RPAS bajo la norma DAN 151 (edición N° 4), con informe técnico de análisis normativo y matriz de riesgo.",
-            "Autor del Plan de Desarrollo institucional 2030 del Servicio.",
-            "Capacitó a 21 funcionarios en el uso de ArcGIS Pro."
-          ]
+          "logros": []
         },
         {
           "cargo": "Especialista SIG",
           "periodo": "Abr. 2019 – Dic. 2023",
-          "logros": [
-            "Procesos avanzados de fotointerpretación y vectorización de información geoespacial.",
-            "Administración, actualización y control de bases de datos geográficas.",
-            "Elaboración de cartografía temática para proyectos institucionales."
-          ]
+          "logros": []
         },
         {
           "cargo": "Ayudante SIG – Cartografía aeronáutica",
           "periodo": "Abr. 2016 – Mar. 2019",
-          "logros": [
-            "Apoyo técnico en la actualización de la cartografía aeronáutica nacional.",
-            "Procesos SIG y cartográficos en coordinación con equipos multidisciplinarios."
-          ]
+          "logros": []
         }
       ]
     },
@@ -152,7 +150,7 @@
           "cargo": "Instructor – Curso de Fotogrametría con Drones",
           "periodo": "Ago. 2025 – Abr. 2026",
           "logros": [
-            "Diseño e impartición de un curso de 12 horas académicas para geógrafos y operadores RPAS, con foco en cubicación volumétrica y productos cartográficos.",
+            "Diseño e impartición del curso para geógrafos y operadores RPAS, con foco en cubicación volumétrica y productos cartográficos.",
             "Flujos prácticos con Pix4D Mapper y Agisoft Metashape integrados a entornos SIG."
           ]
         }
@@ -187,7 +185,7 @@
           "cargo": "Relator – Curso ArcGIS Pro",
           "periodo": "Dic. 2023 – Mar. 2024",
           "logros": [
-            "Programa de 32 horas académicas en ArcGIS Pro para 24 funcionarios de la Municipalidad de Maipú, orientado al análisis espacial y la gestión territorial.",
+            "Programa en ArcGIS Pro para 24 funcionarios de la Municipalidad de Maipú, orientado al análisis espacial y la gestión territorial.",
             "Introducción al ecosistema ArcGIS Online aplicado a la gestión territorial municipal."
           ]
         }
@@ -217,7 +215,7 @@
       {
         "titulo": "Ingeniería en Geomensura y Cartografía",
         "institucion": "Universidad Bernardo O'Higgins",
-        "detalle": "2025 · Título con certificación blockchain",
+        "detalle": "2025",
         "logo": "assets/logos/ubo.png"
       },
       {
@@ -229,7 +227,7 @@
       {
         "titulo": "Técnico de Nivel Superior en Aerofotogrametría",
         "institucion": "Escuela de Especialidades \"Sgto. 1° Adolfo Menadier Rojas\" – FACh",
-        "detalle": "2015 · Título técnico de nivel superior reconocido por el Mineduc",
+        "detalle": "2015",
         "logo": "assets/logos/eesp-fach.png"
       }
     ],
@@ -566,80 +564,5 @@
     "MICROGEO": "https://microgeo.cl/wp-content/uploads/2022/04/logo-microgeo-color.svg",
     "Centry": "https://www.google.com/s2/favicons?domain=centryclass.com&sz=128",
     "Continuum": "https://www.google.com/s2/favicons?domain=continuumconsultoria.com&sz=128"
-  },
-  "proyectos": [
-    {
-      "nombre": "Clasificador LiDAR",
-      "url": "https://ayam-arias.github.io/clasificador-lidar/",
-      "repo": "https://github.com/ayam-arias/clasificador-lidar",
-      "desc": "Clasificación y segmentación de nubes de puntos LAS/LAZ en el navegador, con visor 3D.",
-      "tags": [
-        "LiDAR",
-        "GeoIA",
-        "three.js"
-      ]
-    },
-    {
-      "nombre": "Visor BIM",
-      "url": "https://ayam-arias.github.io/visor-bim/",
-      "desc": "Visor IFC con medición, cortes, planificación 4D, costos 5D y detección de interferencias.",
-      "tags": [
-        "BIM",
-        "IFC",
-        "SIG–BIM"
-      ]
-    },
-    {
-      "nombre": "Santiago a Bordo",
-      "url": "https://ayam-arias.github.io/santiago-a-bordo/",
-      "desc": "Juego y gemelo digital 3D de la Región Metropolitana: conducción, bus turístico, patrimonio y análisis de las 52 comunas con datos abiertos.",
-      "tags": [
-        "Gemelo digital",
-        "3D",
-        "Serious game"
-      ]
-    },
-    {
-      "nombre": "Chile 3D",
-      "url": "https://ayam-arias.github.io/chile-3d/",
-      "desc": "Atlas 3D del relieve chileno con maquetas de cumbres y sitios patrimoniales.",
-      "tags": [
-        "Relieve",
-        "3D",
-        "Cartografía"
-      ]
-    },
-    {
-      "nombre": "Cencosud 3D + Canasta Saludable",
-      "url": "https://ayam-arias.github.io/geo-cencosud/",
-      "repo": "https://github.com/ayam-arias/geo-cencosud",
-      "desc": "Mapa 3D de la red de tiendas Cencosud en Chile (OpenStreetMap) y juego educativo 3D de alimentación saludable.",
-      "tags": [
-        "Retail",
-        "3D",
-        "Serious game"
-      ]
-    },
-    {
-      "nombre": "SQM 3D · Atlas geoambiental",
-      "url": "https://ayam-arias.github.io/geo-sqm/",
-      "repo": "https://github.com/ayam-arias/geo-sqm",
-      "desc": "Faenas de litio, yodo y nitratos en 3D con imagen satelital y relieve reales, sismicidad, aluviones, humedales, clima de evaporación y carga de imágenes de dron.",
-      "tags": [
-        "Minería",
-        "3D",
-        "Drones"
-      ]
-    },
-    {
-      "nombre": "Monitor de cortes de luz",
-      "url": "https://ayam-arias.github.io/monitor-sinluz/",
-      "desc": "Monitoreo territorial de clientes sin suministro eléctrico a partir de datos abiertos.",
-      "tags": [
-        "Datos abiertos",
-        "Energía",
-        "Leaflet"
-      ]
-    }
-  ]
+  }
 }

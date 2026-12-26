@@ -1,0 +1,159 @@
+% Currículum de Ian Arias Carrasco. Compila con pdfLaTeX (también en Overleaf).
+% Generado por scripts/generar_curriculos.py desde data/cv.json
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage[margin=2cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks,pdftitle={Currículum de Ian Arias Carrasco},pdfauthor={Ian Arias Carrasco}]{hyperref}
+\definecolor{marino}{HTML}{1B2A4A}
+\definecolor{enlace}{HTML}{14688A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{plain}
+\emergencystretch=2em
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\Large\bfseries\color{marino}}{}{0pt}{}[{\color{marino}\titlerule}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+% \entrada{cargo o título}{fecha}{institución}
+\newcommand{\entrada}[3]{\par\addvspace{6pt}\begin{minipage}[t]{0.74\linewidth}\raggedright\textbf{#1}\end{minipage}\hfill\begin{minipage}[t]{0.24\linewidth}\raggedleft\small #2\end{minipage}\par\nopagebreak\textit{#3}\par\nopagebreak}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textcolor{enlace}{\nolinkurl{https://doi.org/#1}}}}
+\begin{document}
+\begin{center}
+{\Huge\bfseries\color{marino} Ian Arias Carrasco}\\[6pt]
+Ingeniero en Geomensura y Cartografía, analista geoespacial y docente de educación superior\\[4pt]
+\small Santiago, Chile \quad \href{mailto:ian.arias.carrasco@gmail.com}{ian.arias.carrasco@gmail.com} \quad \href{https://orcid.org/0009-0000-6518-7572}{ORCID 0009-0000-6518-7572}\\[2pt]
+\href{https://www.linkedin.com/in/ian-arias}{linkedin.com/in/ian-arias} \quad \href{https://github.com/ayam-arias}{github.com/ayam-arias} \quad \href{https://ayam-arias.github.io}{ayam-arias.github.io}
+\end{center}
+
+\section*{Perfil}
+Ingeniero en Geomensura y Cartografía con más de 12 años de trayectoria, actualmente Analista Geoespacial en el Servicio Aerofotogramétrico. Transforma datos de drones, LiDAR, GNSS e imágenes satelitales en información confiable para proyectos de minería, geotecnia e infraestructura.
+
+Integra tres especialidades: SIG y control de calidad cartográfico (ArcGIS Pro, ArcGIS Online); fotogrametría y LiDAR, con licencia RPAS de la DGAC (Pix4D, Agisoft Metashape); y ciencia de datos espaciales e inteligencia artificial (Python, Google Earth Engine).
+
+Docente en IP AIEP, IP Santo Tomás e IPLACEX, e instructor en Aerocursos CG. En 2026 dictó capacitaciones para SQM y, como relator internacional de Inel (Perú), para Chilquinta Energía; además, ganó el Concurso de Innovación Docente AIEP y el programa Atrévete y Emprende UBO. Cursa los magísteres en Estadística Aplicada y Ciencia de Datos (UBO) y en Educación (UMC).
+
+\section*{Formación académica}
+\entrada{Magíster en Estadística Aplicada y Ciencia de Datos}{En curso, egreso 2028}{Universidad Bernardo O'Higgins}
+\entrada{Magíster en Educación, mención Currículum y Evaluación Basado en Competencias}{En curso, egreso 2027}{Universidad Miguel de Cervantes}
+\entrada{Ingeniería en Geomensura y Cartografía}{2025}{Universidad Bernardo O'Higgins}
+\entrada{Técnico de Nivel Superior en Geomensura y Cartografía}{2022}{Universidad Bernardo O'Higgins}
+\entrada{Técnico de Nivel Superior en Aerofotogrametría}{2015}{Escuela de Especialidades Sgto. 1\textdegree{} Adolfo Menadier Rojas, FACh}
+
+\section*{Publicaciones}
+\begin{itemize}
+\item Arias-Carrasco, I. (2026). \textit{Aula Aerotransportada: integración de la credencial estatal de operador de drones en la formación técnica en topografía mediante una alianza con un operador aéreo certificado en Chile} [Preprint, sin revisión por pares]. Zenodo. \doi{10.5281/zenodo.25667334}
+\item Arias-Carrasco, I. (2026). \textit{Topoblox 4.0.0: diseño técnico y verificación geodésica de un videojuego web para aprender geomensura en lugares reales de Chile} [Preprint, sin revisión por pares]. Zenodo. \doi{10.5281/zenodo.25665605}
+\item Arias-Carrasco, I. (2026). \textit{Topoblox by GeoIAN} [Software, versión 4.0.0]. Zenodo. \doi{10.5281/zenodo.25665592}
+\end{itemize}
+
+\section*{Ponencias}
+\begin{itemize}
+\item ``Fotogrametría con drones''. APANT Day (Asociación de Pilotos de Aeronaves No Tripuladas, Región de O'Higgins), noviembre de 2026.
+\item ``Detección multitemporal de cambios territoriales: un cubo de datos con cuatro décadas de fotografía aérea del archivo ANIDAF''. Jornada de Investigación Estudiantil en Ingeniería (Universidad Bernardo O'Higgins), noviembre de 2026; Seminario GEOIA (Instituto Geográfico Militar y Esri Chile), octubre de 2026.
+\item ``Del archivo histórico a la decisión: GeoIA sobre el archivo ANIDAF para la fiscalización del territorio''. IV Simposio Tecnologías Aerotransportadas para el Desarrollo Nacional (Servicio Aerofotogramétrico y Duoc UC), octubre de 2026.
+\item ``Aplicaciones de drones en la ingeniería''. Charla en la sede Maipú (IP AIEP y Corvus Group), septiembre de 2026; Semana de la Ingeniería, sede Bellavista (IP AIEP y Corvus Group), junio de 2026.
+\end{itemize}
+
+\section*{Docencia y relatorías}
+\entrada{Docente de Especialidad, Carrera Técnico en Topografía}{Mar. 2026 a la fecha}{Instituto Profesional AIEP}
+\begin{itemize}
+\item Seis asignaturas: Taller Básico de Topografía, Cartografía Digital, Dibujo Topográfico y Cubicación, Taller de Información Catastral y Geoinformación, Modelamiento Básico Digital y Taller de Fotogrametría.
+\item Ciclo completo del dato geoespacial: captura con instrumental topográfico y GNSS, planificación de vuelos RPAS bajo normativa DGAC (DAN 91/151), nubes de puntos, MDE, ortofoto, modelamiento digital y cartografía catastral.
+\item Diseño de material, rúbricas y evaluaciones con Aprendizaje Basado en Proyectos (ABP).
+\item Ganador del Concurso de Innovación Docente AIEP 2026 con el proyecto ``Aula Aerotransportada''.
+\end{itemize}
+\entrada{Docente, Sistemas Globales de Navegación por Satélite (Ingeniería en Geomensura)}{2026 a la fecha}{Instituto Profesional Santo Tomás}
+\begin{itemize}
+\item Constelaciones GNSS, posicionamiento estático y cinemático (RTK/PPK), fuentes de error, sistemas de referencia y transformación de datum, y control geodésico de levantamientos.
+\end{itemize}
+\entrada{Docente de Talleres, Escuela de Construcción, Sede Arturo Prat}{Nov. 2026 a la fecha}{IPLACEX}
+\begin{itemize}
+\item Carreras: Técnico en Geomensura, Ingeniería en Geomensura y Técnico en Topografía.
+\item Taller de Métodos Topográficos Aplicados (TMTA0524).
+\end{itemize}
+\entrada{Docente de Talleres, Escuela de Construcción, Sede Barrio Brasil}{Nov. 2026 a la fecha}{IPLACEX}
+\begin{itemize}
+\item Carreras: Técnico en Construcción e Ingeniería en Construcción.
+\item Taller de Topografía Aplicada (TPA0523), con material propio de nivelación simple y cerrada y la práctica interactiva ObraLab.
+\end{itemize}
+\entrada{Instructor, Fotogrametría Aérea con Drones}{Oct. 2026 a la fecha}{Aerocursos CG, cliente SQM}
+\begin{itemize}
+\item Curso presencial de fotogrametría aérea con drones en la sede de Santa Beatriz, Providencia.
+\item Curso dictado para SQM en Coya Sur, comuna de María Elena, Región de Antofagasta.
+\item Planificación de vuelo, traslape y GSD, control en terreno y procesamiento en Agisoft Metashape y WebODM.
+\item Autor del sitio didáctico interactivo del curso.
+\end{itemize}
+\entrada{Instructor, Curso de Fotogrametría con Drones}{Ago. 2025 a Abr. 2026}{Corvus Group SpA}
+\begin{itemize}
+\item Diseño e impartición del curso para geógrafos y operadores RPAS, con foco en cubicación volumétrica y productos cartográficos.
+\item Flujos prácticos con Pix4D Mapper y Agisoft Metashape integrados a entornos SIG.
+\end{itemize}
+\entrada{Relator Internacional, Software LiPowerline (LiDAR aplicado a líneas eléctricas)}{Oct. 2026}{Inel (Perú), cliente Chilquinta Energía}
+\begin{itemize}
+\item Contratado por Inel, OTEC con sede en Perú, para capacitar a personal técnico de Chilquinta Energía en el software LiPowerline.
+\item Procesamiento y análisis de nubes de puntos LiDAR para inspección de líneas de transmisión y distribución eléctrica: clasificación, detección de vanos y conductores, y análisis de distancias de seguridad.
+\item Primera experiencia como relator internacional.
+\end{itemize}
+\entrada{Relator, Curso ArcGIS Pro}{Dic. 2023 a Mar. 2024}{Quality \& Improvement, cliente Municipalidad de Maipú}
+\begin{itemize}
+\item Programa en ArcGIS Pro para 24 funcionarios de la Municipalidad de Maipú, orientado al análisis espacial y la gestión territorial.
+\item Introducción al ecosistema ArcGIS Online aplicado a la gestión territorial municipal.
+\end{itemize}
+
+\section*{Experiencia profesional}
+\entrada{Analista Geoespacial, Infraestructura de Datos Espaciales}{Dic. 2023 a la fecha}{Servicio Aerofotogramétrico}
+\entrada{Especialista SIG}{Abr. 2019 a Dic. 2023}{Servicio Aerofotogramétrico}
+\entrada{Ayudante SIG, Cartografía aeronáutica}{Abr. 2016 a Mar. 2019}{Servicio Aerofotogramétrico}
+
+\section*{Diplomados}
+\begin{itemize}
+\item Diplomado en Innovación Estratégica con Uso de Inteligencia Artificial, Universidad de los Andes (En curso)
+\item Diplomado en Docencia en la Educación Superior Técnica, Instituto Profesional AIEP (2026)
+\item Diplomado en Ciencia de Datos aplicada en Machine Learning, E-learnica (2026)
+\item Diplomado en SIG y Teledetección Aplicados a la Gestión de los Recursos Naturales y la Minería, Universidad Andrés Bello (2025)
+\item Diplomado en Inteligencia en Clientes y Big Data, Universidad de Chile (2025)
+\item Diplomado en Inclusión Educativa: Normativas y Estrategias Metodológicas para el Trabajo en el Aula, Universidad de Playa Ancha (2025)
+\item Diplomado en Diseño Web y Experiencia de Usuario UX/UI, Instituto Profesional AIEP (2025)
+\item Diplomado en Diseño y Programación Web, Instituto Profesional AIEP (2022)
+\end{itemize}
+156 diplomados y certificados verificables en ayam-arias.github.io.
+
+\section*{Software y recursos abiertos}
+\begin{itemize}
+\item \href{https://ayam-arias.github.io/clasificador-lidar/}{\textcolor{enlace}{Clasificador LiDAR}}: Clasifica, segmenta y perfila nubes de puntos LAS y LAZ en el navegador, sin subir los datos.
+\item \href{https://ayam-arias.github.io/topoblox/}{\textcolor{enlace}{Topoblox}}: Juego de geomensura por bloques en diez lugares reales de Chile, con cálculos geodésicos verificados.
+\item \href{https://ayam-arias.github.io/geo-los-bronces/}{\textcolor{enlace}{Los Bronces: de la mina al mar}}: Separa lo medido, lo modelado y lo que falta confirmar sobre el manganeso en el Mapocho y el Maipo.
+\item \href{https://ayam-arias.github.io/geo-sqm/}{\textcolor{enlace}{SQM 3D, atlas geoambiental}}: Litio, yodo y nitratos en 3D, con sismicidad, aluviones, humedales y clima de evaporación.
+\item \href{https://ayam-arias.github.io/visor-bim/}{\textcolor{enlace}{Visor BIM}}: Abre modelos IFC, mide, corta, planifica en 4D y detecta interferencias desde el navegador.
+\item \href{https://ayam-arias.github.io/mensuralab/}{\textcolor{enlace}{MensuraLab}}: Laboratorio virtual de instrumental topográfico y GNSS: nivel, poligonal, Helmert, replanteo y vuelo RPAS.
+\end{itemize}
+
+\section*{Reconocimientos y licencias}
+\begin{itemize}
+\item Ganador: Programa Atrévete y Emprende 2026. Expo Emprende, Dirección de Desarrollo Profesional y Alumni UBO y Consultora Mi Búsqueda (noviembre 2026)
+\item Ganador: Concurso de Innovación Docente AIEP 2026. Proyecto ``Aula Aerotransportada'', Instituto Profesional AIEP (2026)
+\item Becario: Teaching with Purpose. Santander Open Academy en colaboración con Harvard Business Impact (2026)
+\item Credencial de Operador RPAS N\textdegree{} 16114, Dirección General de Aeronáutica Civil (DGAC). Vigente hasta 2027. Habilitaciones de Vuelo Nocturno (VNOC)
+\item Licencia de conducir Clase B, Ministerio de Transportes y Telecomunicaciones (MTT). Desde 2018. vigente hasta 2032
+\end{itemize}
+
+\section*{Competencias técnicas}
+\begin{itemize}
+\item \textbf{LiDAR y nubes de puntos}: LiPowerline V8.0, LiDAR360 (GreenValley), Inspección de corredores eléctricos, Clasificación ASPRS, LAS/LAZ, MDT/MDS, Distancias 3D conductor--vegetación, CloudCompare, ArcGIS Pro (LAS Dataset)
+\item \textbf{Fotogrametría}: Pix4D Mapper, Agisoft Metashape, Ortofotos, Modelos digitales de elevación, Cubicación volumétrica
+\item \textbf{RPAS y flujos UAV}: Credencial DGAC N\textdegree{} 16114, Vuelo nocturno, Operaciones sobre personas, DJI Pilot / Pilot 2, Mavic, Phantom, Matrice, WingtraOne GEN II, WingtraRAY, Planificación de rutas y análisis de riesgo
+\item \textbf{SIG y teledetección}: ArcGIS Pro / Online / Enterprise, QGIS, Google Earth Engine, Survey123, Field Maps, SuperMap iDesktop, QA/QC ASPRS 2015
+\item \textbf{Geodesia y topografía}: GNSS RTK/PPK, Leica TS16, Leica MS60, Leica GS18 T, Leica GS05, Control geodésico
+\item \textbf{Programación y datos}: Python, ArcPy, pandas, GeoPandas, laspy, Power BI, ETL, Estadística aplicada
+\item \textbf{Hidrología e hidráulica}: HEC-RAS, HEC-HMS
+\item \textbf{BIM y AEC}: Autodesk Revit, Autodesk Forma / Build Cloud, Integración SIG--BIM
+\item \textbf{Idiomas}: Español (nativo), Inglés técnico, Portugués técnico (lectura)
+\end{itemize}
+
+\end{document}

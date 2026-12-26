@@ -1,22 +1,32 @@
-# CV vivo – Ian Arias Carrasco
+# Web y currículum de Ian Arias Carrasco (GeoIAN)
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-ian--arias--carrasco-1B2A4A?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ian-arias)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ian--arias-1B2A4A?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ian-arias)
 [![Instagram](https://img.shields.io/badge/Instagram-@__geoia.n-E8772A?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/_geoia.n)
-![GIS](https://img.shields.io/badge/GIS-Geomática-21A9D8?style=flat-square)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0000--6518--7572-21A9D8?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0000-6518-7572)
 
-Sitio estático publicado con GitHub Pages en **https://ayam-arias.github.io**.
-No usa frameworks ni servicios de pago: todo el contenido sale de dos archivos JSON.
+Sitio estático: https://ayam-arias.github.io. Reúne proyectos, docencia, trayectoria en un mapa 3D, publicaciones con DOI, ponencias y currículum descargable. El fondo es una escena 3D ilustrativa: un dron recorre un transecto de la cordillera al mar y clasifica la nube de puntos.
 
 ## Estructura
 
 | Ruta | Qué contiene |
 |---|---|
-| `index.html` | La página (no es necesario tocarla). |
-| `data/cv.json` | Perfil, experiencia, formación, diplomados, reconocimientos y competencias. |
-| `data/certificados.json` | Listado de certificados que se muestran en la sección «Certificaciones». |
-| `certificados/` | Los PDF de títulos, diplomados y cursos. |
-| `scripts/` | Sincronización automática de certificados desde OneDrive. |
-| `assets/` | Foto, logos, códigos QR, imagen para compartir y CV en PDF. |
+| `data/cv.json` | Perfil, experiencia, formación, reconocimientos y competencias. |
+| `data/ecosistema.json` | Proyectos, publicaciones y ponencias. |
+| `data/certificados.json` | Certificados: cada uno es una hoja del árbol de formación. |
+| `cv/` | Currículum en ATS (PDF, Word y texto), LaTeX (código y PDF) y a color (PDF). |
+| `index.html`, `assets/css/geoian.css`, `assets/js/app.js` | Página, estilos y comportamiento. |
+| `src/escena.js` | Código de la escena 3D. Se compila a `assets/js/escena.js`. |
+| `assets/previews/` | Vistas previas de proyectos, publicaciones y currículos. |
+| `certificados/`, `publicaciones/`, `topoblox/`, `core/` | Contenido publicado con dirección propia. |
+| `scripts/` | Currículos y sincronización de certificados desde OneDrive. |
+
+## Tareas frecuentes
+
+- **Agregar un proyecto, una publicación o una ponencia:** copia un bloque en `data/ecosistema.json` y guarda su imagen en `assets/previews/` (880 × 550 px, `.webp`).
+- **Actualizar los currículos descargables:** edita `data/cv.json` y ejecuta `python scripts/generar_curriculos.py`. No salen horas ni distinciones de estudios.
+- **Cambiar la escena 3D:** `npm i three@0.170 esbuild` y luego `npx esbuild src/escena.js --bundle --minify --format=iife --outfile=assets/js/escena.js`.
+
+Librerías: three.js (MIT), MapLibre GL JS (BSD-3) y tipografía Archivo (OFL), incluidas en el sitio. Mapa: imagen de Esri y relieve Terrain Tiles de AWS. Sitio desarrollado con asistencia de Claude (Anthropic).
 
 ## Agregar un certificado nuevo (automático)
 
@@ -24,7 +34,7 @@ No usa frameworks ni servicios de pago: todo el contenido sale de dos archivos J
    `OneDrive/Documentos/01_CAPACITACIONES`, con el nombre `SIGLA Nombre del curso.pdf`
    (ej.: `ESRI Fundamentos de SIG.pdf`). Si el nombre termina en ` - 40 h.` se toman las horas.
    Los diplomados van en `00 Títulos y Diplomados/DIPLOMADOS`.
-2. Listo. El día 1 de cada mes a las 21:00 (o al encender el PC, si estaba apagado) la tarea de Windows **«Publicar certificados CV»** ejecuta
+2. Listo. El día 1 de cada mes a las 21:00 (o al encender el PC, si estaba apagado) la tarea de Windows **"Publicar certificados CV"** ejecuta
    `scripts/sync_certificados.bat`, que copia los PDF nuevos a `certificados/`, los agrega a
    `data/certificados.json` (y a los diplomados de `data/cv.json`), hace commit y push.
    Para publicar al instante, haz doble clic en `scripts/sync_certificados.bat`.
@@ -35,7 +45,7 @@ No usa frameworks ni servicios de pago: todo el contenido sale de dos archivos J
 - El área sale del nombre de la carpeta; si el mismo PDF está en dos carpetas, toma ambas áreas.
 - Para que un PDF **no** se publique nunca, agrega su hash a `scripts/ignorados.txt` (instrucciones dentro).
 - Probar sin publicar: `python scripts/sync_certificados.py --dry-run`. Registro: `scripts/sync.log`.
-- Los certificados agregados en los últimos 60 días aparecen primero con la etiqueta «Nuevo».
+- Los certificados agregados en los últimos 60 días aparecen primero con la etiqueta "Nuevo".
 
 ## Documentos madre (se actualizan solos en el mismo proceso)
 
@@ -43,7 +53,7 @@ En `OneDrive/Documentos/02_INFORMACION PERSONAL`, cada certificado nuevo tambié
 
 | Documento | Qué se agrega |
 |---|---|
-| `CV_MAESTRO_Ian_Arias_Carrasco_2026.docx` (CV base) | Una viñeta «Curso (N h), Institución (año).» al inicio de su área (y en Diplomados si corresponde). Suma el total «N capacitaciones certificadas». |
+| `CV_MAESTRO_Ian_Arias_Carrasco_2026.docx` (CV base) | Una viñeta "Curso (N h), Institución (año)." al inicio de su área (y en Diplomados si corresponde). Suma el total "N capacitaciones certificadas". |
 | `Curriculum_Maestro_Capacitaciones_Ian_Arias.docx` | Una fila en la tabla de su categoría; actualiza el resumen, el total y la fecha. |
 | `Curriculum_Maestro_Capacitaciones_Ian_Arias.xlsx` | Una fila con categoría, institución, curso, horas, fecha y ruta del PDF (tabla con filtros). |
 

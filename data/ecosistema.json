@@ -1,0 +1,287 @@
+{
+  "categorias": [
+    [
+      "ia",
+      "GeoIA y datos"
+    ],
+    [
+      "mineria",
+      "Minería y ambiente"
+    ],
+    [
+      "territorio",
+      "Ciudad y territorio"
+    ],
+    [
+      "docencia",
+      "Docencia"
+    ]
+  ],
+  "proyectos": [
+    {
+      "id": "clasificador-lidar",
+      "nombre": "Clasificador LiDAR",
+      "cat": [
+        "ia"
+      ],
+      "desc": "Clasifica, segmenta y perfila nubes de puntos LAS y LAZ en el navegador, sin subir los datos.",
+      "url": "https://ayam-arias.github.io/clasificador-lidar/",
+      "repo": "https://github.com/ayam-arias/clasificador-lidar",
+      "img": "assets/previews/clasificador-lidar.webp",
+      "destacado": true
+    },
+    {
+      "id": "topoblox",
+      "nombre": "Topoblox",
+      "cat": [
+        "docencia"
+      ],
+      "desc": "Juego de geomensura por bloques en diez lugares reales de Chile, con cálculos geodésicos verificados.",
+      "url": "https://ayam-arias.github.io/topoblox/",
+      "repo": "https://github.com/ayam-arias/ayam-arias.github.io/tree/main/topoblox",
+      "img": "assets/previews/topoblox.webp",
+      "doi": "10.5281/zenodo.25665592",
+      "destacado": true
+    },
+    {
+      "id": "geo-los-bronces",
+      "nombre": "Los Bronces: de la mina al mar",
+      "cat": [
+        "mineria"
+      ],
+      "desc": "Separa lo medido, lo modelado y lo que falta confirmar sobre el manganeso en el Mapocho y el Maipo.",
+      "url": "https://ayam-arias.github.io/geo-los-bronces/",
+      "repo": "https://github.com/ayam-arias/geo-los-bronces",
+      "img": "assets/previews/geo-los-bronces.webp"
+    },
+    {
+      "id": "geo-sqm",
+      "nombre": "SQM 3D, atlas geoambiental",
+      "cat": [
+        "mineria"
+      ],
+      "desc": "Litio, yodo y nitratos en 3D, con sismicidad, aluviones, humedales y clima de evaporación.",
+      "url": "https://ayam-arias.github.io/geo-sqm/",
+      "repo": "https://github.com/ayam-arias/geo-sqm",
+      "img": "assets/previews/geo-sqm.webp"
+    },
+    {
+      "id": "santiago-a-bordo",
+      "nombre": "Santiago a Bordo",
+      "cat": [
+        "territorio"
+      ],
+      "desc": "Gemelo digital jugable de la Región Metropolitana: patrimonio, transporte y servicios en 52 comunas.",
+      "url": "https://ayam-arias.github.io/santiago-a-bordo/",
+      "repo": "https://github.com/ayam-arias/santiago-a-bordo",
+      "img": "assets/previews/santiago-a-bordo.webp"
+    },
+    {
+      "id": "chile-3d",
+      "nombre": "Chile 3D",
+      "cat": [
+        "territorio"
+      ],
+      "desc": "Atlas del relieve chileno con maquetas de cumbres, sitios patrimoniales y amenazas naturales.",
+      "url": "https://ayam-arias.github.io/chile-3d/",
+      "repo": "https://github.com/ayam-arias/chile-3d",
+      "img": "assets/previews/chile-3d.webp"
+    },
+    {
+      "id": "visor-bim",
+      "nombre": "Visor BIM",
+      "cat": [
+        "ia",
+        "docencia"
+      ],
+      "desc": "Abre modelos IFC, mide, corta, planifica en 4D y detecta interferencias desde el navegador.",
+      "url": "https://ayam-arias.github.io/visor-bim/",
+      "repo": "https://github.com/ayam-arias/visor-bim",
+      "img": "assets/previews/visor-bim.webp"
+    },
+    {
+      "id": "sinapsis-ubo",
+      "nombre": "Sinapsis UBO",
+      "cat": [
+        "ia",
+        "docencia"
+      ],
+      "desc": "Red de tutoría entre pares en 3D que empareja tutores y aprendices por tema.",
+      "url": "https://ayam-arias.github.io/sinapsis-ubo/",
+      "repo": "https://github.com/ayam-arias/sinapsis-ubo",
+      "img": "assets/previews/sinapsis-ubo.webp"
+    },
+    {
+      "id": "monitor-sinluz",
+      "nombre": "Monitor de cortes de luz",
+      "cat": [
+        "territorio"
+      ],
+      "desc": "Clientes sin suministro eléctrico por comuna, con datos oficiales de la SEC.",
+      "url": "https://ayam-arias.github.io/monitor-sinluz/",
+      "repo": "https://github.com/ayam-arias/monitor-sinluz",
+      "img": "assets/previews/monitor-sinluz.webp"
+    },
+    {
+      "id": "geo-cencosud",
+      "nombre": "Cencosud 3D y Canasta Saludable",
+      "cat": [
+        "territorio"
+      ],
+      "desc": "Red de tiendas en Chile sobre un mapa 3D, con un juego de alimentación saludable.",
+      "url": "https://ayam-arias.github.io/geo-cencosud/",
+      "repo": "https://github.com/ayam-arias/geo-cencosud",
+      "img": "assets/previews/geo-cencosud.webp"
+    },
+    {
+      "id": "mensuralab",
+      "nombre": "MensuraLab",
+      "cat": [
+        "docencia"
+      ],
+      "desc": "Laboratorio virtual de instrumental topográfico y GNSS: nivel, poligonal, Helmert, replanteo y vuelo RPAS.",
+      "url": "https://ayam-arias.github.io/mensuralab/",
+      "repo": "https://github.com/ayam-arias/mensuralab",
+      "img": "assets/previews/mensuralab.webp"
+    },
+    {
+      "id": "gnss-cti00335",
+      "nombre": "GNSS, datum y proyecciones",
+      "cat": [
+        "docencia"
+      ],
+      "desc": "Constelaciones, datum, husos UTM y alturas, explicados con simuladores.",
+      "url": "https://ayam-arias.github.io/gnss-cti00335/",
+      "repo": "https://github.com/ayam-arias/gnss-cti00335",
+      "img": "assets/previews/gnss-cti00335.webp"
+    },
+    {
+      "id": "geodesia-cti-v0022",
+      "nombre": "Misión Elipsoide",
+      "cat": [
+        "docencia"
+      ],
+      "desc": "Geodesia geométrica: elipsoide GRS80, radios de curvatura y algoritmo de Bowring.",
+      "url": "https://ayam-arias.github.io/geodesia-cti-v0022/",
+      "repo": "https://github.com/ayam-arias/geodesia-cti-v0022",
+      "img": "assets/previews/geodesia-cti-v0022.webp"
+    },
+    {
+      "id": "tbc-cti00335",
+      "nombre": "Procesamiento GNSS en TBC",
+      "cat": [
+        "docencia"
+      ],
+      "desc": "Del archivo crudo a la coordenada verificada en Trimble Business Center.",
+      "url": "https://ayam-arias.github.io/tbc-cti00335/",
+      "repo": "https://github.com/ayam-arias/tbc-cti00335",
+      "img": "assets/previews/tbc-cti00335.webp"
+    },
+    {
+      "id": "fotogrametria-aerocursos",
+      "nombre": "Fotogrametría aérea con drones",
+      "cat": [
+        "docencia"
+      ],
+      "desc": "Curso modular con calculadoras, laboratorios y autoevaluaciones para operadores RPAS.",
+      "url": "https://ayam-arias.github.io/fotogrametria-aerocursos/",
+      "repo": "https://github.com/ayam-arias/fotogrametria-aerocursos",
+      "img": "assets/previews/fotogrametria-aerocursos.webp"
+    },
+    {
+      "id": "gasbp-chile",
+      "nombre": "GasBP Chile",
+      "cat": [
+        "ia"
+      ],
+      "desc": "Memoria de cálculo de gas en baja presión según el D.S. 66, con pruebas automáticas.",
+      "url": "https://ayam-arias.github.io/gasbp-chile/",
+      "repo": "https://github.com/ayam-arias/gasbp-chile",
+      "img": "assets/previews/gasbp-chile.webp"
+    }
+  ],
+  "publicaciones": [
+    {
+      "tipo": "Preprint",
+      "estado": "Sin revisión por pares",
+      "titulo": "Aula Aerotransportada: integración de la credencial estatal de operador de drones en la formación técnica en topografía mediante una alianza con un operador aéreo certificado en Chile",
+      "resumen": "De 15 estudiantes inscritos, 14 aprobaron el examen de la DGAC. El estudio describe la experiencia y sus límites: no permite atribuir causalidad.",
+      "doi": "10.5281/zenodo.25667334",
+      "anio": 2026,
+      "pagina": "publicaciones/aula-aerotransportada/",
+      "pdf": "publicaciones/aula-aerotransportada/aula-aerotransportada-preprint.pdf",
+      "img": "assets/previews/aula-aerotransportada-p1.webp",
+      "clave": "ariascarrasco2026aula"
+    },
+    {
+      "tipo": "Preprint",
+      "estado": "Sin revisión por pares",
+      "titulo": "Topoblox 4.0.0: diseño técnico y verificación geodésica de un videojuego web para aprender geomensura en lugares reales de Chile",
+      "resumen": "El módulo geodésico se comparó con PROJ en 600 puntos: la diferencia máxima fue de 0,05 mm al pasar de geográficas a UTM.",
+      "doi": "10.5281/zenodo.25665605",
+      "anio": 2026,
+      "pagina": "publicaciones/topoblox-4.0.0/",
+      "pdf": "publicaciones/topoblox-4.0.0/topoblox-4.0.0-preprint.pdf",
+      "img": "assets/previews/topoblox-4.0.0-p1.webp",
+      "clave": "ariascarrasco2026topobloxpreprint"
+    },
+    {
+      "tipo": "Software",
+      "estado": "Versión 4.0.0",
+      "titulo": "Topoblox by GeoIAN",
+      "resumen": "Código del juego, archivado con su propia versión para poder citarlo.",
+      "doi": "10.5281/zenodo.25665592",
+      "anio": 2026,
+      "pagina": "https://ayam-arias.github.io/topoblox/",
+      "img": "assets/previews/topoblox.webp",
+      "clave": "ariascarrasco2026topoblox"
+    }
+  ],
+  "ponencias": [
+    {
+      "fecha": "2026-11-21",
+      "titulo": "Fotogrametría con drones",
+      "evento": "APANT Day",
+      "organiza": "Asociación de Pilotos de Aeronaves No Tripuladas, Región de O'Higgins",
+      "tema": "drones"
+    },
+    {
+      "fecha": "2026-11-05",
+      "titulo": "Detección multitemporal de cambios territoriales: un cubo de datos con cuatro décadas de fotografía aérea del archivo ANIDAF",
+      "evento": "Jornada de Investigación Estudiantil en Ingeniería",
+      "organiza": "Universidad Bernardo O'Higgins",
+      "tema": "geoia",
+      "enlace": "https://ayam-arias.github.io/cubo-multitemporal-anidaf/"
+    },
+    {
+      "fecha": "2026-10-23",
+      "titulo": "Detección multitemporal de cambios territoriales: un cubo de datos con cuatro décadas de fotografía aérea del archivo ANIDAF",
+      "evento": "Seminario GEOIA",
+      "organiza": "Instituto Geográfico Militar y Esri Chile",
+      "tema": "geoia",
+      "enlace": "https://ayam-arias.github.io/cubo-multitemporal-anidaf/"
+    },
+    {
+      "fecha": "2026-10-23",
+      "titulo": "Del archivo histórico a la decisión: GeoIA sobre el archivo ANIDAF para la fiscalización del territorio",
+      "evento": "IV Simposio Tecnologías Aerotransportadas para el Desarrollo Nacional",
+      "organiza": "Servicio Aerofotogramétrico y Duoc UC",
+      "tema": "geoia",
+      "enlace": "https://ayam-arias.github.io/simposio-saf-duocuc-2026/"
+    },
+    {
+      "fecha": "2026-09-07",
+      "titulo": "Aplicaciones de drones en la ingeniería",
+      "evento": "Charla en la sede Maipú",
+      "organiza": "IP AIEP y Corvus Group",
+      "tema": "drones"
+    },
+    {
+      "fecha": "2026-06-17",
+      "titulo": "Aplicaciones de drones en la ingeniería",
+      "evento": "Semana de la Ingeniería, sede Bellavista",
+      "organiza": "IP AIEP y Corvus Group",
+      "tema": "drones"
+    }
+  ]
+}

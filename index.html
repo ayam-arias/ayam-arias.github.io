@@ -1,639 +1,119 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="es-CL" data-tema="noche">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ian Arias Carrasco – CV</title>
-<meta name="description" content="Ingeniero en Geomensura y Cartografía, Analista Geoespacial (LiDAR, RPAS, GeoIA) y Docente. Ganador Atrévete y Emprende UBO 2026 e Innovación Docente AIEP 2026. CV con certificaciones verificables.">
-<meta name="theme-color" content="#0F1B33">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ian Arias Carrasco | GeoIAN, geomática e inteligencia artificial</title>
+<meta name="description" content="Ingeniero en Geomensura y Cartografía, analista geoespacial y docente. Proyectos de LiDAR, drones y GeoIA, publicaciones con DOI, ponencias y currículum descargable.">
+<meta name="theme-color" content="#13203a">
 <link rel="canonical" href="https://ayam-arias.github.io/">
-<meta property="og:type" content="profile">
-<meta property="og:locale" content="es_CL">
-<meta property="og:title" content="Ian Arias Carrasco – Geomensura, SIG y Docencia">
-<meta property="og:description" content="Ingeniero en Geomensura y Cartografía | Analista Geoespacial | Docente de Educación Superior. Títulos, diplomados y certificados descargables.">
+<meta property="og:type" content="profile"><meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Ian Arias Carrasco | GeoIAN">
+<meta property="og:description" content="Geomática, drones e inteligencia artificial. Proyectos abiertos, publicaciones con DOI y docencia.">
 <meta property="og:url" content="https://ayam-arias.github.io/">
-<meta property="og:image" content="https://ayam-arias.github.io/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://ayam-arias.github.io/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/foto.jpg?v=7">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<style>
-:root{
-  --navy:#1B2A4A;--navy-deep:#0F1B33;--amber:#E8772A;--amber-ink:#B4530F;--amber-ink-hover:#9A4510;--cyan:#21A9D8;--cyan-ink:#0F6E91;
-  --bg:#EEF1F4;--surface:#FFFFFF;--surface-2:#F6F8FA;--line:#DCE3EA;--ink:#1B2A4A;--muted:#5A6478;--soft:#E1F3FA;
-  --shadow:0 4px 14px rgba(27,42,74,.10);--shadow-hi:0 10px 28px rgba(27,42,74,.16);--r:14px;
-  --bar:#1C8DB8;--bar-on:#B4530F;
-}
-:root[data-theme="dark"]{
-  --bg:#0B1426;--surface:#13203A;--surface-2:#182844;--line:#24375A;--ink:#E6EDF7;--muted:#9AA9C2;--soft:#163A52;
-  --cyan-ink:#6CCBEE;--amber-ink:#F0914D;--amber-ink-hover:#F5A66C;--shadow:0 4px 14px rgba(0,0,0,.35);--shadow-hi:0 10px 28px rgba(0,0,0,.5);
-  --bar:#2FB4E0;--bar-on:#F0914D;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;transition:background-color .3s,color .3s}
-a{color:var(--amber-ink)}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-
-/* ---------- HERO con curvas de nivel ---------- */
-.hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 80% 0%,#20365F 0%,var(--navy-deep) 60%);color:#fff;border-bottom:4px solid var(--amber)}
-.hero svg.topo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero svg.topo path{fill:none;stroke:var(--cyan);stroke-width:1}
-.hero svg.topo path.idx{stroke:var(--amber);stroke-width:1.4}
-.hero .wrap{position:relative;display:grid;gap:22px;padding-top:40px;padding-bottom:36px;align-items:center}
-.foto{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px var(--amber),0 12px 30px rgba(0,0,0,.35)}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#9fd9ef;font-weight:600}
-.kicker::before{content:"";width:22px;height:2px;background:var(--amber)}
-h1{margin:6px 0 6px;font-size:clamp(1.8rem,4.6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;font-weight:800}
-.titular{margin:0;color:#cfdcf7;max-width:640px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:.92rem;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);backdrop-filter:blur(4px);transition:background-color .2s,transform .2s}
-.btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
-.btn.primary{background:var(--amber-ink);border-color:var(--amber-ink)}
-.btn.primary:hover{background:var(--amber-ink-hover)}
-.btn svg{width:18px;height:18px}
-.coord{position:absolute;right:16px;bottom:12px;font-size:.74rem;color:#9fd9ef;background:rgba(15,27,51,.6);border:1px solid rgba(33,169,216,.35);padding:4px 10px;border-radius:99px;pointer-events:none}
-.hint{font-size:.74rem;color:#8ea6cc;margin-top:12px}
-
-/* ---------- barra superior ---------- */
-nav.tabs{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav.tabs .wrap{display:flex;align-items:center;gap:4px}
-nav.tabs .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
-nav.tabs a{flex:none;padding:14px 10px;font-size:.86rem;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
-nav.tabs a:hover,nav.tabs a.on{color:var(--ink)}
-nav.tabs a.on{border-bottom-color:var(--amber)}
-.theme{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center}
-.theme svg{width:20px;height:20px}
-.theme .i-sol,:root[data-theme="dark"] .theme .i-luna{display:none}
-:root[data-theme="dark"] .theme .i-sol{display:block}
-
-/* ---------- secciones ---------- */
-section{padding:40px 0 8px;scroll-margin-top:56px}
-h2{font-size:1.35rem;margin:0 0 6px;letter-spacing:-.01em}
-.lead{color:var(--muted);margin:0 0 18px;max-width:720px}
-.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-ink);margin-bottom:4px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s,background-color .3s}
-
-/* cifras */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
-.stat{padding:16px;text-align:center;border-top:3px solid var(--amber)}
-.stat b{display:block;font-size:1.8rem;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{font-size:.8rem;color:var(--muted)}
-
-/* perfil */
-.perfil p{margin:0 0 12px;max-width:820px}
-
-/* mapa + experiencia */
-.geo{display:grid;gap:14px}
-#map{height:420px;border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow);z-index:0}
-.maptools{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
-.seg{min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
-.seg[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-:root[data-theme="dark"] .seg[aria-pressed=true]{background:var(--cyan-ink);color:#0B1426;border-color:var(--cyan-ink)}
-.exp{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:470px;overflow:auto;padding-right:4px}
-.exp>li{padding:14px;cursor:pointer;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
-.exp>li:hover,.exp>li.on{box-shadow:var(--shadow-hi);border-color:var(--cyan)}
-.exp>li.on{outline:2px solid var(--cyan);outline-offset:-1px}
-.exp img{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:3px}
-.exp h3{margin:0;font-size:.98rem}
-.exp .c{font-size:.86rem;font-weight:600;margin-top:4px}
-.exp .p{font-size:.8rem;color:var(--muted)}
-.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--cyan-ink);margin-left:6px;vertical-align:middle}
-.tag.doc{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber-ink)}
-.leaflet-popup-content{font-family:Inter,sans-serif;font-size:.85rem;line-height:1.4}
-.pin{--c:var(--amber);display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px var(--c),0 4px 10px rgba(0,0,0,.35)}
-.pin.doc{--c:var(--cyan)}
-.pin.cli{background:#fff;border:4px solid #5A6478;box-shadow:0 4px 10px rgba(0,0,0,.35)}
-.pin.for{--c:#3E4FB8;border-radius:4px;transform:rotate(45deg)}
-.pin.n{display:grid;place-items:center;width:24px;height:24px;font:700 11px/1 Inter,sans-serif;color:#fff}
-.pin.n span{transform:rotate(-45deg)}
-.maptools{gap:10px;align-items:center}
-.segs{display:flex;gap:4px;flex-wrap:wrap}
-.seg.chk[aria-pressed=false]{opacity:.6;text-decoration:line-through}
-.listtabs{display:flex;gap:4px;margin-bottom:8px}
-.listtabs button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:.86rem;font-weight:600;border-radius:10px;cursor:pointer}
-.listtabs button[aria-selected=true]{color:var(--ink);border-color:var(--amber);box-shadow:inset 0 -3px 0 var(--amber)}
-.exp>li.off{cursor:default;opacity:.75}
-.exp .items{margin:4px 0 0;padding-left:16px;font-size:.82rem}
-.exp .items li{display:list-item;padding:0}
-.legend{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin-top:8px;flex-wrap:wrap}
-.legend .pin{width:12px;height:12px;border-width:2px;margin-right:6px;vertical-align:middle;box-shadow:none}
-.legend .pin.cli{border-width:3px}
-
-/* formación */
-.grid{display:grid;grid-template-columns:1fr;gap:10px}
-.fcard{padding:14px;display:flex;gap:12px;align-items:flex-start}
-.fcard img{width:52px;height:40px;object-fit:contain;flex:none;background:#fff;border-radius:6px;padding:2px}
-.fcard .t{font-weight:600;line-height:1.3}
-.fcard .i,.fcard .d{font-size:.84rem;color:var(--muted)}
-.sub{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
-.dips{display:flex;flex-wrap:wrap;gap:8px}
-.dips a,.dips span{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.84rem;color:var(--ink);text-decoration:none}
-.dips a:hover{border-color:var(--amber-ink)}
-.dips small{color:var(--muted)}
-
-/* certificaciones: gráfico por área */
-.certs-layout{display:grid;gap:16px}
-.chart{padding:16px}
-.chart h3{margin:0 0 2px;font-size:.98rem}
-.chart .note{font-size:.78rem;color:var(--muted);margin-bottom:10px}
-.bars{display:grid;gap:4px}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:8px;background:none;border:0;padding:5px 6px;border-radius:8px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);position:relative;min-height:36px}
-.bar:hover{background:var(--surface-2)}
-.bar .lbl{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
-.bar .track{position:absolute;left:6px;right:48px;bottom:3px;height:4px}
-.bar .track{display:block}
-.bar .fill{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--bar);transition:width .6s cubic-bezier(.2,.8,.2,1),background-color .2s}
-.bar[aria-pressed=true] .fill{background:var(--bar-on)}
-.bar[aria-pressed=true] .lbl{font-weight:700}
-.bar .n{font-size:.8rem;font-weight:600;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
-.search{width:100%;min-height:46px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--surface);color:var(--ink)}
-.search:focus{outline:3px solid var(--cyan);border-color:transparent}
-.count{font-size:.85rem;color:var(--muted);margin:10px 0}
-.certs{display:grid;grid-template-columns:1fr;gap:10px}
-.cert{padding:14px;display:flex;flex-direction:column;gap:6px}
-.cert:hover{box-shadow:var(--shadow-hi);transform:translateY(-2px)}
-.cert .t{font-weight:600;line-height:1.3}
-.cert .i{font-size:.84rem;color:var(--muted)}
-.cert .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
-.cert .ver{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:8px;background:var(--amber-ink);color:#fff;text-decoration:none;font-weight:600;font-size:.84rem}
-.cert .ver:hover{background:var(--amber-ink-hover)}
-:root[data-theme="dark"] .cert .ver,:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .nuevo{color:#0B1426}
-.cert .tipo{font-size:.72rem;font-weight:700;color:var(--cyan-ink);text-transform:capitalize}
-.nuevo{display:inline-block;margin-left:6px;font-size:.66rem;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--amber-ink);color:#fff;vertical-align:middle}
-.more{display:block;margin:14px auto 0;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
-
-/* competencias */
-.skills{display:grid;grid-template-columns:1fr;gap:10px}
-.skill{padding:14px}
-.skill h3{margin:0 0 8px;font-size:.92rem;border-left:3px solid var(--cyan);padding-left:8px}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{font-size:.78rem;padding:4px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line)}
-
-/* contacto */
-.contact{padding:22px;display:grid;gap:14px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;border:0;position:relative;overflow:hidden}
-.contact h2{color:#fff}
-.contact p{color:#cfdcf7;margin:0}
-.qrs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;max-width:440px}
-.qr{padding:12px;text-align:center;text-decoration:none;color:var(--ink)}
-.qr:hover{box-shadow:var(--shadow-hi);transform:translateY(-2px)}
-.qr img{width:100%;max-width:180px;height:auto;display:block;margin:0 auto 8px;border-radius:8px;background:#fff;padding:6px}
-.qr span{font-weight:600;font-size:.9rem}
-.premios{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.premio{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;border:1.5px solid var(--amber);background:rgba(232,119,42,.12);color:#fff;font-size:.82rem;font-weight:600;text-decoration:none}
-.premio b{color:#FFB37A;letter-spacing:.06em;font-size:.72rem}
-.premio svg{width:16px;height:16px;color:#FFB37A;flex:none}
-.rec-dest{border-left:4px solid var(--amber)}
-.rec-dest .eyebrow{color:var(--amber-ink)}
-.projs{display:grid;grid-template-columns:1fr;gap:12px}
-.proj{padding:16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);border-top:3px solid var(--cyan)}
-.proj:hover{box-shadow:var(--shadow-hi);transform:translateY(-2px)}
-.proj h3{margin:0;font-size:1.02rem;display:flex;justify-content:space-between;gap:8px}
-.proj h3 span{color:var(--cyan-ink);font-size:.9rem}
-.proj p{margin:0;font-size:.86rem;color:var(--muted)}
-.proj .acc{display:flex;gap:8px;margin-top:auto;padding-top:4px;font-size:.82rem;font-weight:600}
-.proj .acc a{color:var(--amber-ink);text-decoration:none}
-.qrbox{display:grid;gap:16px;margin-top:14px;align-items:center}
-.qrbig{padding:18px;text-align:center}
-.qrbig img{width:100%;max-width:260px;height:auto;display:block;margin:0 auto 10px;border-radius:10px;background:#fff;padding:8px}
-.qrbig b{display:block;font-size:1.05rem}
-.qrbig span{font-size:.85rem;color:var(--muted)}
-.qrside{display:grid;gap:10px;justify-items:start}
-.qrside .qr img{max-width:140px}
-.dlq{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--amber-ink);color:#fff;text-decoration:none;font-weight:600;font-size:.9rem}
-:root[data-theme="dark"] .dlq{color:#0B1426}
-.dlq svg{width:18px;height:18px}
-.wm{font-weight:800;letter-spacing:.06em}.wm i{font-style:normal;color:#22d3ee}.wm em{font-style:normal;color:#ff8a1f}
-footer{padding:30px 0 40px;color:var(--muted);font-size:.8rem;text-align:center}
-footer a{color:var(--muted)}
-footer .flinks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-.reveal.in{opacity:1;transform:none}
-
-@media (min-width:720px){
-  .hero .wrap{grid-template-columns:auto 1fr;padding-top:56px;padding-bottom:64px}
-  .foto{width:168px;height:168px}
-  .stats{grid-template-columns:repeat(5,1fr)}
-  .geo{grid-template-columns:1.35fr 1fr}
-  #map{height:480px}
-  .grid,.skills,.certs,.projs{grid-template-columns:1fr 1fr}
-  .qrbox{grid-template-columns:auto 1fr}
-  .certs-layout{grid-template-columns:320px 1fr;align-items:start}
-  .chart{position:sticky;top:64px}
-
-}
-@media (min-width:1000px){.certs{grid-template-columns:1fr 1fr}.projs{grid-template-columns:repeat(4,1fr)}}
-@media print{
-  :root{--bg:#fff;--surface:#fff;--ink:#000;--muted:#333;--line:#ccc}
-  nav.tabs,.btns,.hint,.coord,svg.topo,#experiencia .maptools,#map,.legend,.listtabs,#certificaciones,.more,.qrs,.qrside,.dlq,.premios svg,footer .noprint{display:none!important}
-  .hero{background:#fff!important;color:#000;border-bottom:2px solid #1B2A4A}.titular{color:#333}
-  .reveal{opacity:1!important;transform:none!important}.card{box-shadow:none;break-inside:avoid}
-  .exp{max-height:none;overflow:visible}.stats{grid-template-columns:repeat(5,1fr)}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.reveal{transition:none!important}.reveal{opacity:1;transform:none}}
-</style>
+<link rel="icon" href="assets/marca/geoian-favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/geoian.css">
+<script>try{const t=localStorage.getItem('geoian.tema');if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ian Arias Carrasco","alternateName":"Ian Arias-Carrasco","jobTitle":"Ingeniero en Geomensura y Cartografía","brand":{"@type":"Brand","name":"GeoIAN"},"url":"https://ayam-arias.github.io/","image":"https://ayam-arias.github.io/assets/foto.jpg","sameAs":["https://orcid.org/0009-0000-6518-7572","https://www.linkedin.com/in/ian-arias","https://github.com/ayam-arias","https://www.instagram.com/_geoia.n"]}</script>
 </head>
 <body>
-<header class="hero" id="hero">
-  <svg class="topo" id="topo" aria-hidden="true"></svg>
-  <div class="wrap">
-    <img class="foto" id="foto" alt="Fotografía de Ian Arias Carrasco" width="168" height="168">
-    <div>
-      <div class="kicker">Geomática · SIG · RPAS · Docencia</div>
-      <h1 id="nombre">Ian Franco Arias Carrasco</h1>
-      <p class="titular" id="titular"></p>
-      <div class="premios" id="premios" aria-label="Reconocimientos 2026"></div>
-      <div class="btns" id="btns"></div>
-      <div class="hint">Mueve el cursor sobre el relieve: las curvas de nivel reaccionan.</div>
-    </div>
+<a class="saltar" href="#proyectos">Saltar al contenido</a>
+<canvas id="escena" aria-hidden="true"></canvas>
+
+<header class="barra">
+  <a class="logo vidrio" href="#inicio" aria-label="GeoIAN, inicio"><img class="de-noche" src="assets/marca/geoian-logo-dark.svg" alt="" width="124" height="35"><img class="de-dia" src="assets/marca/geoian-logo.svg" alt="" width="124" height="35"></a>
+  <p class="nivel vidrio" id="nivel" aria-live="polite"></p>
+  <div class="barra-der">
+    <a class="boton" href="#curriculum">Exportar CV</a>
+    <button class="boton redondo" id="tema" type="button"></button>
   </div>
-  <div class="coord mono" id="coord" aria-hidden="true">33°26′S 70°39′O · 570 m</div>
 </header>
 
-<nav class="tabs" aria-label="Secciones"><div class="wrap">
-  <div class="links">
-    <a href="#perfil">Perfil</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#formacion">Formación</a><a href="#certificaciones">Certificaciones</a><a href="#competencias">Competencias</a><a href="#contacto">Contacto</a>
-  </div>
-  <button class="theme" id="theme" type="button" aria-label="Cambiar a modo claro"><svg class="i-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-</div></nav>
-
-<main class="wrap">
-  <div class="stats" aria-label="Cifras destacadas">
-    <div class="card stat"><b data-count id="s-anios">12+</b><span>años de experiencia</span></div>
-    <div class="card stat"><b data-count id="s-cert">0</b><span>certificaciones</span></div>
-    <div class="card stat"><b data-count id="s-horas">0</b><span>horas acreditadas</span></div>
-    <div class="card stat"><b data-count id="s-dip">0</b><span>diplomados</span></div>
-    <div class="card stat"><b id="s-rpas">–</b><span>licencia RPAS DGAC</span></div>
-  </div>
-
-  <section id="perfil" class="perfil reveal">
-    <div class="eyebrow">Perfil</div><h2>Analista geoespacial y docente</h2>
-    <div id="perfil-txt"></div>
+<main>
+  <section id="inicio" data-nivel="Cordillera">
+    <div class="portada">
+      <h1>Ian Arias Carrasco</h1>
+      <p class="bajada">Ingeniero en Geomensura y Cartografía, analista geoespacial y docente. Mido el territorio con drones, LiDAR y GNSS, y uso inteligencia artificial para interpretarlo.</p>
+      <div class="fila">
+        <a class="boton principal" href="#proyectos">Ver proyectos</a>
+        <a class="boton" href="#territorio">Explorar el mapa</a>
+        <a class="boton" href="#publicaciones">Leer publicaciones</a>
+      </div>
+    </div>
+    <aside class="barrido vidrio" aria-label="Clasificación de la nube de puntos de la escena">
+      <p class="barrido-t"><b id="b-n">0</b> puntos clasificados</p>
+      <div class="barrido-barra"><i id="b-i"></i></div>
+      <div class="clases" id="clases"></div>
+      <p class="nota">Escena ilustrativa: al bajar, el dron avanza y clasifica la nube. Toca una clase para aislarla. El clasificador real está en <button class="enlace" type="button" data-abrir="clasificador-lidar">Clasificador LiDAR</button>.</p>
+    </aside>
   </section>
 
-  <section id="experiencia" class="reveal">
-    <div class="eyebrow">Experiencia y formación</div><h2>Huella geoespacial</h2>
-    <p class="lead">Dónde he trabajado, enseñado y estudiado. Selecciona un elemento de la lista para volar hasta su ubicación.</p>
-    <div class="maptools">
-      <div class="segs" role="group" aria-label="Mapa base">
-        <button class="seg" type="button" data-base="topo" aria-pressed="true">Topográfico</button>
-        <button class="seg" type="button" data-base="sat" aria-pressed="false">Satelital</button>
-      </div>
-      <div class="segs" role="group" aria-label="Capas visibles">
-        <button class="seg chk" type="button" data-grupo="exp" aria-pressed="true">Experiencia</button>
-        <button class="seg chk" type="button" data-grupo="cli" aria-pressed="true">Clientes</button>
-        <button class="seg chk" type="button" data-grupo="for" aria-pressed="true">Formación</button>
-      </div>
-      <button class="seg" type="button" id="ver-todo">Ver todo</button>
+  <section id="proyectos" data-nivel="Rajo">
+    <div class="cab"><h2>Proyectos que puedes abrir ahora</h2><p>Aplicaciones abiertas, hechas por mí y publicadas en la web. Ábrelas aquí mismo, sin salir de la página.</p>
+      <div class="segmento" id="filtros" role="group" aria-label="Filtrar proyectos"></div></div>
+    <div class="proyectos" id="lista-proyectos"></div>
+  </section>
+
+  <section id="docencia" data-nivel="Bosque">
+    <div class="cab"><h2>Enseño lo que hago en terreno</h2><p>Docente en tres institutos profesionales y relator en empresas. Mis asignaturas tienen material interactivo y abierto.</p></div>
+    <div class="aulas" id="aulas"></div>
+    <div class="arbol-marco vidrio">
+      <div class="arbol-cab"><h3>Árbol de formación</h3><p>El tronco son mis títulos. Cada rama es un área y cada hoja, un certificado que puedes revisar.</p></div>
+      <div class="arbol" id="arbol"></div>
+      <div class="hojas"><div class="hojas-cab"><label class="solo-lector" for="buscar">Buscar certificado</label><input id="buscar" type="search" placeholder="Buscar curso o institución"><select id="area" aria-label="Área"></select></div><p id="hojas-n" aria-live="polite"></p><ul id="hojas"></ul></div>
     </div>
-    <div class="geo">
-      <div><div id="map" role="region" aria-label="Mapa de experiencia y formación"></div>
-        <div class="legend"><span><i class="pin"></i>Profesional</span><span><i class="pin doc"></i>Docencia / relatoría</span><span><i class="pin cli"></i>Cliente</span><span><i class="pin for"></i>Formación</span><span>– – relación con cliente</span></div>
-      </div>
-      <div>
-        <div class="listtabs" role="tablist" aria-label="Lista">
-          <button role="tab" type="button" id="tab-exp" aria-selected="true" aria-controls="exp">Experiencia</button>
-          <button role="tab" type="button" id="tab-for" aria-selected="false" aria-controls="exp">Formación</button>
-        </div>
-        <ul class="exp" id="exp"></ul>
-      </div>
+    <div class="dos">
+      <div class="panel vidrio"><h3>Títulos y posgrados</h3><ul class="linea" id="titulos"></ul></div>
+      <div class="panel vidrio"><h3>Reconocimientos y licencias</h3><ul class="linea" id="premios"></ul></div>
     </div>
   </section>
 
-  <section id="proyectos" class="reveal">
-    <div class="eyebrow">Ecosistema GeoIAN</div><h2>Herramientas geoespaciales publicadas</h2>
-    <p class="lead">Aplicaciones abiertas que desarrollo y mantengo en GitHub Pages: LiDAR, BIM, relieve 3D y monitoreo con datos abiertos. <a href="publicaciones/">Ver publicaciones con DOI</a>.</p>
-    <div class="projs" id="projs"></div>
-  </section>
-
-  <section id="formacion" class="reveal">
-    <div class="eyebrow">Formación</div><h2>Títulos, magíster y licencias</h2>
-    <div class="grid" id="f-main"></div>
-    <div class="sub">Diplomados</div><div class="dips" id="f-dip"></div>
-    <div class="sub">Reconocimientos y premios</div><div class="grid" id="f-rec"></div>
-  </section>
-
-  <section id="certificaciones" class="reveal">
-    <div class="eyebrow">Certificaciones</div><h2>Formación continua verificable</h2>
-    <p class="lead">Cada certificado enlaza a su PDF. Toca una barra para filtrar por área.</p>
-    <div class="certs-layout">
-      <div class="card chart">
-        <h3>Certificados por área</h3>
-        <div class="note" id="chart-note"></div>
-        <div class="bars" id="bars" role="group" aria-label="Filtrar por área"></div>
-      </div>
-      <div>
-        <input class="search" id="q" type="search" placeholder="Buscar curso, institución o tema…" aria-label="Buscar certificaciones">
-        <div class="count" id="count" aria-live="polite"></div>
-        <div class="certs" id="certs"></div>
-        <button class="more" id="more" type="button" hidden>Ver más</button>
-      </div>
+  <section id="territorio" data-nivel="Ciudad">
+    <div class="cab"><h2>Dónde he trabajado, enseñado y estudiado</h2><p>Relieve real sobre imagen satelital. Elige un lugar para volar hasta él o inicia el recorrido completo.</p></div>
+    <div class="mapa-marco vidrio" id="mapa-marco">
+      <div id="mapa" role="region" aria-label="Mapa de trayectoria"></div>
+      <div class="mapa-sup"><div class="segmento" id="capas" role="group" aria-label="Capas del mapa"></div>
+        <div class="fila"><button class="boton" id="recorrer" type="button">Iniciar recorrido</button><button class="boton" id="sumergir" type="button" aria-pressed="false">Entrar al mapa</button></div></div>
+      <div class="mapa-lista vidrio" id="mapa-lista"></div>
+      <div class="mapa-ficha vidrio" id="mapa-ficha" hidden></div>
     </div>
   </section>
 
-  <section id="competencias" class="reveal">
-    <div class="eyebrow">Competencias</div><h2>Software y especialidades</h2>
-    <div class="skills" id="skills"></div>
+  <section id="publicaciones" data-nivel="Costa">
+    <div class="cab"><h2>Publicaciones con DOI</h2><p>Archivadas en Zenodo y unidas a mi perfil <a href="https://orcid.org/0009-0000-6518-7572" target="_blank" rel="noopener">ORCID 0009-0000-6518-7572</a>. Un preprint se puede citar, pero todavía no pasa por revisión de pares.</p></div>
+    <div class="obras" id="obras"></div>
+    <div class="cab segunda"><h2>Ponencias</h2><p>Seis presentaciones en 2026 sobre GeoIA, fotografía aérea histórica y drones.</p></div>
+    <ol class="ponencias" id="lista-ponencias"></ol>
   </section>
 
-  <section id="contacto" class="reveal">
-    <div class="card contact">
-      <div><h2>¿Conversamos?</h2><p>Proyectos geoespaciales, capacitación técnica y docencia.</p></div>
-      <div class="btns" id="btns2" style="margin:0"></div>
+  <section id="curriculum" data-nivel="Mar">
+    <div class="cab"><h2>Llévate mi currículum en el formato que necesites</h2><p>Los tres salen de los mismos datos, así que dicen lo mismo.</p></div>
+    <div class="formatos" id="formatos"></div>
+  </section>
+
+  <section id="contacto" data-nivel="Superficie z = f(x, y)">
+    <div class="contacto vidrio">
+      <img src="assets/foto.jpg" alt="Ian Arias Carrasco" width="150" height="150" loading="lazy">
+      <div><h2>Conversemos</h2><p>Proyectos geoespaciales, capacitación técnica, clases y colaboración en investigación.</p>
+        <div class="fila" id="canales"></div></div>
+      <figure class="qr"><img src="assets/qr-github.png" alt="Código QR de este sitio" width="120" height="120" loading="lazy"><figcaption>Escanea para compartir</figcaption></figure>
     </div>
-    <div class="qrbox">
-      <div class="card qrbig"><img src="assets/qr-github.png" alt="Código QR al CV en línea: ayam-arias.github.io" width="260" height="260"><b>Escanea mi CV vivo</b><span>ayam-arias.github.io</span></div>
-      <div class="qrside">
-        <a class="dlq" href="assets/tarjeta-qr.png" download="Tarjeta QR Ian Arias.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Descargar tarjeta QR</a>
-        <div class="qrs" style="margin:0">
-          <a class="card qr" href="https://www.linkedin.com/in/ian-arias" target="_blank" rel="noopener"><img src="assets/qr-linkedin.png" alt="Código QR a LinkedIn" width="140" height="140" loading="lazy"><span>LinkedIn</span></a>
-          <a class="card qr" href="https://github.com/ayam-arias" target="_blank" rel="noopener"><img src="assets/qr-gh.png" alt="Código QR a GitHub" width="140" height="140" loading="lazy"><span>GitHub</span></a>
-        </div>
-      </div>
-    </div>
+    <footer><p>GeoIAN, Santiago de Chile. Datos actualizados: <span id="actualizado"></span>. <a href="https://github.com/ayam-arias/ayam-arias.github.io" target="_blank" rel="noopener">Código del sitio</a></p></footer>
   </section>
 </main>
-<footer><div class="wrap">
-  <div class="wm"><i>GEO</i><em>IA</em><i>N</i> · Ian Arias · Análisis Geoespacial</div>
-  <div class="flinks noprint"><a href="publicaciones/">Publicaciones</a><a href="https://github.com/ayam-arias" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ian-arias" target="_blank" rel="noopener">LinkedIn</a><a href="https://ayam-arias.github.io">Portafolio</a><a href="https://www.instagram.com/_geoia.n" target="_blank" rel="noopener">Instagram</a></div>
-  CV actualizado: <span id="upd"></span><span class="noprint"> · Sitio personal publicado en GitHub Pages.</span>
-</div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script>
-(function(){
-const BASE='';
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const src=u=>!u?'':/^https?:/.test(u)?u:BASE+u;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt=n=>n.toLocaleString('es-CL');
+<nav class="dock vidrio" id="dock" aria-label="Secciones"></nav>
 
-/* ---------- tema ---------- */
-const root=document.documentElement;
-try{const t=localStorage.getItem('cv-theme');if(t)root.dataset.theme=t;}catch(e){}
-const syncThemeBtn=()=>$('#theme').setAttribute('aria-label',root.dataset.theme==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro');
-syncThemeBtn();
-$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('cv-theme',root.dataset.theme)}catch(e){};syncThemeBtn();};
-
-/* ---------- relieve con curvas de nivel (d3-contour) ---------- */
-const svg=d3.select('#topo'),hero=$('#hero');
-const GW=96,GH=48;let mouse=null,t0=performance.now();
-// cerros fijos + uno que sigue al cursor
-const hills=[[.18,.35,.22,1],[.42,.75,.18,.8],[.7,.3,.25,1.1],[.88,.8,.16,.7],[.55,.1,.12,.6]];
-function field(t){
-  const v=new Float64Array(GW*GH);
-  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
-    const x=i/GW,y=j/GH;let z=.12*Math.sin(6*x+t*.15)*Math.cos(5*y-t*.1);
-    for(const[hx,hy,r,a]of hills)z+=a*Math.exp(-((x-hx)**2+(y-hy)**2*2.2)/(r*r));
-    if(mouse)z+=.9*Math.exp(-((x-mouse[0])**2+(y-mouse[1])**2*2.2)/(.1*.1));
-    v[j*GW+i]=z;
-  }
-  return v;
-}
-function drawTopo(){
-  const w=hero.clientWidth,h=hero.clientHeight,t=(performance.now()-t0)/1000;
-  svg.attr('viewBox',`0 0 ${GW-1} ${GH-1}`).attr('preserveAspectRatio','none');
-  const th=d3.range(-.2,1.6,.08);
-  const cs=d3.contours().size([GW,GH]).thresholds(th)(field(reduce?0:t));
-  const p=svg.selectAll('path').data(cs);
-  p.join('path').attr('d',d3.geoPath()).attr('class',(d,i)=>i%5===0?'idx':null)
-   .attr('vector-effect','non-scaling-stroke').attr('stroke-opacity',(d,i)=>.12+.3*(i/cs.length));
-}
-let last=0;
-function loop(now){if(now-last>90){drawTopo();last=now;}if(!reduce)requestAnimationFrame(loop);}
-drawTopo();if(!reduce)requestAnimationFrame(loop);
-// el cursor se traduce a coordenadas de un recuadro sobre Santiago
-hero.addEventListener('pointermove',e=>{
-  const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;mouse=[x,y];
-  const lat=-(33.30+y*.35),lon=-(70.95-x*.6),dms=(v,h)=>{v=Math.abs(v);const d=Math.floor(v),m=Math.round((v-d)*60);return `${d}°${String(m).padStart(2,'0')}′${h}`};
-  const alt=Math.round(480+x*2600*Math.pow(x,1.4)+Math.sin(y*9)*40);
-  $('#coord').textContent=`${dms(lat,'S')} ${dms(lon,'O')} · ${fmt(alt)} m`;
-  if(reduce)drawTopo();
-});
-hero.addEventListener('pointerleave',()=>{mouse=null;if(reduce)drawTopo();});
-
-/* ---------- datos ---------- */
-Promise.all([
-  fetch(BASE+'data/cv.json',{cache:'no-cache'}).then(r=>r.json()),
-  fetch(BASE+'data/certificados.json',{cache:'no-cache'}).then(r=>r.json())
-]).then(([cv,certs])=>{
-  const CERTS=certs.map((c,i)=>({...c,_i:i})).sort((a,b)=>(b.agregado||'').localeCompare(a.agregado||'')||a._i-b._i);
-  renderHero(cv);renderStats(cv,CERTS);renderPerfil(cv);renderPremios(cv);renderGeo(cv);renderProyectos(cv);renderFormacion(cv,CERTS);renderCerts(CERTS);renderSkills(cv);
-  $('#upd').textContent=cv.actualizado||'';
-  setupReveal();setupTabs();
-}).catch(e=>{console.error(e);$('#perfil-txt').innerHTML='<p class="empty">No se pudo cargar el contenido. Recarga la página.</p>';});
-
-const IC={
- li:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z"/></svg>',
- mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
- wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
- dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>',
- ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
- gh:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>'
-};
-function renderHero(cv){
-  const c=cv.contacto,wa='https://wa.me/'+c.whatsapp.join('');
-  $('#foto').src=BASE+'assets/foto.jpg';$('#titular').textContent=cv.titular;
-  const b=`<a class="btn" href="${esc(c.linkedin)}" target="_blank" rel="noopener">${IC.li}LinkedIn</a><a class="btn" href="mailto:${esc(c.correo)}">${IC.mail}Correo</a><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a>`;
-  $('#btns').innerHTML=b+`<a class="btn primary" href="${BASE}assets/cv-ian-arias.pdf" download>${IC.dl}Descargar CV</a>`;
-  $('#btns2').innerHTML=b+`<a class="btn" href="${esc(c.github)}" target="_blank" rel="noopener">${IC.gh}GitHub</a>`+(c.correos||[]).map(x=>`<a class="btn" href="mailto:${esc(x.correo)}">${IC.mail}${esc(x.etiqueta)}: ${esc(x.correo)}</a>`).join('')+(c.instagram?`<a class="btn" href="${esc(c.instagram)}" target="_blank" rel="noopener">${IC.ig}Instagram ${esc(c.instagram_usuario||'')}</a>`:'');
-}
-function countUp(el,to,suffix=''){
-  if(reduce){el.textContent=fmt(to)+suffix;return;}
-  const t0=performance.now(),d=1100;
-  (function f(now){const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(to*e))+suffix;if(k<1)requestAnimationFrame(f);})(t0);
-}
-function renderStats(cv,certs){
-  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
-    countUp($('#s-anios'),parseInt(cv.cifras.anios_experiencia),'+');
-    countUp($('#s-cert'),certs.filter(x=>x.tipo!=='documento').length);
-    countUp($('#s-horas'),certs.reduce((t,c)=>t+(c.horas||0),0));
-    countUp($('#s-dip'),cv.formacion.diplomados.length);
-  });io.observe($('.stats'));
-  $('#s-rpas').textContent=cv.cifras.licencia_rpas.replace('DGAC ','');
-}
-function renderPerfil(cv){$('#perfil-txt').innerHTML=cv.perfil.map(p=>'<p>'+esc(p)+'</p>').join('');}
-
-/* ---------- mapa de experiencia y formación ---------- */
-// Coordenadas geocodificadas con OpenStreetMap (Nominatim) a partir de las direcciones entregadas por Ian.
-const P={
- saf:[-33.41139,-70.79649,'Av. Diego Barros Ortiz 2300, Base Aérea Pudahuel, Pudahuel'],
- aiepBella:[-33.43489,-70.63407,'Sede Bellavista – Bellavista 0121, Providencia'],
- ust:[-33.44868,-70.66103,'Casa Central – Av. Ejército Libertador 146, Santiago'],
- iplacexPrat:[-33.44946,-70.64938,'Sedes Arturo Prat 331 y Barrio Brasil (Compañía de Jesús 2015), Santiago'],
- iplacexBrasil:[-33.43981,-70.66502,'Sede Barrio Brasil – Compañía de Jesús 2015, Santiago'],
- aerocursos:[-33.42627,-70.61858,'Santa Beatriz 111, of. 408, Providencia'],
- sqm:[-22.3972,-69.628,'Coya Sur, comuna de María Elena, Región de Antofagasta'],
- corvus:[-33.04585,-71.61967,'Valparaíso'],
- inel:[-12.09584,-77.02349,'Calle Germán Schreiber 210, of. 302, San Isidro, Lima, Perú'],
- chilquinta:[-33.04251,-71.60466,'Av. Argentina 1, piso 9, Edificio Plaza Barón, Valparaíso'],
- qi:[-33.43116,-70.62326,'Huelén 10, oficina 3A, Providencia'],
- maipu:[-33.5103,-70.7568,'Av. Cinco de Abril 0260, Maipú'],
- ubo:[-33.47458,-70.65468,'Casa Central – Av. Viel 1497, Santiago'],
- eesp:[-33.55675,-70.67853,'Gran Avenida José Miguel Carrera 10525, El Bosque'],
- umc:[-33.43839,-70.64711,'Mac Iver 370, Santiago'],
- uandes:[-33.40424,-70.5066,'Av. Monseñor Álvaro del Portillo 12455, Las Condes'],
- aiep:[-33.43018,-70.62602,'Casa Central – Av. Santa María 0792, Providencia'],
- unab:[-33.4475,-70.6686,'Casa Central – Av. República 252, Santiago'],
- uchile:[-33.44456,-70.65095,"Casa Central – Av. Libertador Bernardo O'Higgins 1058, Santiago"],
- upla:[-33.02391,-71.64083,'Casa Central – Av. Playa Ancha 850, Valparaíso'],
- ipchile:[-33.4481,-70.6676,'Casa Central – Av. República 285, Santiago'],
- patrimonio:[-33.44206,-70.64566,"Av. Libertador Bernardo O'Higgins 651, Santiago"]
-};
-const EXP_LUGAR={'Servicio Aerofotogramétrico':'saf','Instituto Profesional AIEP':'aiepBella','Instituto Profesional Santo Tomás':'ust','IPLACEX':'iplacexPrat','Aerocursos CG':'aerocursos','Corvus Group SpA':'corvus','Inel (Perú)':'inel','Quality & Improvement':'qi'};
-// Segunda sede de una misma institución: agrega otro punto en el mapa
-const SEDE_EXTRA={'IPLACEX':'iplacexBrasil'};
-const CLIENTE_LUGAR={'SQM':'sqm','Chilquinta Energía':'chilquinta','Municipalidad de Maipú':'maipu'};
-const INST_LUGAR={"Universidad Bernardo O'Higgins":'ubo','Escuela de Especialidades "Sgto. 1° Adolfo Menadier Rojas" – FACh':'eesp','Universidad Miguel de Cervantes':'umc','Universidad de los Andes':'uandes','Instituto Profesional AIEP':'aiep','Universidad Andrés Bello':'unab','Universidad de Chile':'uchile','Universidad de Playa Ancha':'upla','Instituto Profesional de Chile':'ipchile','Servicio Nacional del Patrimonio Cultural / BiblioRedes':'patrimonio'};
-let map;
-function renderGeo(cv){
-  const f=cv.formacion,LOGO=cv.logos_instituciones||{};
-  const logoDe=inst=>{const k=Object.keys(LOGO).sort((a,b)=>b.length-a.length).find(k=>inst.includes(k));return k?LOGO[k]:'';};
-  // Experiencia
-  const exp=cv.experiencia.map(o=>({nombre:o.organizacion,tipo:o.tipo==='docencia'?'doc':'pro',logo:o.logo,p:P[EXP_LUGAR[o.organizacion]],
-    lineas:o.cargos.map(k=>[k.cargo,k.periodo]),cliente:o.cliente})).filter(o=>o.p);
-  // Clientes, unidos con línea punteada a quien prestó el servicio
-  const cli=exp.filter(o=>o.cliente&&P[CLIENTE_LUGAR[o.cliente.nombre]]).map(o=>({nombre:o.cliente.nombre,tipo:'cli',logo:o.cliente.logo,
-    p:P[CLIENTE_LUGAR[o.cliente.nombre]],lineas:[['Cliente de '+o.nombre,o.lineas[0][0]]],desde:o.p}));
-  // Formación agrupada por institución
-  const porInst={};
-  const add=(inst,txt,det,logo)=>{const g=porInst[inst]=porInst[inst]||{lineas:[],logo:logo||logoDe(inst)};g.lineas.push([txt,det]);};
-  f.titulos.forEach(t=>add(t.institucion,t.titulo,'Título · '+t.detalle.split(' · ')[0],t.logo));
-  f.en_curso.forEach(t=>add(t.institucion,t.titulo,'Magíster en curso',t.logo));
-  f.diplomados.forEach(d=>add(d.institucion,d.titulo,'Diplomado'+(d.horas?' · '+d.horas+' h':'')+' · '+d.anio));
-  const form=Object.entries(porInst).map(([inst,g])=>({nombre:inst,tipo:'for',p:P[INST_LUGAR[inst]],lineas:g.lineas,logo:g.logo}))
-    .sort((a,b)=>b.lineas.length-a.lineas.length);
-
-  map=L.map('map',{scrollWheelZoom:false}).setView([-33.45,-70.66],10);
-  const bases={
-    topo:L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap · SRTM | © OpenTopoMap (CC-BY-SA)'}),
-    sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'})
-  };
-  bases.topo.addTo(map);
-  const grupos={exp:L.layerGroup().addTo(map),cli:L.layerGroup().addTo(map),for:L.layerGroup().addTo(map)};
-  const grupoDe=o=>o.tipo==='for'?'for':o.tipo==='cli'?'cli':'exp';
-  const lugar=o=>o.p?o.p[2]:'Online · sin ubicación física';
-  const popup=o=>`<b>${esc(o.nombre)}</b>${o.lineas.map(([a,b])=>`<br>${esc(a)}<br><span style="color:#5A6478">${esc(b)}</span>`).join('')}<br><small>${esc(lugar(o))}</small>`;
-  const icono=o=>o.tipo==='for'
-    ?L.divIcon({className:'',html:`<div class="pin for n"><span>${o.lineas.length}</span></div>`,iconSize:[24,24],iconAnchor:[12,12]})
-    :L.divIcon({className:'',html:`<div class="pin ${o.tipo==='pro'?'':o.tipo}"></div>`,iconSize:[18,18],iconAnchor:[9,9]});
-  const todos=[...exp,...cli,...form];
-  todos.filter(o=>o.p).forEach(o=>{
-    o.m=L.marker([o.p[0],o.p[1]],{icon:icono(o),title:o.nombre,keyboard:true}).bindPopup(popup(o),{maxWidth:280,maxHeight:220}).addTo(grupos[grupoDe(o)]);
-    if(o.desde)L.polyline([[o.desde[0],o.desde[1]],[o.p[0],o.p[1]]],{color:'#5A6478',weight:2,dashArray:'6 8',opacity:.85}).addTo(grupos.cli);
-  });
-
-  exp.filter(o=>SEDE_EXTRA[o.nombre]).forEach(o=>{const q=P[SEDE_EXTRA[o.nombre]];
-    L.marker([q[0],q[1]],{icon:icono(o),title:o.nombre+' · '+q[2],keyboard:true}).bindPopup(popup({...o,lineas:o.lineas.slice(1),p:q}),{maxWidth:280}).addTo(grupos.exp);});
-
-  // Lista lateral con pestañas Experiencia / Formación
-  let vista='exp';
-  const lista=()=>vista==='exp'?[...exp,...cli]:form;
-  const etiqueta=o=>({pro:'Profesional',doc:'Docencia',cli:'Cliente',for:o.lineas.length+(o.lineas.length===1?' programa':' programas')})[o.tipo];
-  function pintarLista(){
-    $('#exp').innerHTML=lista().map((o,i)=>`<li class="card${o.p?'':' off'}" data-i="${i}"${o.p?` tabindex="0" role="button" aria-label="Ver ${esc(o.nombre)} en el mapa"`:''}>
-      ${o.logo?`<img src="${esc(src(o.logo))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:'<span></span>'}
-      <div><h3>${esc(o.nombre)}<span class="tag${o.tipo==='doc'?' doc':''}">${etiqueta(o)}</span></h3>
-      ${o.tipo==='for'?`<ul class="items">${o.lineas.map(([a])=>'<li>'+esc(a)+'</li>').join('')}</ul>`:o.lineas.map(([a,b])=>`<div class="c">${esc(a)}</div><div class="p">${esc(b)}</div>`).join('')}
-      <div class="p">${esc(lugar(o))}</div></div></li>`).join('');
-  }
-  pintarLista();
-  $('#tab-exp').textContent=`Experiencia (${exp.length+cli.length})`;
-  $('#tab-for').textContent=`Formación (${form.length})`;
-  document.querySelectorAll('.listtabs [role=tab]').forEach(t=>t.onclick=()=>{
-    vista=t.id==='tab-exp'?'exp':'for';
-    document.querySelectorAll('.listtabs [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));
-    pintarLista();
-  });
-  const go=e=>{
-    const li=e.target.closest('#exp>li[data-i]');if(!li)return;
-    const o=lista()[+li.dataset.i];if(!o.p)return;
-    const g=grupoDe(o);
-    if(!map.hasLayer(grupos[g])){grupos[g].addTo(map);document.querySelector(`[data-grupo=${g}]`).setAttribute('aria-pressed','true');}
-    document.querySelectorAll('#exp>li').forEach(x=>x.classList.toggle('on',x===li));
-    map.once('moveend',()=>o.m.openPopup());
-    map.flyTo([o.p[0],o.p[1]],Math.abs(o.p[0])<20?13:15,{duration:reduce?0:1.4});
-  };
-  $('#exp').addEventListener('click',go);
-  $('#exp').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e);}});
-  document.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>{
-    Object.entries(bases).forEach(([n,l])=>n===b.dataset.base?l.addTo(map):map.removeLayer(l));
-    document.querySelectorAll('[data-base]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  });
-  document.querySelectorAll('[data-grupo]').forEach(b=>b.onclick=()=>{
-    const g=grupos[b.dataset.grupo],on=map.hasLayer(g);
-    on?map.removeLayer(g):g.addTo(map);b.setAttribute('aria-pressed',!on);
-  });
-  $('#ver-todo').onclick=()=>map.flyToBounds(L.latLngBounds(todos.filter(o=>o.p).map(o=>[o.p[0],o.p[1]])).pad(.1),{duration:reduce?0:1.2});
-  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){map.invalidateSize();o.disconnect();}}).observe($('#map'));
-}
-
-/* ---------- premios (portada) y proyectos ---------- */
-function renderPremios(cv){
-  const tro='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>';
-  $('#premios').innerHTML=(cv.reconocimientos||[]).filter(r=>r.destacado).map(r=>{const[a,...b]=r.titulo.split(' – ');
-    return `<a class="premio" href="#formacion">${tro}<b>${esc(a.toUpperCase())}</b>${esc(b.join(' – '))}</a>`;}).join('');
-}
-function renderProyectos(cv){
-  $('#projs').innerHTML=(cv.proyectos||[]).map(p=>`<div class="card proj"><h3>${esc(p.nombre)}<span>↗</span></h3><p>${esc(p.desc)}</p>
-    <div class="pills">${(p.tags||[]).map(t=>'<span class="pill">'+esc(t)+'</span>').join('')}</div>
-    <div class="acc"><a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir app</a>${p.repo?`<a href="${esc(p.repo)}" target="_blank" rel="noopener">Código</a>`:''}</div></div>`).join('');
-}
-
-/* ---------- formación ---------- */
-function renderFormacion(cv,certs){
-  const card=(x,tag)=>`<div class="card fcard">${x.logo?`<img src="${esc(src(x.logo))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:''}<div><div class="eyebrow" style="margin:0">${tag}</div><div class="t">${esc(x.titulo)}</div><div class="i">${esc(x.institucion)}</div><div class="d">${esc(x.detalle)}</div></div></div>`;
-  const f=cv.formacion;
-  $('#f-main').innerHTML=[...f.titulos.map(x=>card(x,'Título')),...f.en_curso.map(x=>card(x,'Magíster en curso')),...f.licencias.map(x=>card(x,'Licencia'))].join('');
-  $('#f-dip').innerHTML=f.diplomados.map(d=>{const pdf=certs.find(c=>c.tipo==='diplomado'&&norm(c.titulo)===norm(d.titulo));
-    const inner=`${esc(d.titulo.replace(/^Diplomado en /,''))} <small>${d.horas?d.horas+' h · ':''}${esc(d.anio)}</small>`;
-    return pdf?`<a href="${BASE}certificados/${encodeURIComponent(pdf.archivo)}" target="_blank" rel="noopener" title="${esc(d.titulo)} – ${esc(d.institucion)}">${inner}</a>`:`<span title="${esc(d.institucion)}">${inner}</span>`;}).join('');
-  $('#f-rec').innerHTML=cv.reconocimientos.map(r=>`<div class="card fcard${r.destacado?' rec-dest':''}">${r.logo?`<img src="${esc(src(r.logo))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:''}<div>${r.destacado?'<div class="eyebrow" style="margin:0">Premio 2026</div>':''}<div class="t">${esc(r.titulo)}</div><div class="d">${esc(r.detalle)}</div></div></div>`).join('');
-}
-
-/* ---------- certificaciones: barras por área + filtro ---------- */
-function renderCerts(CERTS){
-  const PAGE=12;let area=null,shown=PAGE;
-  const counts={};CERTS.forEach(c=>(c.areas||[]).forEach(a=>counts[a]=(counts[a]||0)+1));
-  const areas=Object.entries(counts).sort((a,b)=>b[1]-a[1]);const max=areas[0][1];
-  $('#chart-note').textContent=`${areas.length} áreas · un certificado puede contar en más de una`;
-  $('#bars').innerHTML=areas.map(([a,n])=>`<button class="bar" type="button" aria-pressed="false" data-a="${esc(a)}" title="${esc(a)}: ${n} certificados"><span class="lbl">${esc(a)}</span><span class="n">${n}</span><span class="track"><span class="fill" style="width:0" data-w="${(n/max*100).toFixed(1)}%"></span></span></button>`).join('');
-  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w);o.disconnect();}}).observe($('#bars'));
-  $('#bars').onclick=e=>{const b=e.target.closest('.bar');if(!b)return;area=area===b.dataset.a?null:b.dataset.a;shown=PAGE;
-    document.querySelectorAll('.bar').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===area));draw();};
-  $('#q').oninput=()=>{shown=PAGE;draw();};
-  $('#more').onclick=()=>{shown+=PAGE;draw();};
-  const nuevo=c=>c.agregado&&(Date.now()-new Date(c.agregado))<60*864e5;
-  function draw(){
-    const q=norm($('#q').value).split(/\s+/).filter(Boolean);
-    const list=CERTS.filter(c=>(!area||(c.areas||[]).includes(area))&&q.every(w=>norm([c.titulo,c.institucion,(c.areas||[]).join(' ')].join(' ')).includes(w)));
-    const hs=list.reduce((t,c)=>t+(c.horas||0),0);
-    $('#count').textContent=`${list.length} ${list.length===1?'resultado':'resultados'}${hs?' · '+fmt(hs)+' h':''}${area?' · '+area:''}`;
-    $('#certs').innerHTML=list.slice(0,shown).map(c=>`<article class="card cert"><div class="t">${esc(c.titulo)}${nuevo(c)?'<span class="nuevo">Nuevo</span>':''}</div><div class="i">${esc(c.institucion)}${c.horas?' · '+c.horas+' h':''}</div><div class="row"><span class="tipo">${esc(c.tipo)}</span><a class="ver" href="${BASE}certificados/${encodeURIComponent(c.archivo)}" target="_blank" rel="noopener">Ver PDF</a></div></article>`).join('')
-      ||`<div class="empty">Sin resultados. <button class="more" type="button" id="reset">Ver todas</button></div>`;
-    $('#more').hidden=list.length<=shown;
-    const r=$('#reset');if(r)r.onclick=()=>{$('#q').value='';area=null;document.querySelectorAll('.bar').forEach(x=>x.setAttribute('aria-pressed','false'));draw();};
-  }
-  draw();
-}
-function renderSkills(cv){$('#skills').innerHTML=cv.competencias.map(s=>`<div class="card skill"><h3>${esc(s.area)}</h3><div class="pills">${s.items.map(i=>'<span class="pill">'+esc(i)+'</span>').join('')}</div></div>`).join('');}
-
-/* ---------- navegación y aparición ---------- */
-function setupReveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.reveal').forEach(s=>io.observe(s));}
-function setupTabs(){const tabs=[...document.querySelectorAll('nav.tabs a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));}
-})();
-</script>
+<dialog class="ventana" id="ventana" aria-labelledby="v-t">
+  <div class="ventana-barra"><button class="luz cerrar" id="v-cerrar" type="button" aria-label="Cerrar"></button><button class="luz ampliar" id="v-ampliar" type="button" aria-label="Pantalla completa"></button><p id="v-t"></p><div class="fila" id="v-acc"></div></div>
+  <div class="ventana-cuerpo" id="v-cuerpo"></div>
+</dialog>
+<div class="aviso vidrio" id="aviso" role="status" hidden></div>
+<noscript><p class="vidrio" style="padding:20px;margin:20px">Esta página necesita JavaScript. Puedes descargar el <a href="cv/Ian-Arias-Carrasco_CV-ATS.pdf">currículum en PDF</a> o ver las <a href="publicaciones/">publicaciones</a>.</p></noscript>
+<script src="assets/js/escena.js" defer></script>
+<script src="assets/js/app.js" defer></script>
 </body>
 </html>

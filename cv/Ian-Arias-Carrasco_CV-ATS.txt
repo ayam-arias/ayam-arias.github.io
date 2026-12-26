@@ -1,0 +1,114 @@
+﻿Ian Arias Carrasco
+Ingeniero en Geomensura y Cartografía, analista geoespacial y docente de educación superior
+Santiago, Chile | ian.arias.carrasco@gmail.com | linkedin.com/in/ian-arias | github.com/ayam-arias | ayam-arias.github.io | ORCID 0009-0000-6518-7572
+
+PERFIL PROFESIONAL
+Ingeniero en Geomensura y Cartografía con más de 12 años de trayectoria, actualmente Analista Geoespacial en el Servicio Aerofotogramétrico. Transforma datos de drones, LiDAR, GNSS e imágenes satelitales en información confiable para proyectos de minería, geotecnia e infraestructura.
+Integra tres especialidades: SIG y control de calidad cartográfico (ArcGIS Pro, ArcGIS Online); fotogrametría y LiDAR, con licencia RPAS de la DGAC (Pix4D, Agisoft Metashape); y ciencia de datos espaciales e inteligencia artificial (Python, Google Earth Engine).
+Docente en IP AIEP, IP Santo Tomás e IPLACEX, e instructor en Aerocursos CG. En 2026 dictó capacitaciones para SQM y, como relator internacional de Inel (Perú), para Chilquinta Energía; además, ganó el Concurso de Innovación Docente AIEP y el programa Atrévete y Emprende UBO. Cursa los magísteres en Estadística Aplicada y Ciencia de Datos (UBO) y en Educación (UMC).
+
+EXPERIENCIA PROFESIONAL
+
+Analista Geoespacial, Infraestructura de Datos Espaciales
+Servicio Aerofotogramétrico | Dic. 2023 a la fecha
+
+Especialista SIG
+Servicio Aerofotogramétrico | Abr. 2019 a Dic. 2023
+
+Ayudante SIG, Cartografía aeronáutica
+Servicio Aerofotogramétrico | Abr. 2016 a Mar. 2019
+
+DOCENCIA Y RELATORÍAS
+
+Docente de Especialidad, Carrera Técnico en Topografía
+Instituto Profesional AIEP | Mar. 2026 a la fecha
+- Seis asignaturas: Taller Básico de Topografía, Cartografía Digital, Dibujo Topográfico y Cubicación, Taller de Información Catastral y Geoinformación, Modelamiento Básico Digital y Taller de Fotogrametría.
+- Ciclo completo del dato geoespacial: captura con instrumental topográfico y GNSS, planificación de vuelos RPAS bajo normativa DGAC (DAN 91/151), nubes de puntos, MDE, ortofoto, modelamiento digital y cartografía catastral.
+- Diseño de material, rúbricas y evaluaciones con Aprendizaje Basado en Proyectos (ABP).
+
+Docente, Sistemas Globales de Navegación por Satélite (Ingeniería en Geomensura)
+Instituto Profesional Santo Tomás | 2026 a la fecha
+- Constelaciones GNSS, posicionamiento estático y cinemático (RTK/PPK), fuentes de error, sistemas de referencia y transformación de datum, y control geodésico de levantamientos.
+
+Docente de Talleres, Escuela de Construcción, Sede Arturo Prat
+IPLACEX | Nov. 2026 a la fecha
+- Carreras: Técnico en Geomensura, Ingeniería en Geomensura y Técnico en Topografía.
+- Taller de Métodos Topográficos Aplicados (TMTA0524).
+
+Docente de Talleres, Escuela de Construcción, Sede Barrio Brasil
+IPLACEX | Nov. 2026 a la fecha
+- Carreras: Técnico en Construcción e Ingeniería en Construcción.
+- Taller de Topografía Aplicada (TPA0523), con material propio de nivelación simple y cerrada y la práctica interactiva ObraLab.
+
+Instructor, Fotogrametría Aérea con Drones
+Aerocursos CG, cliente SQM | Oct. 2026 a la fecha
+- Curso presencial de fotogrametría aérea con drones en la sede de Santa Beatriz, Providencia.
+- Curso dictado para SQM en Coya Sur, comuna de María Elena, Región de Antofagasta.
+- Planificación de vuelo, traslape y GSD, control en terreno y procesamiento en Agisoft Metashape y WebODM.
+
+Instructor, Curso de Fotogrametría con Drones
+Corvus Group SpA | Ago. 2025 a Abr. 2026
+- Diseño e impartición del curso para geógrafos y operadores RPAS, con foco en cubicación volumétrica y productos cartográficos.
+- Flujos prácticos con Pix4D Mapper y Agisoft Metashape integrados a entornos SIG.
+
+Relator Internacional, Software LiPowerline (LiDAR aplicado a líneas eléctricas)
+Inel (Perú), cliente Chilquinta Energía | Oct. 2026
+- Contratado por Inel, OTEC con sede en Perú, para capacitar a personal técnico de Chilquinta Energía en el software LiPowerline.
+- Procesamiento y análisis de nubes de puntos LiDAR para inspección de líneas de transmisión y distribución eléctrica: clasificación, detección de vanos y conductores, y análisis de distancias de seguridad.
+
+Relator, Curso ArcGIS Pro
+Quality & Improvement, cliente Municipalidad de Maipú | Dic. 2023 a Mar. 2024
+- Programa en ArcGIS Pro para 24 funcionarios de la Municipalidad de Maipú, orientado al análisis espacial y la gestión territorial.
+- Introducción al ecosistema ArcGIS Online aplicado a la gestión territorial municipal.
+
+FORMACIÓN ACADÉMICA
+- Magíster en Estadística Aplicada y Ciencia de Datos, Universidad Bernardo O'Higgins (En curso, egreso 2028)
+- Magíster en Educación, mención Currículum y Evaluación Basado en Competencias, Universidad Miguel de Cervantes (En curso, egreso 2027)
+- Ingeniería en Geomensura y Cartografía, Universidad Bernardo O'Higgins (2025)
+- Técnico de Nivel Superior en Geomensura y Cartografía, Universidad Bernardo O'Higgins (2022)
+- Técnico de Nivel Superior en Aerofotogrametría, Escuela de Especialidades Sgto. 1° Adolfo Menadier Rojas, FACh (2015)
+
+DIPLOMADOS
+- Diplomado en Innovación Estratégica con Uso de Inteligencia Artificial, Universidad de los Andes (En curso)
+- Diplomado en Docencia en la Educación Superior Técnica, Instituto Profesional AIEP (2026)
+- Diplomado en Ciencia de Datos aplicada en Machine Learning, E-learnica (2026)
+- Diplomado en SIG y Teledetección Aplicados a la Gestión de los Recursos Naturales y la Minería, Universidad Andrés Bello (2025)
+- Diplomado en Inteligencia en Clientes y Big Data, Universidad de Chile (2025)
+- Diplomado en Inclusión Educativa: Normativas y Estrategias Metodológicas para el Trabajo en el Aula, Universidad de Playa Ancha (2025)
+156 diplomados y certificados verificables en ayam-arias.github.io.
+
+PUBLICACIONES
+- Arias-Carrasco, I. (2026). Aula Aerotransportada: integración de la credencial estatal de operador de drones en la formación técnica en topografía mediante una alianza con un operador aéreo certificado en Chile [Preprint, sin revisión por pares]. Zenodo. https://doi.org/10.5281/zenodo.25667334
+- Arias-Carrasco, I. (2026). Topoblox 4.0.0: diseño técnico y verificación geodésica de un videojuego web para aprender geomensura en lugares reales de Chile [Preprint, sin revisión por pares]. Zenodo. https://doi.org/10.5281/zenodo.25665605
+- Arias-Carrasco, I. (2026). Topoblox by GeoIAN [Software, versión 4.0.0]. Zenodo. https://doi.org/10.5281/zenodo.25665592
+
+PONENCIAS
+- "Fotogrametría con drones". APANT Day (Asociación de Pilotos de Aeronaves No Tripuladas, Región de O'Higgins), noviembre de 2026.
+- "Detección multitemporal de cambios territoriales: un cubo de datos con cuatro décadas de fotografía aérea del archivo ANIDAF". Jornada de Investigación Estudiantil en Ingeniería (Universidad Bernardo O'Higgins), noviembre de 2026; Seminario GEOIA (Instituto Geográfico Militar y Esri Chile), octubre de 2026.
+- "Del archivo histórico a la decisión: GeoIA sobre el archivo ANIDAF para la fiscalización del territorio". IV Simposio Tecnologías Aerotransportadas para el Desarrollo Nacional (Servicio Aerofotogramétrico y Duoc UC), octubre de 2026.
+- "Aplicaciones de drones en la ingeniería". Charla en la sede Maipú (IP AIEP y Corvus Group), septiembre de 2026; Semana de la Ingeniería, sede Bellavista (IP AIEP y Corvus Group), junio de 2026.
+
+PROYECTOS
+- Clasificador LiDAR: Clasifica, segmenta y perfila nubes de puntos LAS y LAZ en el navegador, sin subir los datos. https://ayam-arias.github.io/clasificador-lidar/
+- Topoblox: Juego de geomensura por bloques en diez lugares reales de Chile, con cálculos geodésicos verificados. https://ayam-arias.github.io/topoblox/
+- Los Bronces: de la mina al mar: Separa lo medido, lo modelado y lo que falta confirmar sobre el manganeso en el Mapocho y el Maipo. https://ayam-arias.github.io/geo-los-bronces/
+- SQM 3D, atlas geoambiental: Litio, yodo y nitratos en 3D, con sismicidad, aluviones, humedales y clima de evaporación. https://ayam-arias.github.io/geo-sqm/
+
+RECONOCIMIENTOS
+- Ganador: Programa Atrévete y Emprende 2026. Expo Emprende, Dirección de Desarrollo Profesional y Alumni UBO y Consultora Mi Búsqueda (noviembre 2026)
+- Ganador: Concurso de Innovación Docente AIEP 2026. Proyecto "Aula Aerotransportada", Instituto Profesional AIEP (2026)
+- Becario: Teaching with Purpose. Santander Open Academy en colaboración con Harvard Business Impact (2026)
+
+LICENCIAS
+- Credencial de Operador RPAS N° 16114, Dirección General de Aeronáutica Civil (DGAC). Vigente hasta 2027. Habilitaciones de Vuelo Nocturno (VNOC)
+
+COMPETENCIAS TÉCNICAS
+- LiDAR y nubes de puntos: LiPowerline V8.0, LiDAR360 (GreenValley), Inspección de corredores eléctricos, Clasificación ASPRS, LAS/LAZ, MDT/MDS, Distancias 3D conductor–vegetación, CloudCompare, ArcGIS Pro (LAS Dataset)
+- Fotogrametría: Pix4D Mapper, Agisoft Metashape, Ortofotos, Modelos digitales de elevación, Cubicación volumétrica
+- RPAS y flujos UAV: Credencial DGAC N° 16114, Vuelo nocturno, Operaciones sobre personas, DJI Pilot / Pilot 2, Mavic, Phantom, Matrice, WingtraOne GEN II, WingtraRAY, Planificación de rutas y análisis de riesgo
+- SIG y teledetección: ArcGIS Pro / Online / Enterprise, QGIS, Google Earth Engine, Survey123, Field Maps, SuperMap iDesktop, QA/QC ASPRS 2015
+- Geodesia y topografía: GNSS RTK/PPK, Leica TS16, Leica MS60, Leica GS18 T, Leica GS05, Control geodésico
+- Programación y datos: Python, ArcPy, pandas, GeoPandas, laspy, Power BI, ETL, Estadística aplicada
+- Hidrología e hidráulica: HEC-RAS, HEC-HMS
+- BIM y AEC: Autodesk Revit, Autodesk Forma / Build Cloud, Integración SIG–BIM
+- Idiomas: Español (nativo), Inglés técnico, Portugués técnico (lectura)
