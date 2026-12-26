@@ -590,6 +590,16 @@
       ]
     },
     {
+      "nombre": "Santiago a Bordo",
+      "url": "https://ayam-arias.github.io/santiago-a-bordo/",
+      "desc": "Juego y gemelo digital 3D de la Región Metropolitana: conducción, bus turístico, patrimonio y análisis de las 52 comunas con datos abiertos.",
+      "tags": [
+        "Gemelo digital",
+        "3D",
+        "Serious game"
+      ]
+    },
+    {
       "nombre": "Chile 3D",
       "url": "https://ayam-arias.github.io/chile-3d/",
       "desc": "Atlas 3D del relieve chileno con maquetas de cumbres y sitios patrimoniales.",

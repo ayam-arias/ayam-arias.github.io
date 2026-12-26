@@ -22,6 +22,7 @@
   ];
   // visores agregados el 26-12-2026
   APPS.push(
+    { id: 'santiago-a-bordo', t: 'Santiago a Bordo', d: 'Gemelo digital jugable de la Región Metropolitana', i: 'M4 5h16v12H4zM4 11h16M7 17v2M17 17v2M8 14h.01M16 14h.01' },
     { id: 'chile-3d', t: 'Chile 3D', d: 'Atlas 3D de hitos y riesgo de desastres', i: 'M3 20l6-11 4 6 3-5 5 10zM16 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z' },
     { id: 'geo-los-bronces', t: 'Los Bronces y el río Mapocho', d: 'Lo medido, lo modelado y lo pendiente', i: 'M3 7c4-3 6 3 10 0s6 1 8 0M3 13c4-3 6 3 10 0s6 1 8 0M3 19c4-3 6 3 10 0s6 1 8 0' },
     { id: 'geo-sqm', t: 'Atlas geoambiental SQM', d: 'Litio, yodo y nitratos en 3D', i: 'M4 20h16M6 20l2-9h8l2 9M9 11l1-6h4l1 6' },
