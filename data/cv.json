@@ -25,7 +25,7 @@
   "perfil": [
     "Ingeniero en Geomensura y Cartografía con más de 12 años de trayectoria en el Servicio Aerofotogramétrico, institución pública de Chile. Especializado en análisis geoespacial y control de calidad (QA/QC) de productos vectoriales, ráster, LiDAR e imágenes satelitales bajo estándares ASPRS 2015 e IPHG, con tasas de aprobación sostenidas sobre el 95 % en aproximadamente 80 productos validados por año. Cursa dos magíster en paralelo: Estadística Aplicada y Ciencia de Datos (UBO) y Educación (UMC).",
     "Perfil integrado en tres ejes: SIG de alta precisión (ArcGIS Pro, ArcGIS Online, fotogrametría); análisis de datos espaciales, teledetección aplicada y GeoIA (NASA ARSET, CONAE, Google Earth Engine, Python geoespacial); y operación RPAS certificada DGAC con aplicación en minería, geotecnia e infraestructura (WingtraOne GEN II, WingtraRAY, Pix4D, Agisoft Metashape).",
-    "Docencia activa en dos instituciones de educación superior (IP AIEP e IP Santo Tomás) y relatoría técnica en OTEC (Corvus Group y Cetye). En octubre de 2026, como relator internacional contratado por Inel (Perú), capacitó a personal de Chilquinta Energía en el software LiPowerline para el análisis LiDAR de líneas eléctricas. En 2026 ganó el programa de emprendimiento Atrévete y Emprende (UBO) y el Concurso de Innovación Docente AIEP con el proyecto \"Aula Aerotransportada\"."
+    "Docencia activa en tres instituciones de educación superior (IP AIEP, IP Santo Tomás e IPLACEX), instrucción de fotogrametría con drones en Aerocursos CG, con un curso para SQM en María Elena, y relatoría técnica en OTEC (Corvus Group y Cetye). En octubre de 2026, como relator internacional contratado por Inel (Perú), capacitó a personal de Chilquinta Energía en el software LiPowerline para el análisis LiDAR de líneas eléctricas. En 2026 ganó el programa de emprendimiento Atrévete y Emprende (UBO) y el Concurso de Innovación Docente AIEP con el proyecto \"Aula Aerotransportada\"."
   ],
   "experiencia": [
     {
@@ -94,6 +94,50 @@
           ]
         }
       ]
+    },
+    {
+      "organizacion": "IPLACEX",
+      "logo": "assets/logos/iplacex.png",
+      "tipo": "docencia",
+      "cargos": [
+        {
+          "cargo": "Docente de Talleres, Escuela de Construcción – Sede Arturo Prat",
+          "periodo": "Nov. 2026 – Actualidad",
+          "logros": [
+            "Carreras: Técnico en Geomensura, Ingeniería en Geomensura y Técnico en Topografía.",
+            "Taller de Métodos Topográficos Aplicados (TMTA0524)."
+          ]
+        },
+        {
+          "cargo": "Docente de Talleres, Escuela de Construcción – Sede Barrio Brasil",
+          "periodo": "Nov. 2026 – Actualidad",
+          "logros": [
+            "Carreras: Técnico en Construcción e Ingeniería en Construcción.",
+            "Taller de Topografía Aplicada (TPA0523), con material propio de nivelación simple y cerrada y la práctica interactiva ObraLab."
+          ]
+        }
+      ]
+    },
+    {
+      "organizacion": "Aerocursos CG",
+      "logo": "assets/logos/aerocursos-cg.png",
+      "tipo": "docencia",
+      "cargos": [
+        {
+          "cargo": "Instructor – Fotogrametría Aérea con Drones",
+          "periodo": "2026 – Actualidad",
+          "logros": [
+            "Curso presencial de fotogrametría aérea con drones en la sede de Santa Beatriz, Providencia.",
+            "Curso dictado para SQM en Coya Sur, comuna de María Elena, Región de Antofagasta.",
+            "Planificación de vuelo, traslape y GSD, control en terreno y procesamiento en Agisoft Metashape y WebODM.",
+            "Autor del sitio didáctico interactivo del curso."
+          ]
+        }
+      ],
+      "cliente": {
+        "nombre": "SQM",
+        "logo": "https://en.wikipedia.org/wiki/Special:FilePath/Sociedad_Qu%C3%ADmica_y_Minera_logo.svg?width=240"
+      }
     },
     {
       "organizacion": "Corvus Group SpA",

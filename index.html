@@ -472,6 +472,10 @@ const P={
  saf:[-33.41139,-70.79649,'Av. Diego Barros Ortiz 2300, Base Aérea Pudahuel, Pudahuel'],
  aiepBella:[-33.43489,-70.63407,'Sede Bellavista – Bellavista 0121, Providencia'],
  ust:[-33.44868,-70.66103,'Casa Central – Av. Ejército Libertador 146, Santiago'],
+ iplacexPrat:[-33.44946,-70.64938,'Sedes Arturo Prat 331 y Barrio Brasil (Compañía de Jesús 2015), Santiago'],
+ iplacexBrasil:[-33.43981,-70.66502,'Sede Barrio Brasil – Compañía de Jesús 2015, Santiago'],
+ aerocursos:[-33.42627,-70.61858,'Santa Beatriz 111, of. 408, Providencia'],
+ sqm:[-22.3972,-69.628,'Coya Sur, comuna de María Elena, Región de Antofagasta'],
  corvus:[-33.04585,-71.61967,'Valparaíso'],
  cetye:[-33.4377,-70.65107,'Santiago (modalidad online)'],
  inel:[-12.09584,-77.02349,'Calle Germán Schreiber 210, of. 302, San Isidro, Lima, Perú'],
@@ -489,8 +493,10 @@ const P={
  ipchile:[-33.4481,-70.6676,'Casa Central – Av. República 285, Santiago'],
  patrimonio:[-33.44206,-70.64566,"Av. Libertador Bernardo O'Higgins 651, Santiago"]
 };
-const EXP_LUGAR={'Servicio Aerofotogramétrico':'saf','Instituto Profesional AIEP':'aiepBella','Instituto Profesional Santo Tomás':'ust','Corvus Group SpA':'corvus','Cetye':'cetye','Inel (Perú)':'inel','Quality & Improvement':'qi'};
-const CLIENTE_LUGAR={'Chilquinta Energía':'chilquinta','Municipalidad de Maipú':'maipu'};
+const EXP_LUGAR={'Servicio Aerofotogramétrico':'saf','Instituto Profesional AIEP':'aiepBella','Instituto Profesional Santo Tomás':'ust','IPLACEX':'iplacexPrat','Aerocursos CG':'aerocursos','Corvus Group SpA':'corvus','Cetye':'cetye','Inel (Perú)':'inel','Quality & Improvement':'qi'};
+// Segunda sede de una misma institución: agrega otro punto en el mapa
+const SEDE_EXTRA={'IPLACEX':'iplacexBrasil'};
+const CLIENTE_LUGAR={'SQM':'sqm','Chilquinta Energía':'chilquinta','Municipalidad de Maipú':'maipu'};
 const INST_LUGAR={"Universidad Bernardo O'Higgins":'ubo','Escuela de Especialidades "Sgto. 1° Adolfo Menadier Rojas" – FACh':'eesp','Universidad Miguel de Cervantes':'umc','Universidad de los Andes':'uandes','Instituto Profesional AIEP':'aiep','Universidad Andrés Bello':'unab','Universidad de Chile':'uchile','Universidad de Playa Ancha':'upla','Instituto Profesional de Chile':'ipchile','Servicio Nacional del Patrimonio Cultural / BiblioRedes':'patrimonio'};
 let map;
 function renderGeo(cv){
@@ -529,6 +535,9 @@ function renderGeo(cv){
     o.m=L.marker([o.p[0],o.p[1]],{icon:icono(o),title:o.nombre,keyboard:true}).bindPopup(popup(o),{maxWidth:280,maxHeight:220}).addTo(grupos[grupoDe(o)]);
     if(o.desde)L.polyline([[o.desde[0],o.desde[1]],[o.p[0],o.p[1]]],{color:'#5A6478',weight:2,dashArray:'6 8',opacity:.85}).addTo(grupos.cli);
   });
+
+  exp.filter(o=>SEDE_EXTRA[o.nombre]).forEach(o=>{const q=P[SEDE_EXTRA[o.nombre]];
+    L.marker([q[0],q[1]],{icon:icono(o),title:o.nombre+' · '+q[2],keyboard:true}).bindPopup(popup({...o,lineas:o.lineas.slice(1),p:q}),{maxWidth:280}).addTo(grupos.exp);});
 
   // Lista lateral con pestañas Experiencia / Formación
   let vista='exp';
