@@ -24,7 +24,7 @@
 <canvas id="escena" aria-hidden="true"></canvas>
 
 <header class="barra">
-  <a class="logo vidrio" href="#inicio" aria-label="GeoIAN, inicio"><img class="de-noche" src="assets/marca/geoian-logo-dark.svg" alt="" width="124" height="35"><img class="de-dia" src="assets/marca/geoian-logo.svg" alt="" width="124" height="35"></a>
+  <a class="logo vidrio" href="#inicio" aria-label="GeoIAN, Ian Arias Carrasco, inicio"><img class="de-noche" src="assets/marca/geoian-logo-dark.svg" alt="" width="102" height="38"><img class="de-dia" src="assets/marca/geoian-logo.svg" alt="" width="102" height="38"><span>Ian Arias Carrasco</span></a>
   <p class="nivel vidrio" id="nivel" aria-live="polite"></p>
   <div class="barra-der">
     <a class="boton" href="#curriculum">Exportar CV</a>
@@ -35,6 +35,7 @@
 <main>
   <section id="inicio" data-nivel="Cordillera">
     <div class="portada">
+      <img class="marca-grande de-noche" src="assets/marca/geoian-logo-dark.svg" alt="GeoIAN" width="300" height="112"><img class="marca-grande de-dia" src="assets/marca/geoian-logo.svg" alt="GeoIAN" width="300" height="112">
       <h1>Ian Arias Carrasco</h1>
       <p class="bajada">Ingeniero en Geomensura y Cartografía, analista geoespacial y docente. Mido el territorio con drones, LiDAR y GNSS, y uso inteligencia artificial para interpretarlo.</p>
       <div class="fila">
@@ -49,26 +50,30 @@
       <div class="clases" id="clases"></div>
       <p class="nota">Escena ilustrativa: al bajar, el dron avanza y clasifica la nube. Toca una clase para aislarla. El clasificador real está en <button class="enlace" type="button" data-abrir="clasificador-lidar">Clasificador LiDAR</button>.</p>
     </aside>
+    <div class="paso" aria-hidden="true"><b>Rajo</b><span>El láser encuentra cada banco y la estación total controla las cotas.</span></div>
   </section>
 
   <section id="proyectos" data-nivel="Rajo">
     <div class="cab"><h2>Proyectos que puedes abrir ahora</h2><p>Aplicaciones abiertas, hechas por mí y publicadas en la web. Ábrelas aquí mismo, sin salir de la página.</p>
       <div class="segmento" id="filtros" role="group" aria-label="Filtrar proyectos"></div></div>
     <div class="proyectos" id="lista-proyectos"></div>
+    <div class="paso" aria-hidden="true"><b>Bosque</b><span>La inteligencia artificial separa las copas del suelo, punto por punto.</span></div>
   </section>
 
   <section id="docencia" data-nivel="Bosque">
     <div class="cab"><h2>Enseño lo que hago en terreno</h2><p>Docente en tres institutos profesionales y relator en empresas. Mis asignaturas tienen material interactivo y abierto.</p></div>
     <div class="aulas" id="aulas"></div>
+    <div class="marcas vidrio"><h3>Instituciones y empresas donde he enseñado o trabajado</h3><ul id="marcas"></ul></div>
     <div class="arbol-marco vidrio">
-      <div class="arbol-cab"><h3>Árbol de formación</h3><p>El tronco son mis títulos. Cada rama es un área y cada hoja, un certificado que puedes revisar.</p></div>
-      <div class="arbol" id="arbol"></div>
-      <div class="hojas"><div class="hojas-cab"><label class="solo-lector" for="buscar">Buscar certificado</label><input id="buscar" type="search" placeholder="Buscar curso o institución"><select id="area" aria-label="Área"></select></div><p id="hojas-n" aria-live="polite"></p><ul id="hojas"></ul></div>
+      <div class="arbol-cab"><h3>Mi árbol de la vida profesional</h3><p>Las raíces son mis títulos. Cada nube de hojas es un área y cada fruto de luz, un certificado: tócalo para abrirlo.</p></div>
+      <div class="arbol" id="arbol"><img src="assets/arbol/arbol.webp" alt="Árbol con raíces a la vista y dieciséis nubes de follaje, una por área de formación" width="1600" height="1568" loading="lazy"></div>
+      <div class="hojas"><div class="hojas-cab"><label class="solo-lector" for="buscar">Buscar certificado</label><input id="buscar" type="search" placeholder="Buscar curso o institución"><select id="area" aria-label="Área"></select><p id="hojas-n" aria-live="polite"></p></div><ul id="hojas"></ul></div>
     </div>
     <div class="dos">
       <div class="panel vidrio"><h3>Títulos y posgrados</h3><ul class="linea" id="titulos"></ul></div>
       <div class="panel vidrio"><h3>Reconocimientos y licencias</h3><ul class="linea" id="premios"></ul></div>
     </div>
+    <div class="paso" aria-hidden="true"><b>Ciudad</b><span>El escáner levanta las fachadas y la nube se convierte en edificios.</span></div>
   </section>
 
   <section id="territorio" data-nivel="Ciudad">
@@ -80,6 +85,7 @@
       <div class="mapa-lista vidrio" id="mapa-lista"></div>
       <div class="mapa-ficha vidrio" id="mapa-ficha" hidden></div>
     </div>
+    <div class="paso" aria-hidden="true"><b>Costa</b><span>Donde termina el terreno, el GNSS mantiene la referencia.</span></div>
   </section>
 
   <section id="publicaciones" data-nivel="Costa">
@@ -87,11 +93,13 @@
     <div class="obras" id="obras"></div>
     <div class="cab segunda"><h2>Ponencias</h2><p>Seis presentaciones en 2026 sobre GeoIA, fotografía aérea histórica y drones.</p></div>
     <ol class="ponencias" id="lista-ponencias"></ol>
+    <div class="paso" aria-hidden="true"><b>Mar</b><span>Bajo el agua también hay relieve: ahí empieza la batimetría.</span></div>
   </section>
 
   <section id="curriculum" data-nivel="Mar">
     <div class="cab"><h2>Llévate mi currículum en el formato que necesites</h2><p>Los tres salen de los mismos datos, así que dicen lo mismo.</p></div>
     <div class="formatos" id="formatos"></div>
+    <div class="paso" aria-hidden="true"><b>z = f(x, y)</b><span>Todo lo medido termina en una superficie que se puede calcular.</span></div>
   </section>
 
   <section id="contacto" data-nivel="Superficie z = f(x, y)">

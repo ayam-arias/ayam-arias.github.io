@@ -16,6 +16,8 @@ Sitio estático: https://ayam-arias.github.io. Reúne proyectos, docencia, traye
 | `cv/` | Currículum en ATS (PDF, Word y texto), LaTeX (código y PDF) y a color (PDF). |
 | `index.html`, `assets/css/geoian.css`, `assets/js/app.js` | Página, estilos y comportamiento. |
 | `src/escena.js` | Código de la escena 3D. Se compila a `assets/js/escena.js`. |
+| `assets/modelos/` | Dron, estación total, escáner y receptor GNSS en 3D (GLB), modelados para este sitio. |
+| `assets/arbol/`, `data/arbol.json` | Árbol de la vida y la posición de cada certificado. Los certificados nuevos ocupan un cupo libre de su área. |
 | `assets/previews/` | Vistas previas de proyectos, publicaciones y currículos. |
 | `certificados/`, `publicaciones/`, `topoblox/`, `core/` | Contenido publicado con dirección propia. |
 | `scripts/` | Currículos y sincronización de certificados desde OneDrive. |
@@ -26,7 +28,9 @@ Sitio estático: https://ayam-arias.github.io. Reúne proyectos, docencia, traye
 - **Actualizar los currículos descargables:** edita `data/cv.json` y ejecuta `python scripts/generar_curriculos.py`. No salen horas ni distinciones de estudios.
 - **Cambiar la escena 3D:** `npm i three@0.170 esbuild` y luego `npx esbuild src/escena.js --bundle --minify --format=iife --outfile=assets/js/escena.js`.
 
-Librerías: three.js (MIT), MapLibre GL JS (BSD-3) y tipografía Archivo (OFL), incluidas en el sitio. Mapa: imagen de Esri y relieve Terrain Tiles de AWS. Sitio desarrollado con asistencia de Claude (Anthropic).
+- **Rehacer los modelos o el árbol:** `src/modelos/equipos.py` y `src/modelos/arbol.py` (Blender en Python: `pip install bpy scipy`).
+
+Librerías: three.js (MIT), MapLibre GL JS (BSD-3) y tipografía Archivo (OFL), incluidas en el sitio. Las hélices del dron provienen de PX4-gazebo-models (BSD-3, ver `src/modelos/LICENCIA-PX4.txt`). Mapa: imagen de Esri y relieve Terrain Tiles de AWS. Sitio desarrollado con asistencia de Claude (Anthropic).
 
 ## Agregar un certificado nuevo (automático)
 
