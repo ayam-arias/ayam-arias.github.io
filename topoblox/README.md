@@ -20,6 +20,9 @@ Juego educativo de geomensura por bloques, ambientado en Chile. Funciona en el n
 - **Sur de Chile · Parcelación:** mensura de un lote con GNSS (DL 3.516) y vuelo con dron.
 - **Patagonia · Torres del Paine:** monitoreo post-incendio con parcelas GNSS y dron multiespectral.
 
+## Comentarios y contacto
+La pantalla de inicio tiene un formulario de comentarios (nombre, correo y teléfono son opcionales). Los mensajes quedan en la tabla `tb_comentarios` de Supabase y el autor recibe un aviso por correo mediante [FormSubmit](https://formsubmit.co), sin esos datos de contacto.
+
 ## Novedades v4 (diciembre 2026)
 - **Ubicaciones reales.** Cada faena está anclada a un lugar real de Chile, con coordenadas UTM SIRGAS-Chile, relieve y, donde existe, NDVI de Sentinel-2. La ficha "Lugar real" separa el dato real de lo modelado para jugar.
 - **Tres idiomas:** español, inglés y portugués de Brasil. También se puede enlazar con `?lang=en` o `?lang=pt`.
@@ -67,7 +70,7 @@ El PIN se guarda cifrado (bcrypt) y las tablas tienen RLS sin acceso directo des
 - EPP inclusivo: kit **EPP rosado** (casco, chaleco y botas) y opción de género no binario.
 
 ## Archivos
-`index.html` (juego) · `geo.js` (geodesia) · `datos.js` (lugares, relieve, NDVI y patrimonio) · `lugar.js` (fichas y satélite) · `calculadora.js` · `idioma.js` y `textos.js` (idiomas) · `patrimonio3d.html` (sala 3D) · `cuenta.js` (cuentas y ranking).
+`index.html` (juego) · `geo.js` (geodesia) · `datos.js` (lugares, relieve, NDVI y patrimonio) · `lugar.js` (fichas y satélite) · `calculadora.js` · `idioma.js` y `textos.js` (idiomas) · `patrimonio3d.html` (sala 3D) · `cuenta.js` (cuentas y ranking) · `comentarios.js` (comentarios y contacto).
 
 Para corregir una traducción, edita `textos.js`: cada línea tiene el texto en español y sus versiones en inglés y portugués.
 

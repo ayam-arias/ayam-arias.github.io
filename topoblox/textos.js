@@ -1242,5 +1242,20 @@ window.TB_TEXTOS = {
 "Vuela a la zona sin cubrir y toma la foto":["Fly to the uncovered area and take the photo","Voe até a área não coberta e tire a foto"],
 "Lleva la mira al * y ponla":["Take the rod to * and place it","Leve a mira ao * e posicione-a"],
 "Calcula la cota del PR#":["Compute the elevation of PR#","Calcule a cota do PR#"],
-"Replantea * y estaca":["Set out * and stake it","Loque * e estaqueie"]
+"Replantea * y estaca":["Set out * and stake it","Loque * e estaqueie"],
+"Comentarios y contacto":["Feedback and contact","Comentários e contato"],
+"¿Ideas o problemas con el juego?":["Ideas or problems with the game?","Ideias ou problemas com o jogo?"],
+"Sugerencia":["Suggestion","Sugestão"],
+"Problema":["Problem","Problema"],
+"Consulta":["Question","Dúvida"],
+"Felicitación":["Praise","Elogio"],
+"Mensaje":["Message","Mensagem"],
+"Nombre (opcional)":["Name (optional)","Nome (opcional)"],
+"Correo (opcional)":["Email (optional)","E-mail (opcional)"],
+"Teléfono (opcional)":["Phone (optional)","Telefone (opcional)"],
+"Tus datos solo se usan para responderte y no se publican. El mensaje también se envía por correo al autor mediante FormSubmit, así que no escribas datos personales en él.":["Your details are only used to reply to you and are not published. The message is also emailed to the author through FormSubmit, so do not write personal data in it.","Seus dados são usados apenas para responder e não são publicados. A mensagem também é enviada por e-mail ao autor pelo FormSubmit, portanto não escreva dados pessoais nela."],
+"Enviar":["Send","Enviar"],
+"Escribe tu mensaje.":["Write your message.","Escreva sua mensagem."],
+"¡Gracias! Tu mensaje fue enviado.":["Thank you! Your message was sent.","Obrigado! Sua mensagem foi enviada."],
+"No se pudo enviar. Escríbeme al correo o por Instagram.":["It could not be sent. Email me or message me on Instagram.","Não foi possível enviar. Escreva por e-mail ou pelo Instagram."]
 };

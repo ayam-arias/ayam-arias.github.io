@@ -197,3 +197,33 @@ to anon, authenticated;
 create or replace view public.tb_docente_semana with (security_invoker = true) as
   select r.* from public.tb_ranking_semanal(null, null, 200) r;
 revoke all on public.tb_docente_semana from anon, authenticated;
+
+-- ---------- Comentarios y contacto (pantalla de inicio) ----------
+create table if not exists public.tb_comentarios (
+  id        bigint generated always as identity primary key,
+  tipo      text not null check (char_length(tipo) <= 30),
+  mensaje   text not null check (char_length(mensaje) between 3 and 1000),
+  nombre    text check (char_length(nombre) <= 60),
+  correo    text check (char_length(correo) <= 120),
+  telefono  text check (char_length(telefono) <= 20),
+  idioma    text check (char_length(idioma) <= 10),
+  creado    timestamptz not null default now()
+);
+alter table public.tb_comentarios enable row level security;
+revoke all on public.tb_comentarios from anon, authenticated;
+
+create or replace function public.tb_comentar(
+  p_tipo text, p_mensaje text, p_nombre text default null,
+  p_correo text default null, p_telefono text default null, p_idioma text default null)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  -- freno simple contra envíos masivos
+  if (select count(*) from tb_comentarios where creado > now() - interval '1 hour') >= 60 then
+    raise exception 'Demasiados mensajes, intenta más tarde.';
+  end if;
+  insert into tb_comentarios (tipo, mensaje, nombre, correo, telefono, idioma)
+  values (p_tipo, btrim(p_mensaje), nullif(btrim(p_nombre), ''), nullif(btrim(p_correo), ''),
+          nullif(btrim(p_telefono), ''), p_idioma);
+end $$;
+revoke execute on function public.tb_comentar(text,text,text,text,text,text) from public;
+grant execute on function public.tb_comentar(text,text,text,text,text,text) to anon, authenticated;
