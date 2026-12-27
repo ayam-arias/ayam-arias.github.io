@@ -1,6 +1,6 @@
 ﻿Ian Arias Carrasco
 Ingeniero en Geomensura y Cartografía, analista geoespacial y docente de educación superior
-Santiago, Chile | ian.arias.carrasco@gmail.com | linkedin.com/in/ian-arias | github.com/ayam-arias | ayam-arias.github.io | ORCID 0009-0000-6518-7572
+Santiago, Chile | ian.arias.carrasco@gmail.com | linkedin.com/in/ian-arias | github.com/ayam-arias | geoian.cl | ORCID 0009-0000-6518-7572
 
 PERFIL PROFESIONAL
 Ingeniero en Geomensura y Cartografía con más de 12 años de trayectoria, actualmente Analista Geoespacial en el Servicio Aerofotogramétrico. Transforma datos de drones, LiDAR, GNSS e imágenes satelitales en información confiable para proyectos de minería, geotecnia e infraestructura.
@@ -75,7 +75,7 @@ DIPLOMADOS
 - Diplomado en SIG y Teledetección Aplicados a la Gestión de los Recursos Naturales y la Minería, Universidad Andrés Bello (2025)
 - Diplomado en Inteligencia en Clientes y Big Data, Universidad de Chile (2025)
 - Diplomado en Inclusión Educativa: Normativas y Estrategias Metodológicas para el Trabajo en el Aula, Universidad de Playa Ancha (2025)
-156 diplomados y certificados verificables en ayam-arias.github.io.
+156 diplomados y certificados verificables en geoian.cl.
 
 PUBLICACIONES
 - Arias-Carrasco, I. (2026). Aula Aerotransportada: integración de la credencial estatal de operador de drones en la formación técnica en topografía mediante una alianza con un operador aéreo certificado en Chile [Preprint, sin revisión por pares]. Zenodo. https://doi.org/10.5281/zenodo.25667334

@@ -4,7 +4,7 @@
 [![Instagram](https://img.shields.io/badge/Instagram-@__geoia.n-E8772A?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/_geoia.n)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--6518--7572-21A9D8?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0000-6518-7572)
 
-Sitio estático: https://ayam-arias.github.io. Reúne proyectos, docencia, trayectoria en un mapa 3D, publicaciones con DOI, ponencias y currículum descargable. El fondo es una escena 3D ilustrativa: un dron recorre un transecto de la cordillera al mar y clasifica la nube de puntos.
+Sitio estático: https://geoian.cl (también en https://ayam-arias.github.io). Reúne proyectos, docencia, trayectoria en un mapa 3D, publicaciones con DOI, ponencias y currículum descargable. El fondo es una escena 3D ilustrativa: un dron recorre un transecto de la cordillera al mar y clasifica la nube de puntos.
 
 ## Estructura
 
